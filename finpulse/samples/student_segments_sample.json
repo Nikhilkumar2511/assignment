@@ -1,0 +1,44 @@
+{
+ "allowance": 10000,
+ "today": 18,
+ "month_days": 30,
+ "savings_goal": 500,
+ "segments": [
+  {
+   "category": "Phone and internet",
+   "amount": 650,
+   "fixed": true
+  },
+  {
+   "category": "Fees and study material",
+   "amount": 400,
+   "fixed": true
+  },
+  {
+   "category": "Food",
+   "amount": 3200
+  },
+  {
+   "category": "Travel",
+   "amount": 700
+  },
+  {
+   "category": "Shopping",
+   "amount": 1500
+  },
+  {
+   "category": "Outings and entertainment",
+   "amount": 1900
+  },
+  {
+   "category": "Miscellaneous",
+   "amount": 300
+  }
+ ],
+ "plan": {
+  "name": "Trip home",
+  "amount": 6000,
+  "months": 3,
+  "saved_so_far": 0
+ }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Train and evaluate the student early-warning model. Synthetic data only.
 
-Writes model/student_warning_model.json and model/evaluation.md.
+Writes model/student_warning_model.json, model/student_warning_model_totals.json and model/evaluation.md.
 Run:  python3 train_model.py
 """
 from __future__ import annotations
@@ -11,8 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
-from finpulse_engine.warning_model import (FEATURES, MODEL_PATH, WarningModel, auc, build_features,
-                                           fit_logistic, metrics, simulate)
+from finpulse_engine.warning_model import (FEATURES, MODEL_PATH, TOTALS_FEATURES, TOTALS_MODEL_PATH, WarningModel, auc,
+                                           build_features, fit_logistic, metrics, simulate, totals_features)
 
 TRAIN_SEED, VALID_SEED = 101, 202
 TEST_SEEDS = (11, 23, 47)
@@ -73,16 +73,41 @@ def main():
     lines += [f"| {name} | {w:+.2f} |" for name, w in zip(FEATURES, weights)]
     lines += [f"| bias | {bias:+.2f} |", ""]
 
+    cols = [FEATURES.index(name) for name in TOTALS_FEATURES]
+    t_mean, t_std, t_weights, t_bias = fit_logistic(x_train[:, cols], y_train)
+    t_spec = {"version": "0.1-synthetic-totals", "features": TOTALS_FEATURES, "mean": t_mean.tolist(), "std": t_std.tolist(),
+              "weights": t_weights.tolist(), "bias": float(t_bias), "threshold": 0.5,
+              "trained_on": spec["trained_on"], "label": spec["label"]}
+    t_model = WarningModel(t_spec)
+    p_val_t = t_model.predict_proba(x_val[:, cols])
+    best_t = None
+    for t in np.arange(0.20, 0.71, 0.01):
+        m = metrics(p_val_t >= t, y_val)
+        if m["recall"] >= 0.80 and (best_t is None or m["f1"] > best_t[1]):
+            best_t = (float(t), m["f1"])
+    t_spec["threshold"] = round(best_t[0], 2)
+    t_model = WarningModel(t_spec)
+    TOTALS_MODEL_PATH.write_text(json.dumps(t_spec, indent=2))
+    # the engine computes these four features from totals; check that it matches the columns used here
+    rng = np.random.default_rng(9)
+    fl, fx, _ = simulate(rng, 500)
+    a, _ = build_features(fl, fx, 12, 10_000)
+    b, _ = totals_features(fl[:, :12].sum(axis=1), fx[:, :12].sum(axis=1), 12, 10_000)
+    assert np.allclose(a[:, cols], b, rtol=0, atol=1e-12)
+
     def block(title: str, **sim):
         out = [f"## {title}", "",
                "| Check day | Method | Precision | Recall | F1 | Students flagged | AUC | Seed spread (F1) |",
                "|---|---|---|---|---|---|---|---|"]
         for day in (7, 10, 15):
-            rows = {"Trained model": [], "Rule C (pace so far, fixed bills removed)": [], "Rule A (pro-rata share)": []}
+            rows = {"Trained model": [], "Totals-only model (used by the website form)": [],
+                    "Rule C (pace so far, fixed bills removed)": [], "Rule A (pro-rata share)": []}
             for seed in TEST_SEEDS:
                 x, y = at_day(seed, day, **sim)
                 p = model.predict_proba(x)
+                pt = t_model.predict_proba(x[:, cols])
                 for name, flag, score in (("Trained model", p >= model.threshold, p),
+                                          ("Totals-only model (used by the website form)", pt >= t_model.threshold, pt),
                                           ("Rule C (pace so far, fixed bills removed)", x[:, 2] > 1, x[:, 2]),
                                           ("Rule A (pro-rata share)", x[:, 0] > x[:, 1], x[:, 0] - x[:, 1])):
                     m = metrics(flag, y); m["auc"] = auc(score, y)
@@ -91,6 +116,13 @@ def main():
                 a = np.array(vals); m = a.mean(axis=0); spread = a[:, 2].max() - a[:, 2].min()
                 out.append(f"| {day} | {name} | {100*m[0]:.1f}% | {100*m[1]:.1f}% | {m[2]:.3f} | {100*m[3]:.1f}% | {m[4]:.3f} | {spread:.3f} |")
         return out + [""]
+
+    lines += ["## Totals-only model", "",
+              "The website form asks for one amount per segment, not a day-by-day record. This second model uses the four",
+              "inputs that totals can provide. It cannot see the last week's pace or the largest single day.", "",
+              f"Alert threshold chosen on validation data: {t_spec['threshold']:.2f}.", "", "| Feature | Weight |", "|---|---|"]
+    lines += [f"| {name} | {w:+.2f} |" for name, w in zip(TOTALS_FEATURES, t_weights)]
+    lines += [f"| bias | {t_bias:+.2f} |", ""]
 
     lines += block(f"Held-out test, same kind of students ({N_TEST:,} per seed, seeds {TEST_SEEDS})")
     lines += block("Drift test: students spend 25% more and 60% front-load", base_range=(88, 338), front_share=0.60)

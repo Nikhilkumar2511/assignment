@@ -94,6 +94,29 @@ def random_cases(seed=7, n=400):
             s[rng.choice(["allowance", "today"])] = rng.choice([0, -5, 99])
         cases.append({"kind": "student", "payload": s})
 
+        seg_names = [("Hostel or rent", True), ("Phone and internet", True), ("Food", False), ("Travel", False),
+                     ("Shopping", False), ("Outings and entertainment", False), ("Health", False), ("Miscellaneous", False), ("", False)]
+        g = {"allowance": allowance, "today": today, "month_days": month_days,
+             "segments": [{"category": name, "amount": rng.choice([0, rng.randint(10, 4000), round(rng.uniform(5, allowance / 3), 2)]),
+                           "fixed": fixed} for name, fixed in rng.sample(seg_names, rng.randint(1, len(seg_names)))]}
+        if rng.random() < 0.6:
+            g["savings_goal"] = rng.choice([0, 250, 500, 1500, allowance * 0.2])
+        if rng.random() < 0.7:
+            g["plan"] = {"name": rng.choice(["Trip home", "Laptop", "", "Festival"]),
+                         "amount": rng.choice([800, 3000, 6000, 15000, 60000, 5000.5]), "months": rng.randint(1, 30)}
+            if rng.random() < 0.4:
+                g["plan"]["saved_so_far"] = rng.choice([0, 500, 3000, 6000, 100000])
+        if rng.random() < 0.2:
+            g["upcoming_fixed"] = [{"amount": rng.randint(50, 900), "category": rng.choice(["Phone and internet", "Rent", ""])}]
+        if rng.random() < 0.05:                        # a deliberately bad request
+            bad = rng.choice(["plan_months", "plan_amount", "segment", "goal", "both"])
+            if bad == "plan_months": g["plan"] = {"amount": 500, "months": rng.choice([0, 61])}
+            elif bad == "plan_amount": g["plan"] = {"amount": 0, "months": 3}
+            elif bad == "segment": g["segments"][0]["amount"] = -3
+            elif bad == "goal": g["savings_goal"] = -1
+            else: g["transactions"] = [{"day": 1, "amount": 10}]; g["segments"].append({"category": "Food", "amount": 5})
+        cases.append({"kind": "student", "payload": g})
+
         b = {"revenue": rng.choice([0, 250000, 1200000, 8765432.1]), "period_months": rng.choice([1, 3, 12])}
         for key in rng.sample(fields, rng.randint(0, len(fields))):
             b[key] = round(rng.uniform(0, 3000000), 2) if rng.random() < 0.9 else 0
@@ -120,22 +143,24 @@ def random_cases(seed=7, n=400):
 
 
 def test_model_weights_and_samples_in_the_js_file_match_the_python_files():
-    out = subprocess.run(["node", "-e", "const E=require(process.argv[1]);console.log(JSON.stringify({m:E.MODEL,s:E.SAMPLES}))",
+    out = subprocess.run(["node", "-e", "const E=require(process.argv[1]);console.log(JSON.stringify({m:E.MODEL,t:E.MODEL_TOTALS,s:E.SAMPLES}))",
                           str(ENGINE)], capture_output=True, text=True, check=True)
     embedded = json.loads(out.stdout)
     assert embedded["m"] == json.loads((ROOT / "model" / "student_warning_model.json").read_text())
-    assert embedded["s"] == {name: sample(name) for name in ("student", "business", "invest")}
+    assert embedded["t"] == json.loads((ROOT / "model" / "student_warning_model_totals.json").read_text())
+    assert embedded["s"] == {name: sample(name) for name in ("student", "business", "invest", "student_segments")}
 
 
 def test_samples_give_identical_results_and_identical_explanations():
-    cases = [{"kind": kind, "payload": sample(kind)} for kind in ("student", "business", "invest")]
+    cases = [{"kind": kind, "payload": sample(name)} for kind, name in
+             (("student", "student"), ("student", "student_segments"), ("business", "business"), ("invest", "invest"))]
     for case, js in zip(cases, run_js(cases)):
         py = run_py(case)
         assert differences(py["ok"], js["ok"]) == []
         assert py["text"] == js["text"]
 
 
-def test_1600_random_requests_give_identical_results():
+def test_2000_random_requests_give_identical_results():
     cases = random_cases()
     js_results = run_js(cases)
     problems, errors = [], 0
@@ -151,5 +176,5 @@ def test_1600_random_requests_give_identical_results():
             problems.append(f"case {i} ({case['kind']}): " + "; ".join(diff[:3]))
         elif py["text"] != js["text"]:
             problems.append(f"case {i} ({case['kind']}): explanation differs")
-    assert len(cases) == 1600 and errors > 10, "the random set should include bad requests too"
+    assert len(cases) == 2000 and errors > 20, "the random set should include bad requests too"
     assert problems == [], f"{len(problems)} of {len(cases)} differ, first: {problems[:5]}"

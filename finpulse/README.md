@@ -7,15 +7,15 @@ and a budget diagnosis for a student. Everything here runs on synthetic sample d
 
 | Part | File | What it is |
 |---|---|---|
-| Student engine | `finpulse_engine/student.py` | Run-out date, safe daily spend, category diagnosis, next-month budget |
-| Early-warning model | `finpulse_engine/warning_model.py`, `model/student_warning_model.json` | A trained model: will this student run short before month end? |
+| Student engine | `finpulse_engine/student.py` | Run-out date, safe daily spend, segment diagnosis, savings target check, plan-ahead calculator, next-month budget |
+| Early-warning models | `finpulse_engine/warning_model.py`, `model/*.json` | Two trained models: will this student run short before month end? One reads a day-by-day record, one reads totals per segment |
 | Business engine | `finpulse_engine/business.py` | 13 ratios, a health score, prioritised findings, investment appraisal |
 | Explanations | `finpulse_engine/explain.py` | Plain-language summary of a result |
 | API | `api.py` | The endpoints your website calls |
 | Website | `site/` builds `../docs/index.html` | The public prototype. Runs in the browser with no server |
 | JavaScript engine | `site/finpulse-engine.js` | A port of the Python engines, used by the website |
 | Demo page | `web/demo.html` | A second page that calls the API instead |
-| Tests | `tests/` | 30 tests, including a Python-versus-JavaScript comparison on 1,600 random requests |
+| Tests | `tests/` | 42 tests, including a Python-versus-JavaScript comparison on 2,000 random requests |
 
 ## Which part is "AI"
 
@@ -25,8 +25,10 @@ Be precise about this in your report. The service has three layers.
    are predictable and you can point to the rule behind every output. The business diagnosis
    is entirely this layer, because no labelled data on business failures was available to
    train on.
-2. **A trained model.** The student early warning is a logistic regression with six inputs,
-   trained on 113,813 synthetic student-months. Its weights are in a readable JSON file.
+2. **A trained model.** The student early warning is a logistic regression trained on 113,813
+   synthetic student-months. One version has six inputs and needs every spend dated. A second
+   version has four inputs and needs only a total per segment, which is what the website form
+   collects. The weights of both are in readable JSON files.
 3. **An optional language model.** It rewrites a verified result in friendlier words. It is
    off by default and never produces a figure.
 
@@ -35,7 +37,7 @@ Be precise about this in your report. The service has three layers.
 ```bash
 pip install -r requirements.txt
 python3 train_model.py            # optional: retrains the model and rewrites model/evaluation.md
-python3 -m pytest -q              # 30 tests
+python3 -m pytest -q              # 42 tests
 python3 site/build.py             # rebuilds the website after a change under site/
 uvicorn api:app --port 8000
 ```
@@ -75,6 +77,24 @@ const response = await fetch("https://YOUR-API-HOST/api/student/diagnose", {
 const result = await response.json();   // result.health, result.run_out, result.findings, result.next_month_budget
 ```
 
+A student can also send one total per segment instead of dated spending, with a savings target
+and a plan to save for. The reply then adds `savings_target` and `plan`:
+
+```json
+{
+  "allowance": 10000, "today": 18, "savings_goal": 500,
+  "segments": [
+    { "category": "Phone and internet", "amount": 650, "fixed": true },
+    { "category": "Food", "amount": 3200 },
+    { "category": "Miscellaneous", "amount": 300 }
+  ],
+  "plan": { "name": "Trip home", "amount": 6000, "months": 3, "saved_so_far": 0 }
+}
+```
+
+The plan calculation is plain division: the amount still needed over the months left. It assumes
+no interest. Use `/api/student/savings` to see what a return would add.
+
 A bad request returns status 422 with a readable `detail` message. Before you go live, set
 `FINPULSE_ALLOWED_ORIGINS` to your website's address so other sites cannot call the service
 from a browser. The default allows any origin, which suits a local demo only.
@@ -86,12 +106,14 @@ and calibration are in `model/evaluation.md`.
 
 | Method | Precision | Recall | F1 | Students flagged |
 |---|---|---|---|---|
-| Trained model | 68.8% | 80.4% | 0.741 | 42.4% |
+| Trained model, day-by-day record | 68.8% | 80.4% | 0.741 | 42.4% |
+| Trained model, totals per segment | 65.1% | 81.1% | 0.722 | 45.2% |
 | Simple rule (pace so far, fixed bills removed) | 67.7% | 77.6% | 0.724 | 41.6% |
 | Naive rule (spent more than the pro-rata share) | 42.6% | 99.0% | 0.595 | 84.3% |
 
-The trained model beats the simple rule by a small margin, about 3 points of recall at similar
-precision. The API returns both, so you can show when they disagree. On a thriftier group of
+The day-by-day model beats the simple rule by a small margin, about 3 points of recall at similar
+precision. The totals model gives up about 4 points of precision because it cannot see the last
+week's pace, which is the cost of asking a student for amounts only. The API returns both, so you can show when they disagree. On a thriftier group of
 students, precision fell to about 31% for the model and the simple rule alike. That is the
 drift risk to monitor.
 

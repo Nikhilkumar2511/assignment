@@ -13,7 +13,8 @@
   "use strict";
 
   const MODEL = {"version": "0.1-synthetic", "features": ["spent_share", "time_share", "need_ratio_tagged", "need_ratio_recent", "fixed_share", "largest_spend_share"], "mean": [0.5201167217403352, 0.4080892926698372, 1.1618273872726546, 1.4520581984247163, 0.18954033881830712, 0.0982488112110599], "std": [0.1797311914790245, 0.15170977411340847, 1.1951408352112924, 1.3081533807596482, 0.04032764977574349, 0.07722147887511586], "weights": [2.8330467084122413, -1.890153518061813, 0.867968005912925, 0.07481832510415226, -0.2757120638391371, -0.892304339016022], "bias": -1.0461340810309052, "threshold": 0.32, "trained_on": "113,813 synthetic student-months, seed 101", "label": "balance under 5% of the allowance on or before five days from month end"};
-  const SAMPLES = {"student": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "transactions": [{"day": 1, "amount": 700, "category": "Travel", "fixed": true}, {"day": 1, "amount": 180, "category": "Food beyond the mess"}, {"day": 2, "amount": 650, "category": "Phone and subscriptions", "fixed": true}, {"day": 2, "amount": 150, "category": "Food beyond the mess"}, {"day": 3, "amount": 400, "category": "Study material", "fixed": true}, {"day": 3, "amount": 220, "category": "Food beyond the mess"}, {"day": 4, "amount": 160, "category": "Food beyond the mess"}, {"day": 5, "amount": 120, "category": "Other"}, {"day": 6, "amount": 240, "category": "Food beyond the mess"}, {"day": 6, "amount": 450, "category": "Outings"}, {"day": 7, "amount": 260, "category": "Food beyond the mess"}, {"day": 7, "amount": 500, "category": "Outings"}, {"day": 8, "amount": 140, "category": "Food beyond the mess"}, {"day": 9, "amount": 170, "category": "Food beyond the mess"}, {"day": 9, "amount": 900, "category": "Shopping"}, {"day": 10, "amount": 200, "category": "Food beyond the mess"}, {"day": 11, "amount": 150, "category": "Food beyond the mess"}, {"day": 12, "amount": 180, "category": "Other"}, {"day": 13, "amount": 230, "category": "Food beyond the mess"}, {"day": 13, "amount": 400, "category": "Outings"}, {"day": 14, "amount": 250, "category": "Food beyond the mess"}, {"day": 14, "amount": 550, "category": "Outings"}, {"day": 15, "amount": 160, "category": "Food beyond the mess"}, {"day": 16, "amount": 180, "category": "Food beyond the mess"}, {"day": 16, "amount": 600, "category": "Shopping"}, {"day": 17, "amount": 210, "category": "Food beyond the mess"}, {"day": 18, "amount": 300, "category": "Food beyond the mess"}]}, "business": {"period_months": 1, "revenue": 1200000, "cogs": 720000, "operating_expenses": 330000, "depreciation": 20000, "interest": 30000, "tax": 0, "cash": 90000, "receivables": 2600000, "inventory": 900000, "payables": 800000, "short_term_debt": 600000, "long_term_debt": 1200000, "equity": 1500000, "prior": {"revenue": 1000000, "cogs": 560000, "operating_expenses": 290000, "depreciation": 20000, "interest": 30000, "tax": 0}}, "invest": {"discount_rate": 0.12, "cash": 900000, "reserve": 300000, "options": [{"name": "Second packing line", "initial_cost": 500000, "cash_flows": [180000, 200000, 220000, 220000]}, {"name": "New delivery van", "initial_cost": 400000, "cash_flows": [110000, 120000, 120000, 120000]}, {"name": "Warehouse extension", "initial_cost": 800000, "cash_flows": [260000, 300000, 320000, 320000]}]}};
+  const MODEL_TOTALS = {"version": "0.1-synthetic-totals", "features": ["spent_share", "time_share", "need_ratio_tagged", "fixed_share"], "mean": [0.5201167217403347, 0.40808929267014016, 1.1618273872726521, 0.1895403388183079], "std": [0.17973119147902503, 0.1517097741134554, 1.1951408352113133, 0.040327649775743525], "weights": [1.9946376471140868, -1.5551308127218106, 0.7181963857296259, -0.07959063817650432], "bias": -1.014573717454826, "threshold": 0.3, "trained_on": "113,813 synthetic student-months, seed 101", "label": "balance under 5% of the allowance on or before five days from month end"};
+  const SAMPLES = {"student": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "transactions": [{"day": 1, "amount": 700, "category": "Travel", "fixed": true}, {"day": 1, "amount": 180, "category": "Food beyond the mess"}, {"day": 2, "amount": 650, "category": "Phone and subscriptions", "fixed": true}, {"day": 2, "amount": 150, "category": "Food beyond the mess"}, {"day": 3, "amount": 400, "category": "Study material", "fixed": true}, {"day": 3, "amount": 220, "category": "Food beyond the mess"}, {"day": 4, "amount": 160, "category": "Food beyond the mess"}, {"day": 5, "amount": 120, "category": "Other"}, {"day": 6, "amount": 240, "category": "Food beyond the mess"}, {"day": 6, "amount": 450, "category": "Outings"}, {"day": 7, "amount": 260, "category": "Food beyond the mess"}, {"day": 7, "amount": 500, "category": "Outings"}, {"day": 8, "amount": 140, "category": "Food beyond the mess"}, {"day": 9, "amount": 170, "category": "Food beyond the mess"}, {"day": 9, "amount": 900, "category": "Shopping"}, {"day": 10, "amount": 200, "category": "Food beyond the mess"}, {"day": 11, "amount": 150, "category": "Food beyond the mess"}, {"day": 12, "amount": 180, "category": "Other"}, {"day": 13, "amount": 230, "category": "Food beyond the mess"}, {"day": 13, "amount": 400, "category": "Outings"}, {"day": 14, "amount": 250, "category": "Food beyond the mess"}, {"day": 14, "amount": 550, "category": "Outings"}, {"day": 15, "amount": 160, "category": "Food beyond the mess"}, {"day": 16, "amount": 180, "category": "Food beyond the mess"}, {"day": 16, "amount": 600, "category": "Shopping"}, {"day": 17, "amount": 210, "category": "Food beyond the mess"}, {"day": 18, "amount": 300, "category": "Food beyond the mess"}]}, "business": {"period_months": 1, "revenue": 1200000, "cogs": 720000, "operating_expenses": 330000, "depreciation": 20000, "interest": 30000, "tax": 0, "cash": 90000, "receivables": 2600000, "inventory": 900000, "payables": 800000, "short_term_debt": 600000, "long_term_debt": 1200000, "equity": 1500000, "prior": {"revenue": 1000000, "cogs": 560000, "operating_expenses": 290000, "depreciation": 20000, "interest": 30000, "tax": 0}}, "invest": {"discount_rate": 0.12, "cash": 900000, "reserve": 300000, "options": [{"name": "Second packing line", "initial_cost": 500000, "cash_flows": [180000, 200000, 220000, 220000]}, {"name": "New delivery van", "initial_cost": 400000, "cash_flows": [110000, 120000, 120000, 120000]}, {"name": "Warehouse extension", "initial_cost": 800000, "cash_flows": [260000, 300000, 320000, 320000]}]}, "student_segments": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "segments": [{"category": "Phone and internet", "amount": 650, "fixed": true}, {"category": "Fees and study material", "amount": 400, "fixed": true}, {"category": "Food", "amount": 3200}, {"category": "Travel", "amount": 700}, {"category": "Shopping", "amount": 1500}, {"category": "Outings and entertainment", "amount": 1900}, {"category": "Miscellaneous", "amount": 300}], "plan": {"name": "Trip home", "amount": 6000, "months": 3, "saved_so_far": 0}}};
 
   class InputError extends Error {}
   const isNum = v => typeof v === "number" && isFinite(v);
@@ -40,6 +41,8 @@
     return (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 0 });
   }
   const round50 = x => pyRound(x / 50, 0) * 50;
+  const ceil50 = x => Math.ceil(x / 50 - 1e-9) * 50;
+  const monthsText = n => (n === 1 ? `${n} month` : `${n} months`);
   const sum = a => a.reduce((s, v) => s + v, 0);
 
   /* ------------------------------------------------------------------ early-warning model */
@@ -58,9 +61,17 @@
     return [(spentFlex + spentFixed) / allowance, day / monthDays, clip(spentFlex / day * togo / safeRoom),
             clip(recent * togo / safeRoom), spentFixed / allowance, Math.max.apply(null, flexible.slice(0, day)) / allowance];
   }
-  function predict(x) {
-    let z = MODEL.bias;
-    for (let i = 0; i < x.length; i++) z += (x[i] - MODEL.mean[i]) / MODEL.std[i] * MODEL.weights[i];
+  /* The four features that need only totals so far, for the one-amount-per-segment form. */
+  function totalsFeatures(spentFlex, spentFixed, day, allowance, monthDays) {
+    const room = allowance - spentFlex - spentFixed - FLOOR_SHARE * allowance;
+    const togo = Math.max(monthDays - HORIZON_GAP - day, 0);
+    const safeRoom = Math.max(room, 1e-9 * allowance + 1e-9);
+    return [(spentFlex + spentFixed) / allowance, day / monthDays,
+            Math.min(Math.max(spentFlex / day * togo / safeRoom, 0), 5), spentFixed / allowance];
+  }
+  function predict(x, model) {
+    let z = model.bias;
+    for (let i = 0; i < x.length; i++) z += (x[i] - model.mean[i]) / model.std[i] * model.weights[i];
     return 1 / (1 + Math.exp(-Math.min(Math.max(z, -30), 30)));
   }
 
@@ -76,10 +87,33 @@
     if (!Number.isInteger(today) || today < 1 || today > monthDays)
       throw new InputError(`today must be a whole day between 1 and ${monthDays}`);
 
+    const goal = has(p, "savings_goal") ? p.savings_goal : null;
+    if (goal !== null && (!isNum(goal) || goal < 0)) throw new InputError("savings_goal must be zero or more");
+    const plan = (p.plan && typeof p.plan === "object" && Object.keys(p.plan).length) ? p.plan : null;
+    let pAmount, pMonths, pSaved;
+    if (plan !== null) {
+      pAmount = plan.amount; pMonths = plan.months; pSaved = plan.saved_so_far || 0;
+      if (!isNum(pAmount) || pAmount <= 0) throw new InputError("plan amount must be a number above zero");
+      if (!Number.isInteger(pMonths) || pMonths < 1 || pMonths > 60) throw new InputError("plan months must be a whole number between 1 and 60");
+      if (!isNum(pSaved) || pSaved < 0) throw new InputError("plan saved_so_far must be zero or more");
+    }
+    const segments = p.segments || [];
+    if (segments.length && (p.transactions || []).length) throw new InputError("give either transactions or segments, not both");
+    const totalsMode = segments.length > 0;
+
     const flexible = new Array(monthDays).fill(0), fixed = new Array(monthDays).fill(0);
     const byCat = new Map();
     const cat = name => { if (!byCat.has(name)) byCat.set(name, { amount: 0, fixed_amount: 0 }); return byCat.get(name); };
     const quality = [];
+    let segFlex = 0, segFixed = 0;
+    segments.forEach((seg, idx) => {
+      const amount = seg.amount;
+      if (!isNum(amount)) throw new InputError(`segment ${idx + 1}: amount must be a number`);
+      if (amount < 0) throw new InputError(`segment ${idx + 1}: amount cannot be negative`);
+      const c = cat(String(seg.category || "").trim() || "Miscellaneous");
+      c.amount += amount;
+      if (seg.fixed) { c.fixed_amount += amount; segFixed += amount; } else segFlex += amount;
+    });
     (p.transactions || []).forEach((t, idx) => {
       const i = idx + 1, day = t.day, amount = t.amount;
       if (!Number.isInteger(day) || !isNum(amount)) throw new InputError(`transaction ${i}: day and amount are required numbers`);
@@ -100,13 +134,13 @@
       c.upcoming = (c.upcoming || 0) + u.amount;
     });
 
-    const spentFlex = sum(flexible), spentFixed = sum(fixed);
+    const spentFlex = totalsMode ? segFlex : sum(flexible), spentFixed = totalsMode ? segFixed : sum(fixed);
     const spent = spentFlex + spentFixed;
     const balance = allowance - spent;
     const daysLeft = monthDays - today;
     const floor = FLOOR_SHARE * allowance;
     const result = {
-      mode: "student",
+      mode: "student", input_mode: totalsMode ? "segments" : "transactions",
       summary: { allowance, today, month_days: monthDays, spent: pyRound(spent, 2), balance: pyRound(balance, 2),
                  days_left: daysLeft, spent_share: pyRound(spent / allowance, 4), time_share: pyRound(today / monthDays, 4) },
       data_quality: quality, findings: [],
@@ -114,9 +148,10 @@
     if (spent === 0) {
       result.health = { score: null, status: "Insufficient evidence" };
       result.findings.push({
-        priority: "Insufficient evidence", title: "No spending recorded yet", evidence: { transactions: 0 },
+        priority: "Insufficient evidence", title: "No spending recorded yet", evidence: totalsMode ? { segments: 0 } : { transactions: 0 },
         rationale: "A diagnosis needs at least a few days of recorded spending.",
-        next_step: "Record each spend with a day, an amount and a category, then run the diagnosis again." });
+        next_step: totalsMode ? "Enter what you have spent so far in each segment, then run the diagnosis again."
+                              : "Record each spend with a day, an amount and a category, then run the diagnosis again." });
       return result;
     }
     if (balance < 0) quality.push("Recorded spending is higher than the allowance. Check for a duplicate or a mistyped amount.");
@@ -125,25 +160,30 @@
     const w = Math.min(7, today);
     let recent = 0;
     for (let i = today - w; i < today; i++) recent += flexible[i] + fixed[i];
-    const paceRecent = recent / w;
+    const paceRecent = totalsMode ? null : recent / w;
     const lasts = pace === 0 || balance / pace >= daysLeft;
     let runOut = (lasts || balance <= 0) ? null : today + Math.floor(balance / pace) + 1;
     if (balance <= 0) runOut = today;
     const available = balance - upcoming;
     const safe = daysLeft > 0 ? available / daysLeft : available;
     const shortfall = Math.max(0, pace * daysLeft + upcoming - balance);
-    result.pace = { per_day: pyRound(pace, 2), per_day_excluding_fixed: pyRound(paceFlex, 2), last_7_days_per_day: pyRound(paceRecent, 2) };
+    result.pace = { per_day: pyRound(pace, 2), per_day_excluding_fixed: pyRound(paceFlex, 2), last_7_days_per_day: paceRecent === null ? null : pyRound(paceRecent, 2) };
     result.run_out = { day: runOut, safe_to_spend_per_day: pyRound(Math.max(safe, 0), 2),
                        shortfall_at_current_pace: pyRound(shortfall, 2), upcoming_fixed: pyRound(upcoming, 2) };
 
     const horizon = monthDays - HORIZON_GAP;
+    const model = totalsMode ? MODEL_TOTALS : MODEL;
     let prob, basis;
     if (balance < floor) { prob = 1.0; basis = "fact: the balance is already under 5% of the allowance"; }
     else if (today >= horizon) { prob = 0.0; basis = "fact: the warning window has passed with the balance above the floor"; }
-    else { prob = predict(features(flexible, fixed, today, allowance, monthDays)); basis = `model ${MODEL.version}`; }
+    else {
+      prob = predict(totalsMode ? totalsFeatures(spentFlex, spentFixed, today, allowance, monthDays)
+                                : features(flexible, fixed, today, allowance, monthDays), model);
+      basis = `model ${model.version}`;
+    }
     const ruleC = balance >= floor && today < horizon && paceFlex * (horizon - today) > balance - floor;
-    const flag = prob >= MODEL.threshold;
-    result.warning = { probability: pyRound(prob, 3), flag, threshold: MODEL.threshold, simple_rule_flag: ruleC, basis,
+    const flag = prob >= model.threshold;
+    result.warning = { probability: pyRound(prob, 3), flag, threshold: model.threshold, simple_rule_flag: ruleC, basis,
                        meaning: `Chance that the balance falls under ${inr(floor)} on or before day ${horizon}.` };
     const score = pyRound(100 * (1 - prob), 0);
     result.health = { score, status: score >= 70 ? "On track" : score >= 40 ? "Watch" : "At risk" };
@@ -189,27 +229,82 @@
                rationale: `At ${inr(pace)} a day about ${inr(Math.max(projectedEnd, 0))} remains at month end.`,
                next_step: "Move part of the expected surplus to savings on the day the next allowance arrives." });
     }
-    result.next_month_budget = budget(p, allowance, monthDays, today, cats, byCat, f);
+    /* this month's savings target */
+    const projectedEnd = balance - pace * daysLeft - upcoming;
+    if (goal !== null) {
+      const limit = daysLeft > 0 ? (available - goal) / daysLeft : null;
+      const reachable = available - goal >= 0;
+      result.savings_target = { target: goal, projected_month_end_balance: pyRound(projectedEnd, 2), on_track: projectedEnd >= goal,
+                                shortfall: pyRound(Math.max(0, goal - projectedEnd), 2), reachable,
+                                daily_limit_to_hit_target: limit === null ? null : pyRound(Math.max(limit, 0), 2) };
+      if (goal > 0 && projectedEnd < goal)
+        f.push({ priority: "Investigate and improve", title: `The savings target of ${inr(goal)} is out of reach at this pace`,
+                 evidence: { target: goal, projected_month_end_balance: pyRound(projectedEnd, 2) },
+                 rationale: `At ${inr(pace)} a day the month ends ${inr(goal - projectedEnd)} short of the target.`,
+                 next_step: (reachable && limit !== null)
+                   ? `Spend at most ${inr(Math.floor(limit))} a day to end the month with ${inr(goal)} saved.`
+                   : "The money left is already below the target. Aim to end the month above zero and carry the target into next month." });
+    }
+
+    /* a plan to save for */
+    let planSetAside = 0, planName = null;
+    if (plan !== null) {
+      planName = String(plan.name || "").trim() || "Your plan";
+      const remaining = Math.max(0, pAmount - pSaved);
+      const need = remaining / pMonths;
+      const flexMonth = spentFlex / today * monthDays;
+      const surplus = allowance - (spentFixed + upcoming + flexMonth);
+      const gap = need + (goal || 0) - surplus;
+      const capacity = surplus - (goal || 0) + 0.25 * flexMonth;
+      const status = remaining === 0 ? "Already funded" : gap <= 0 ? "On track"
+        : (flexMonth > 0 && gap <= 0.5 * flexMonth) ? "Needs cuts" : "Not realistic at this pace";
+      planSetAside = ceil50(need);
+      const months25 = (remaining > 0 && capacity > 0) ? Math.ceil(remaining / capacity - 1e-9) : null;
+      result.plan = { name: planName, amount: pAmount, months: pMonths, saved_so_far: pSaved, remaining: pyRound(remaining, 2),
+                      save_per_month: pyRound(need, 2), save_per_day: pyRound(need / monthDays, 2),
+                      monthly_surplus_at_current_pace: pyRound(surplus, 2), monthly_gap: pyRound(Math.max(gap, 0), 2),
+                      cut_share_of_flexible: (gap > 0 && flexMonth > 0) ? pyRound(gap / flexMonth, 4) : 0.0,
+                      months_needed_if_flexible_cut_25pct: months25, status };
+      if (status === "On track")
+        f.push({ priority: "Monitor", title: `${planName} can be funded on time`,
+                 evidence: { save_per_month: pyRound(need, 2), months: pMonths },
+                 rationale: `Saving ${inr(need)} a month for ${monthsText(pMonths)} reaches ${inr(pAmount)}.`,
+                 next_step: `Move ${inr(planSetAside)} aside on the day each allowance arrives.` });
+      else if (status === "Needs cuts")
+        f.push({ priority: "Investigate and improve", title: `${planName} needs ${inr(need)} saved every month from now`,
+                 evidence: { save_per_month: pyRound(need, 2), monthly_gap: pyRound(gap, 2) },
+                 rationale: `At this month's pace you are ${inr(gap)} a month short, which is ${fix(100 * gap / flexMonth, 0)}% of your flexible spending.`,
+                 next_step: "Follow the budget for next month. It sets the plan money aside first." });
+      else if (status === "Not realistic at this pace")
+        f.push({ priority: "Investigate and improve", title: `${planName} is not realistic in ${monthsText(pMonths)} at this pace`,
+                 evidence: { save_per_month: pyRound(need, 2), monthly_gap: pyRound(gap, 2) },
+                 rationale: `It needs ${inr(need)} a month, and at this month's pace you are ${inr(gap)} a month short.`,
+                 next_step: months25 ? `Cut flexible spending by a quarter and it takes about ${monthsText(months25)}, or lower the amount.`
+                                     : "Bring this month's spending under the allowance first, then lower the amount or allow more time." });
+    }
+
+    result.next_month_budget = budget(p, allowance, monthDays, today, cats, byCat, f, planName, planSetAside);
     return result;
   }
 
-  function budget(p, allowance, monthDays, today, cats, byCat, findings) {
+  function budget(p, allowance, monthDays, today, cats, byCat, findings, planName, planAmt) {
     const fixedLines = cats.filter(c => c.fixed).map(c => ({ line: c.category, amount: c.amount + (byCat.get(c.category).upcoming || 0) }));
     byCat.forEach((v, name) => { if (v.amount === 0 && v.upcoming) fixedLines.push({ line: name, amount: v.upcoming }); });
     const fixedTotal = sum(fixedLines.map(l => l.amount));
     let savings = has(p, "savings_goal") ? p.savings_goal : 0.05 * allowance;
     let buffer = (has(p, "buffer_share") ? p.buffer_share : 0.10) * allowance;
-    if (fixedTotal + savings + buffer > allowance) {
-      const over = fixedTotal + savings + buffer - allowance;
-      const cutS = Math.min(savings, over);
-      savings -= cutS;
-      buffer = Math.max(0, buffer - (over - cutS));
+    planAmt = planAmt || 0;
+    let over = fixedTotal + savings + buffer + planAmt - allowance;
+    if (over > 0) {                                       // give up savings first, then the buffer, then the plan
+      let cut = Math.min(savings, over); savings -= cut; over -= cut;
+      cut = Math.min(buffer, over); buffer -= cut; over -= cut;
+      cut = Math.min(planAmt, over); planAmt -= cut; over -= cut;
       findings.push({ priority: "Investigate and improve", title: "Fixed bills leave little room for savings",
                       evidence: { fixed_bills: pyRound(fixedTotal, 2), allowance },
-                      rationale: "Fixed bills, the buffer and the savings goal together exceed the allowance.",
+                      rationale: "Fixed bills and the money set aside together exceed the allowance.",
                       next_step: "Review recurring bills and subscriptions first." });
     }
-    const pool = Math.max(0, allowance - fixedTotal - savings - buffer);
+    const pool = Math.max(0, allowance - fixedTotal - savings - buffer - planAmt);
     const flex = cats.filter(c => !c.fixed);
     const projected = {}, alloc = {}, weight = {};
     flex.forEach(c => { projected[c.category] = c.amount / today * monthDays; alloc[c.category] = projected[c.category]; });
@@ -234,14 +329,16 @@
     flex.forEach(c => lines.push({ line: c.category, amount: round50(alloc[c.category]), type: "flexible",
                                    change_vs_current_pace: round50(alloc[c.category] - projected[c.category]) }));
     lines.push({ line: "Emergency buffer", amount: round50(buffer), type: "buffer" });
-    lines.push({ line: "Savings", amount: round50(savings + (need > 0 ? 0 : -need)), type: "savings" });
+    const savingsLine = { line: "Savings", amount: round50(savings + (need > 0 ? 0 : -need)), type: "savings" };
+    lines.push(savingsLine);
+    if (planName !== null && planName !== undefined) lines.push({ line: `Plan: ${planName}`, amount: round50(planAmt), type: "plan" });
     const drift = allowance - sum(lines.map(l => l.amount));
-    const target = lines.slice().sort((a, b) => b.amount - a.amount).find(l => l.type === "flexible") || lines[lines.length - 1];
+    const target = lines.slice().sort((a, b) => b.amount - a.amount).find(l => l.type === "flexible") || savingsLine;
     target.amount += drift;
     const flexibleTotal = sum(lines.filter(l => l.type === "flexible").map(l => l.amount));
     return { lines, total: sum(lines.map(l => l.amount)),
              flexible_per_day: pyRound(flexibleTotal / monthDays, 2), flexible_per_week: pyRound(flexibleTotal / monthDays * 7, 2),
-             method: "Fixed bills are kept. A buffer and savings are set aside. Flexible categories start from " +
+             method: "Fixed bills are kept. A buffer, savings and any plan money are set aside. Flexible categories start from " +
                      "this month's pace and are cut to fit, with essential categories cut at half the rate of the rest." };
   }
 
@@ -546,6 +643,8 @@
       parts.push(`The chance of running short is ${fix(100 * w.probability, 0)}%, so your status is ${health.status}.`);
       const flex = (result.categories || []).filter(c => !c.fixed).slice(0, 2);
       if (flex.length) parts.push("Your largest flexible spending is " + flex.map(c => `${c.category} (${inr(c.amount)})`).join(" and ") + ", so start there.");
+      const plan = result.plan;
+      if (plan && plan.remaining > 0) parts.push(`For ${plan.name}, save ${inr(plan.save_per_month)} a month for the next ${monthsText(plan.months)}.`);
     } else if (result.mode === "business") {
       if (health.score === null || health.score === undefined) parts.push("There is not enough data for an overall health score.");
       else parts.push(`Overall financial health is ${fix(health.score, 0)} out of 100, which is ${health.status}.`);
@@ -557,5 +656,5 @@
   }
 
   return { diagnoseStudent, diagnoseBusiness, appraiseInvestments, savingsScenarios, explain, inr, pyRound,
-           InputError, MODEL, SAMPLES, DEFAULT_THRESHOLDS };
+           InputError, MODEL, MODEL_TOTALS, SAMPLES, DEFAULT_THRESHOLDS };
 });

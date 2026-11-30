@@ -54,6 +54,10 @@
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .run { margin-top: 16px; width: 100%; padding: 11px; border: 0; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font: 600 15px var(--text); cursor: pointer; }
   .hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  .ghost { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--accent); font: 500 14px var(--text); cursor: pointer; }
+  .extra-row { display: grid; grid-template-columns: minmax(0, 1fr) 104px auto; gap: 8px; margin-top: 8px; align-items: center; }
+  .extra-row .ghost { margin-top: 0; padding: 8px 10px; color: var(--muted); }
+  form h3:first-of-type { margin-top: 14px; }
   .score { display: flex; gap: 16px; align-items: center; }
   .dial { flex: none; width: 78px; height: 78px; border-radius: 50%; border: 6px solid var(--muted); display: grid; place-items: center; font: 500 25px var(--data); }
   .status { font-size: 19px; font-weight: 600; }
@@ -98,16 +102,31 @@
   <section id="view-student" class="bench">
     <form class="panel" id="form-student">
       <h2>Your month so far</h2>
-      <p class="lead">The figures below are an example student. Replace them with your own.</p>
+      <p class="lead">These figures are an example student. Replace them with your own. Leave a box empty if it does not apply.</p>
+      <h3>Money you get</h3>
       <div class="two">
         <div><label for="s-allowance">Monthly allowance (₹)</label><input id="s-allowance" type="number" min="1" step="any"></div>
         <div><label for="s-today">Today, day of month</label><input id="s-today" type="number" min="1" max="31"></div>
         <div><label for="s-days">Days in this month</label><input id="s-days" type="number" min="28" max="31"></div>
-        <div><label for="s-savings">Savings goal (₹)</label><input id="s-savings" type="number" min="0" step="any"></div>
       </div>
-      <label for="s-tx">Spending, one per line: day, amount, category, fixed bill (yes or no)</label>
-      <textarea id="s-tx" spellcheck="false"></textarea>
-      <p class="hint">Mark recurring bills as fixed so they are not projected forward.</p>
+      <h3>Fixed bills paid so far (₹)</h3>
+      <div class="two" id="s-fixed"></div>
+      <h3>Everyday spending so far (₹)</h3>
+      <div class="two" id="s-flex"></div>
+      <div id="s-extra"></div>
+      <button class="ghost" type="button" id="s-add">Add a segment</button>
+      <h3>Savings</h3>
+      <div class="two">
+        <div><label for="s-savings">Target saving this month (₹)</label><input id="s-savings" type="number" min="0" step="any"></div>
+      </div>
+      <h3>A plan to save for</h3>
+      <div class="two">
+        <div><label for="s-plan-name">What is it for?</label><input id="s-plan-name" type="text" maxlength="40"></div>
+        <div><label for="s-plan-amount">Amount needed (₹)</label><input id="s-plan-amount" type="number" min="0" step="any"></div>
+        <div><label for="s-plan-months">Months from now</label><input id="s-plan-months" type="number" min="1" max="60"></div>
+        <div><label for="s-plan-saved">Already saved (₹)</label><input id="s-plan-saved" type="number" min="0" step="any"></div>
+      </div>
+      <p class="hint">Leave the amount empty if you have no plan. Plan money is counted separately from your monthly savings target.</p>
       <button class="run" type="submit">Diagnose my month</button>
     </form>
     <div class="panel" id="out-student" aria-live="polite"></div>
@@ -160,17 +179,18 @@
       <p>FINPULSE AI turns a month of spending, or one period of accounts, into a diagnosis: what the position is, why, and what to do first. It has three layers.</p>
       <ul>
         <li><b>Rules and formulas.</b> Every ratio, date and budget line is a fixed calculation you can trace. The business diagnosis is entirely rule-based.</li>
-        <li><b>A trained model.</b> The student early warning is a logistic regression with six inputs. It estimates the chance that the balance falls under 5% of the allowance five or more days before month end.</li>
+        <li><b>A trained model.</b> The student early warning is a logistic regression. It estimates the chance that the balance falls under 5% of the allowance five or more days before month end. The form on this site asks for one amount per segment, so it uses a version with four inputs built from those totals. With a day-by-day record the model uses six.</li>
         <li><b>A language model, optional.</b> The server version can rewrite a result in friendlier words. This website does not use it. The explanations here are built from the calculated figures.</li>
       </ul>
       <h3>How the early-warning model tested</h3>
       <div class="scroll"><table>
         <tr><th>Method, checked on day 10</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Students flagged</th></tr>
-        <tr><td>Trained model</td><td class="num">68.8%</td><td class="num">80.4%</td><td class="num">42.4%</td></tr>
+        <tr><td>Totals-only model, used by the form on this site</td><td class="num">65.1%</td><td class="num">81.1%</td><td class="num">45.2%</td></tr>
+        <tr><td>Day-by-day model, used when every spend is dated</td><td class="num">68.8%</td><td class="num">80.4%</td><td class="num">42.4%</td></tr>
         <tr><td>Simple pace rule</td><td class="num">67.7%</td><td class="num">77.6%</td><td class="num">41.6%</td></tr>
         <tr><td>Naive rule: spent more than the pro-rata share</td><td class="num">42.6%</td><td class="num">99.0%</td><td class="num">84.3%</td></tr>
       </table></div>
-      <p class="hint">Held-out synthetic student-months, mean of three random seeds. The model was trained on 113,813 synthetic student-months.</p>
+      <p class="hint">Held-out synthetic student-months, mean of three random seeds. Both models were trained on 113,813 synthetic student-months. Asking only for totals costs about 4 points of precision.</p>
       <h3>Limits</h3>
       <ul>
         <li>All training and sample data is synthetic. Accuracy on real students is not known yet.</li>
@@ -202,7 +222,8 @@
   "use strict";
 
   const MODEL = {"version": "0.1-synthetic", "features": ["spent_share", "time_share", "need_ratio_tagged", "need_ratio_recent", "fixed_share", "largest_spend_share"], "mean": [0.5201167217403352, 0.4080892926698372, 1.1618273872726546, 1.4520581984247163, 0.18954033881830712, 0.0982488112110599], "std": [0.1797311914790245, 0.15170977411340847, 1.1951408352112924, 1.3081533807596482, 0.04032764977574349, 0.07722147887511586], "weights": [2.8330467084122413, -1.890153518061813, 0.867968005912925, 0.07481832510415226, -0.2757120638391371, -0.892304339016022], "bias": -1.0461340810309052, "threshold": 0.32, "trained_on": "113,813 synthetic student-months, seed 101", "label": "balance under 5% of the allowance on or before five days from month end"};
-  const SAMPLES = {"student": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "transactions": [{"day": 1, "amount": 700, "category": "Travel", "fixed": true}, {"day": 1, "amount": 180, "category": "Food beyond the mess"}, {"day": 2, "amount": 650, "category": "Phone and subscriptions", "fixed": true}, {"day": 2, "amount": 150, "category": "Food beyond the mess"}, {"day": 3, "amount": 400, "category": "Study material", "fixed": true}, {"day": 3, "amount": 220, "category": "Food beyond the mess"}, {"day": 4, "amount": 160, "category": "Food beyond the mess"}, {"day": 5, "amount": 120, "category": "Other"}, {"day": 6, "amount": 240, "category": "Food beyond the mess"}, {"day": 6, "amount": 450, "category": "Outings"}, {"day": 7, "amount": 260, "category": "Food beyond the mess"}, {"day": 7, "amount": 500, "category": "Outings"}, {"day": 8, "amount": 140, "category": "Food beyond the mess"}, {"day": 9, "amount": 170, "category": "Food beyond the mess"}, {"day": 9, "amount": 900, "category": "Shopping"}, {"day": 10, "amount": 200, "category": "Food beyond the mess"}, {"day": 11, "amount": 150, "category": "Food beyond the mess"}, {"day": 12, "amount": 180, "category": "Other"}, {"day": 13, "amount": 230, "category": "Food beyond the mess"}, {"day": 13, "amount": 400, "category": "Outings"}, {"day": 14, "amount": 250, "category": "Food beyond the mess"}, {"day": 14, "amount": 550, "category": "Outings"}, {"day": 15, "amount": 160, "category": "Food beyond the mess"}, {"day": 16, "amount": 180, "category": "Food beyond the mess"}, {"day": 16, "amount": 600, "category": "Shopping"}, {"day": 17, "amount": 210, "category": "Food beyond the mess"}, {"day": 18, "amount": 300, "category": "Food beyond the mess"}]}, "business": {"period_months": 1, "revenue": 1200000, "cogs": 720000, "operating_expenses": 330000, "depreciation": 20000, "interest": 30000, "tax": 0, "cash": 90000, "receivables": 2600000, "inventory": 900000, "payables": 800000, "short_term_debt": 600000, "long_term_debt": 1200000, "equity": 1500000, "prior": {"revenue": 1000000, "cogs": 560000, "operating_expenses": 290000, "depreciation": 20000, "interest": 30000, "tax": 0}}, "invest": {"discount_rate": 0.12, "cash": 900000, "reserve": 300000, "options": [{"name": "Second packing line", "initial_cost": 500000, "cash_flows": [180000, 200000, 220000, 220000]}, {"name": "New delivery van", "initial_cost": 400000, "cash_flows": [110000, 120000, 120000, 120000]}, {"name": "Warehouse extension", "initial_cost": 800000, "cash_flows": [260000, 300000, 320000, 320000]}]}};
+  const MODEL_TOTALS = {"version": "0.1-synthetic-totals", "features": ["spent_share", "time_share", "need_ratio_tagged", "fixed_share"], "mean": [0.5201167217403347, 0.40808929267014016, 1.1618273872726521, 0.1895403388183079], "std": [0.17973119147902503, 0.1517097741134554, 1.1951408352113133, 0.040327649775743525], "weights": [1.9946376471140868, -1.5551308127218106, 0.7181963857296259, -0.07959063817650432], "bias": -1.014573717454826, "threshold": 0.3, "trained_on": "113,813 synthetic student-months, seed 101", "label": "balance under 5% of the allowance on or before five days from month end"};
+  const SAMPLES = {"student": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "transactions": [{"day": 1, "amount": 700, "category": "Travel", "fixed": true}, {"day": 1, "amount": 180, "category": "Food beyond the mess"}, {"day": 2, "amount": 650, "category": "Phone and subscriptions", "fixed": true}, {"day": 2, "amount": 150, "category": "Food beyond the mess"}, {"day": 3, "amount": 400, "category": "Study material", "fixed": true}, {"day": 3, "amount": 220, "category": "Food beyond the mess"}, {"day": 4, "amount": 160, "category": "Food beyond the mess"}, {"day": 5, "amount": 120, "category": "Other"}, {"day": 6, "amount": 240, "category": "Food beyond the mess"}, {"day": 6, "amount": 450, "category": "Outings"}, {"day": 7, "amount": 260, "category": "Food beyond the mess"}, {"day": 7, "amount": 500, "category": "Outings"}, {"day": 8, "amount": 140, "category": "Food beyond the mess"}, {"day": 9, "amount": 170, "category": "Food beyond the mess"}, {"day": 9, "amount": 900, "category": "Shopping"}, {"day": 10, "amount": 200, "category": "Food beyond the mess"}, {"day": 11, "amount": 150, "category": "Food beyond the mess"}, {"day": 12, "amount": 180, "category": "Other"}, {"day": 13, "amount": 230, "category": "Food beyond the mess"}, {"day": 13, "amount": 400, "category": "Outings"}, {"day": 14, "amount": 250, "category": "Food beyond the mess"}, {"day": 14, "amount": 550, "category": "Outings"}, {"day": 15, "amount": 160, "category": "Food beyond the mess"}, {"day": 16, "amount": 180, "category": "Food beyond the mess"}, {"day": 16, "amount": 600, "category": "Shopping"}, {"day": 17, "amount": 210, "category": "Food beyond the mess"}, {"day": 18, "amount": 300, "category": "Food beyond the mess"}]}, "business": {"period_months": 1, "revenue": 1200000, "cogs": 720000, "operating_expenses": 330000, "depreciation": 20000, "interest": 30000, "tax": 0, "cash": 90000, "receivables": 2600000, "inventory": 900000, "payables": 800000, "short_term_debt": 600000, "long_term_debt": 1200000, "equity": 1500000, "prior": {"revenue": 1000000, "cogs": 560000, "operating_expenses": 290000, "depreciation": 20000, "interest": 30000, "tax": 0}}, "invest": {"discount_rate": 0.12, "cash": 900000, "reserve": 300000, "options": [{"name": "Second packing line", "initial_cost": 500000, "cash_flows": [180000, 200000, 220000, 220000]}, {"name": "New delivery van", "initial_cost": 400000, "cash_flows": [110000, 120000, 120000, 120000]}, {"name": "Warehouse extension", "initial_cost": 800000, "cash_flows": [260000, 300000, 320000, 320000]}]}, "student_segments": {"allowance": 10000, "today": 18, "month_days": 30, "savings_goal": 500, "segments": [{"category": "Phone and internet", "amount": 650, "fixed": true}, {"category": "Fees and study material", "amount": 400, "fixed": true}, {"category": "Food", "amount": 3200}, {"category": "Travel", "amount": 700}, {"category": "Shopping", "amount": 1500}, {"category": "Outings and entertainment", "amount": 1900}, {"category": "Miscellaneous", "amount": 300}], "plan": {"name": "Trip home", "amount": 6000, "months": 3, "saved_so_far": 0}}};
 
   class InputError extends Error {}
   const isNum = v => typeof v === "number" && isFinite(v);
@@ -229,6 +250,8 @@
     return (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("en-IN", { maximumFractionDigits: 0 });
   }
   const round50 = x => pyRound(x / 50, 0) * 50;
+  const ceil50 = x => Math.ceil(x / 50 - 1e-9) * 50;
+  const monthsText = n => (n === 1 ? `${n} month` : `${n} months`);
   const sum = a => a.reduce((s, v) => s + v, 0);
 
   /* ------------------------------------------------------------------ early-warning model */
@@ -247,9 +270,17 @@
     return [(spentFlex + spentFixed) / allowance, day / monthDays, clip(spentFlex / day * togo / safeRoom),
             clip(recent * togo / safeRoom), spentFixed / allowance, Math.max.apply(null, flexible.slice(0, day)) / allowance];
   }
-  function predict(x) {
-    let z = MODEL.bias;
-    for (let i = 0; i < x.length; i++) z += (x[i] - MODEL.mean[i]) / MODEL.std[i] * MODEL.weights[i];
+  /* The four features that need only totals so far, for the one-amount-per-segment form. */
+  function totalsFeatures(spentFlex, spentFixed, day, allowance, monthDays) {
+    const room = allowance - spentFlex - spentFixed - FLOOR_SHARE * allowance;
+    const togo = Math.max(monthDays - HORIZON_GAP - day, 0);
+    const safeRoom = Math.max(room, 1e-9 * allowance + 1e-9);
+    return [(spentFlex + spentFixed) / allowance, day / monthDays,
+            Math.min(Math.max(spentFlex / day * togo / safeRoom, 0), 5), spentFixed / allowance];
+  }
+  function predict(x, model) {
+    let z = model.bias;
+    for (let i = 0; i < x.length; i++) z += (x[i] - model.mean[i]) / model.std[i] * model.weights[i];
     return 1 / (1 + Math.exp(-Math.min(Math.max(z, -30), 30)));
   }
 
@@ -265,10 +296,33 @@
     if (!Number.isInteger(today) || today < 1 || today > monthDays)
       throw new InputError(`today must be a whole day between 1 and ${monthDays}`);
 
+    const goal = has(p, "savings_goal") ? p.savings_goal : null;
+    if (goal !== null && (!isNum(goal) || goal < 0)) throw new InputError("savings_goal must be zero or more");
+    const plan = (p.plan && typeof p.plan === "object" && Object.keys(p.plan).length) ? p.plan : null;
+    let pAmount, pMonths, pSaved;
+    if (plan !== null) {
+      pAmount = plan.amount; pMonths = plan.months; pSaved = plan.saved_so_far || 0;
+      if (!isNum(pAmount) || pAmount <= 0) throw new InputError("plan amount must be a number above zero");
+      if (!Number.isInteger(pMonths) || pMonths < 1 || pMonths > 60) throw new InputError("plan months must be a whole number between 1 and 60");
+      if (!isNum(pSaved) || pSaved < 0) throw new InputError("plan saved_so_far must be zero or more");
+    }
+    const segments = p.segments || [];
+    if (segments.length && (p.transactions || []).length) throw new InputError("give either transactions or segments, not both");
+    const totalsMode = segments.length > 0;
+
     const flexible = new Array(monthDays).fill(0), fixed = new Array(monthDays).fill(0);
     const byCat = new Map();
     const cat = name => { if (!byCat.has(name)) byCat.set(name, { amount: 0, fixed_amount: 0 }); return byCat.get(name); };
     const quality = [];
+    let segFlex = 0, segFixed = 0;
+    segments.forEach((seg, idx) => {
+      const amount = seg.amount;
+      if (!isNum(amount)) throw new InputError(`segment ${idx + 1}: amount must be a number`);
+      if (amount < 0) throw new InputError(`segment ${idx + 1}: amount cannot be negative`);
+      const c = cat(String(seg.category || "").trim() || "Miscellaneous");
+      c.amount += amount;
+      if (seg.fixed) { c.fixed_amount += amount; segFixed += amount; } else segFlex += amount;
+    });
     (p.transactions || []).forEach((t, idx) => {
       const i = idx + 1, day = t.day, amount = t.amount;
       if (!Number.isInteger(day) || !isNum(amount)) throw new InputError(`transaction ${i}: day and amount are required numbers`);
@@ -289,13 +343,13 @@
       c.upcoming = (c.upcoming || 0) + u.amount;
     });
 
-    const spentFlex = sum(flexible), spentFixed = sum(fixed);
+    const spentFlex = totalsMode ? segFlex : sum(flexible), spentFixed = totalsMode ? segFixed : sum(fixed);
     const spent = spentFlex + spentFixed;
     const balance = allowance - spent;
     const daysLeft = monthDays - today;
     const floor = FLOOR_SHARE * allowance;
     const result = {
-      mode: "student",
+      mode: "student", input_mode: totalsMode ? "segments" : "transactions",
       summary: { allowance, today, month_days: monthDays, spent: pyRound(spent, 2), balance: pyRound(balance, 2),
                  days_left: daysLeft, spent_share: pyRound(spent / allowance, 4), time_share: pyRound(today / monthDays, 4) },
       data_quality: quality, findings: [],
@@ -303,9 +357,10 @@
     if (spent === 0) {
       result.health = { score: null, status: "Insufficient evidence" };
       result.findings.push({
-        priority: "Insufficient evidence", title: "No spending recorded yet", evidence: { transactions: 0 },
+        priority: "Insufficient evidence", title: "No spending recorded yet", evidence: totalsMode ? { segments: 0 } : { transactions: 0 },
         rationale: "A diagnosis needs at least a few days of recorded spending.",
-        next_step: "Record each spend with a day, an amount and a category, then run the diagnosis again." });
+        next_step: totalsMode ? "Enter what you have spent so far in each segment, then run the diagnosis again."
+                              : "Record each spend with a day, an amount and a category, then run the diagnosis again." });
       return result;
     }
     if (balance < 0) quality.push("Recorded spending is higher than the allowance. Check for a duplicate or a mistyped amount.");
@@ -314,25 +369,30 @@
     const w = Math.min(7, today);
     let recent = 0;
     for (let i = today - w; i < today; i++) recent += flexible[i] + fixed[i];
-    const paceRecent = recent / w;
+    const paceRecent = totalsMode ? null : recent / w;
     const lasts = pace === 0 || balance / pace >= daysLeft;
     let runOut = (lasts || balance <= 0) ? null : today + Math.floor(balance / pace) + 1;
     if (balance <= 0) runOut = today;
     const available = balance - upcoming;
     const safe = daysLeft > 0 ? available / daysLeft : available;
     const shortfall = Math.max(0, pace * daysLeft + upcoming - balance);
-    result.pace = { per_day: pyRound(pace, 2), per_day_excluding_fixed: pyRound(paceFlex, 2), last_7_days_per_day: pyRound(paceRecent, 2) };
+    result.pace = { per_day: pyRound(pace, 2), per_day_excluding_fixed: pyRound(paceFlex, 2), last_7_days_per_day: paceRecent === null ? null : pyRound(paceRecent, 2) };
     result.run_out = { day: runOut, safe_to_spend_per_day: pyRound(Math.max(safe, 0), 2),
                        shortfall_at_current_pace: pyRound(shortfall, 2), upcoming_fixed: pyRound(upcoming, 2) };
 
     const horizon = monthDays - HORIZON_GAP;
+    const model = totalsMode ? MODEL_TOTALS : MODEL;
     let prob, basis;
     if (balance < floor) { prob = 1.0; basis = "fact: the balance is already under 5% of the allowance"; }
     else if (today >= horizon) { prob = 0.0; basis = "fact: the warning window has passed with the balance above the floor"; }
-    else { prob = predict(features(flexible, fixed, today, allowance, monthDays)); basis = `model ${MODEL.version}`; }
+    else {
+      prob = predict(totalsMode ? totalsFeatures(spentFlex, spentFixed, today, allowance, monthDays)
+                                : features(flexible, fixed, today, allowance, monthDays), model);
+      basis = `model ${model.version}`;
+    }
     const ruleC = balance >= floor && today < horizon && paceFlex * (horizon - today) > balance - floor;
-    const flag = prob >= MODEL.threshold;
-    result.warning = { probability: pyRound(prob, 3), flag, threshold: MODEL.threshold, simple_rule_flag: ruleC, basis,
+    const flag = prob >= model.threshold;
+    result.warning = { probability: pyRound(prob, 3), flag, threshold: model.threshold, simple_rule_flag: ruleC, basis,
                        meaning: `Chance that the balance falls under ${inr(floor)} on or before day ${horizon}.` };
     const score = pyRound(100 * (1 - prob), 0);
     result.health = { score, status: score >= 70 ? "On track" : score >= 40 ? "Watch" : "At risk" };
@@ -378,27 +438,82 @@
                rationale: `At ${inr(pace)} a day about ${inr(Math.max(projectedEnd, 0))} remains at month end.`,
                next_step: "Move part of the expected surplus to savings on the day the next allowance arrives." });
     }
-    result.next_month_budget = budget(p, allowance, monthDays, today, cats, byCat, f);
+    /* this month's savings target */
+    const projectedEnd = balance - pace * daysLeft - upcoming;
+    if (goal !== null) {
+      const limit = daysLeft > 0 ? (available - goal) / daysLeft : null;
+      const reachable = available - goal >= 0;
+      result.savings_target = { target: goal, projected_month_end_balance: pyRound(projectedEnd, 2), on_track: projectedEnd >= goal,
+                                shortfall: pyRound(Math.max(0, goal - projectedEnd), 2), reachable,
+                                daily_limit_to_hit_target: limit === null ? null : pyRound(Math.max(limit, 0), 2) };
+      if (goal > 0 && projectedEnd < goal)
+        f.push({ priority: "Investigate and improve", title: `The savings target of ${inr(goal)} is out of reach at this pace`,
+                 evidence: { target: goal, projected_month_end_balance: pyRound(projectedEnd, 2) },
+                 rationale: `At ${inr(pace)} a day the month ends ${inr(goal - projectedEnd)} short of the target.`,
+                 next_step: (reachable && limit !== null)
+                   ? `Spend at most ${inr(Math.floor(limit))} a day to end the month with ${inr(goal)} saved.`
+                   : "The money left is already below the target. Aim to end the month above zero and carry the target into next month." });
+    }
+
+    /* a plan to save for */
+    let planSetAside = 0, planName = null;
+    if (plan !== null) {
+      planName = String(plan.name || "").trim() || "Your plan";
+      const remaining = Math.max(0, pAmount - pSaved);
+      const need = remaining / pMonths;
+      const flexMonth = spentFlex / today * monthDays;
+      const surplus = allowance - (spentFixed + upcoming + flexMonth);
+      const gap = need + (goal || 0) - surplus;
+      const capacity = surplus - (goal || 0) + 0.25 * flexMonth;
+      const status = remaining === 0 ? "Already funded" : gap <= 0 ? "On track"
+        : (flexMonth > 0 && gap <= 0.5 * flexMonth) ? "Needs cuts" : "Not realistic at this pace";
+      planSetAside = ceil50(need);
+      const months25 = (remaining > 0 && capacity > 0) ? Math.ceil(remaining / capacity - 1e-9) : null;
+      result.plan = { name: planName, amount: pAmount, months: pMonths, saved_so_far: pSaved, remaining: pyRound(remaining, 2),
+                      save_per_month: pyRound(need, 2), save_per_day: pyRound(need / monthDays, 2),
+                      monthly_surplus_at_current_pace: pyRound(surplus, 2), monthly_gap: pyRound(Math.max(gap, 0), 2),
+                      cut_share_of_flexible: (gap > 0 && flexMonth > 0) ? pyRound(gap / flexMonth, 4) : 0.0,
+                      months_needed_if_flexible_cut_25pct: months25, status };
+      if (status === "On track")
+        f.push({ priority: "Monitor", title: `${planName} can be funded on time`,
+                 evidence: { save_per_month: pyRound(need, 2), months: pMonths },
+                 rationale: `Saving ${inr(need)} a month for ${monthsText(pMonths)} reaches ${inr(pAmount)}.`,
+                 next_step: `Move ${inr(planSetAside)} aside on the day each allowance arrives.` });
+      else if (status === "Needs cuts")
+        f.push({ priority: "Investigate and improve", title: `${planName} needs ${inr(need)} saved every month from now`,
+                 evidence: { save_per_month: pyRound(need, 2), monthly_gap: pyRound(gap, 2) },
+                 rationale: `At this month's pace you are ${inr(gap)} a month short, which is ${fix(100 * gap / flexMonth, 0)}% of your flexible spending.`,
+                 next_step: "Follow the budget for next month. It sets the plan money aside first." });
+      else if (status === "Not realistic at this pace")
+        f.push({ priority: "Investigate and improve", title: `${planName} is not realistic in ${monthsText(pMonths)} at this pace`,
+                 evidence: { save_per_month: pyRound(need, 2), monthly_gap: pyRound(gap, 2) },
+                 rationale: `It needs ${inr(need)} a month, and at this month's pace you are ${inr(gap)} a month short.`,
+                 next_step: months25 ? `Cut flexible spending by a quarter and it takes about ${monthsText(months25)}, or lower the amount.`
+                                     : "Bring this month's spending under the allowance first, then lower the amount or allow more time." });
+    }
+
+    result.next_month_budget = budget(p, allowance, monthDays, today, cats, byCat, f, planName, planSetAside);
     return result;
   }
 
-  function budget(p, allowance, monthDays, today, cats, byCat, findings) {
+  function budget(p, allowance, monthDays, today, cats, byCat, findings, planName, planAmt) {
     const fixedLines = cats.filter(c => c.fixed).map(c => ({ line: c.category, amount: c.amount + (byCat.get(c.category).upcoming || 0) }));
     byCat.forEach((v, name) => { if (v.amount === 0 && v.upcoming) fixedLines.push({ line: name, amount: v.upcoming }); });
     const fixedTotal = sum(fixedLines.map(l => l.amount));
     let savings = has(p, "savings_goal") ? p.savings_goal : 0.05 * allowance;
     let buffer = (has(p, "buffer_share") ? p.buffer_share : 0.10) * allowance;
-    if (fixedTotal + savings + buffer > allowance) {
-      const over = fixedTotal + savings + buffer - allowance;
-      const cutS = Math.min(savings, over);
-      savings -= cutS;
-      buffer = Math.max(0, buffer - (over - cutS));
+    planAmt = planAmt || 0;
+    let over = fixedTotal + savings + buffer + planAmt - allowance;
+    if (over > 0) {                                       // give up savings first, then the buffer, then the plan
+      let cut = Math.min(savings, over); savings -= cut; over -= cut;
+      cut = Math.min(buffer, over); buffer -= cut; over -= cut;
+      cut = Math.min(planAmt, over); planAmt -= cut; over -= cut;
       findings.push({ priority: "Investigate and improve", title: "Fixed bills leave little room for savings",
                       evidence: { fixed_bills: pyRound(fixedTotal, 2), allowance },
-                      rationale: "Fixed bills, the buffer and the savings goal together exceed the allowance.",
+                      rationale: "Fixed bills and the money set aside together exceed the allowance.",
                       next_step: "Review recurring bills and subscriptions first." });
     }
-    const pool = Math.max(0, allowance - fixedTotal - savings - buffer);
+    const pool = Math.max(0, allowance - fixedTotal - savings - buffer - planAmt);
     const flex = cats.filter(c => !c.fixed);
     const projected = {}, alloc = {}, weight = {};
     flex.forEach(c => { projected[c.category] = c.amount / today * monthDays; alloc[c.category] = projected[c.category]; });
@@ -423,14 +538,16 @@
     flex.forEach(c => lines.push({ line: c.category, amount: round50(alloc[c.category]), type: "flexible",
                                    change_vs_current_pace: round50(alloc[c.category] - projected[c.category]) }));
     lines.push({ line: "Emergency buffer", amount: round50(buffer), type: "buffer" });
-    lines.push({ line: "Savings", amount: round50(savings + (need > 0 ? 0 : -need)), type: "savings" });
+    const savingsLine = { line: "Savings", amount: round50(savings + (need > 0 ? 0 : -need)), type: "savings" };
+    lines.push(savingsLine);
+    if (planName !== null && planName !== undefined) lines.push({ line: `Plan: ${planName}`, amount: round50(planAmt), type: "plan" });
     const drift = allowance - sum(lines.map(l => l.amount));
-    const target = lines.slice().sort((a, b) => b.amount - a.amount).find(l => l.type === "flexible") || lines[lines.length - 1];
+    const target = lines.slice().sort((a, b) => b.amount - a.amount).find(l => l.type === "flexible") || savingsLine;
     target.amount += drift;
     const flexibleTotal = sum(lines.filter(l => l.type === "flexible").map(l => l.amount));
     return { lines, total: sum(lines.map(l => l.amount)),
              flexible_per_day: pyRound(flexibleTotal / monthDays, 2), flexible_per_week: pyRound(flexibleTotal / monthDays * 7, 2),
-             method: "Fixed bills are kept. A buffer and savings are set aside. Flexible categories start from " +
+             method: "Fixed bills are kept. A buffer, savings and any plan money are set aside. Flexible categories start from " +
                      "this month's pace and are cut to fit, with essential categories cut at half the rate of the rest." };
   }
 
@@ -735,6 +852,8 @@
       parts.push(`The chance of running short is ${fix(100 * w.probability, 0)}%, so your status is ${health.status}.`);
       const flex = (result.categories || []).filter(c => !c.fixed).slice(0, 2);
       if (flex.length) parts.push("Your largest flexible spending is " + flex.map(c => `${c.category} (${inr(c.amount)})`).join(" and ") + ", so start there.");
+      const plan = result.plan;
+      if (plan && plan.remaining > 0) parts.push(`For ${plan.name}, save ${inr(plan.save_per_month)} a month for the next ${monthsText(plan.months)}.`);
     } else if (result.mode === "business") {
       if (health.score === null || health.score === undefined) parts.push("There is not enough data for an overall health score.");
       else parts.push(`Overall financial health is ${fix(health.score, 0)} out of 100, which is ${health.status}.`);
@@ -746,7 +865,7 @@
   }
 
   return { diagnoseStudent, diagnoseBusiness, appraiseInvestments, savingsScenarios, explain, inr, pyRound,
-           InputError, MODEL, SAMPLES, DEFAULT_THRESHOLDS };
+           InputError, MODEL, MODEL_TOTALS, SAMPLES, DEFAULT_THRESHOLDS };
 });
 </script>
 <script>
@@ -769,7 +888,7 @@
   const head = h => `<div class="score"><div class="dial ${tone(h.status) ? "is-" + tone(h.status) : ""}">${h.score === null ? "?" : Math.round(h.score)}</div>
     <div><div class="status ${tone(h.status) ? "t-" + tone(h.status) : ""}">${esc(h.status)}</div>
     <div class="hint" style="margin:0">Health score out of 100${h.note ? ". " + esc(h.note) : ""}</div></div></div>`;
-  const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+  const tile = (v, l, cls) => `<div class="tile"><b${cls ? ` class="${cls}"` : ""}>${v}</b><span>${l}</span></div>`;
   const findings = list => "<h3>What to do, in order</h3>" + list.map(f => `<div class="finding ${ptone(f.priority)}">
     <span class="tag">${esc(f.priority)}</span><b>${esc(f.title)}</b>${esc(f.rationale)}<small>Next step: ${esc(f.next_step)}</small></div>`).join("");
   function guard(out, fn) {
@@ -778,23 +897,61 @@
   }
   const val = id => $(id).value.trim();
 
+  const S_FIXED = [["hostel", "Hostel or rent"], ["phone", "Phone and internet"], ["fees", "Fees and study material"]];
+  const S_FLEX = [["food", "Food"], ["travel", "Travel"], ["shopping", "Shopping"], ["outings", "Outings and entertainment"],
+                  ["health", "Health"], ["misc", "Miscellaneous"]];
+  $("s-fixed").innerHTML = S_FIXED.map(f => box("s-seg-", f)).join("");
+  $("s-flex").innerHTML = S_FLEX.map(f => box("s-seg-", f)).join("");
+  let extraCount = 0;
+  function addSegment(name, amount) {
+    const n = ++extraCount, row = document.createElement("div");
+    row.className = "extra-row";
+    row.innerHTML = `<input id="s-extra-name-${n}" type="text" maxlength="30" placeholder="Segment name" aria-label="Segment name">
+      <input id="s-extra-amount-${n}" type="number" min="0" step="any" placeholder="Amount" aria-label="Amount spent so far">
+      <button class="ghost" type="button" aria-label="Remove this segment">Remove</button>`;
+    row.querySelector("button").addEventListener("click", () => row.remove());
+    $("s-extra").appendChild(row);
+    if (name !== undefined) { row.children[0].value = name; row.children[1].value = amount; } else row.children[0].focus();
+  }
+  $("s-add").addEventListener("click", () => addSegment());
+  const amountOf = id => (val(id) === "" ? 0 : Number(val(id)));
+
   function runStudent(ev) {
     if (ev) ev.preventDefault();
     guard("out-student", () => {
-      const transactions = $("s-tx").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-        const p = l.split(",").map(x => x.trim());
-        return { day: Number(p[0]), amount: Number(p[1]), category: p[2] || null, fixed: /^(y|yes|true|1)$/i.test(p[3] || "") };
+      const segments = S_FIXED.map(f => ({ category: f[1], amount: amountOf("s-seg-" + f[0]), fixed: true }))
+        .concat(S_FLEX.map(f => ({ category: f[1], amount: amountOf("s-seg-" + f[0]), fixed: false })));
+      document.querySelectorAll("#s-extra .extra-row").forEach(row => {
+        const name = row.children[0].value.trim(), amount = row.children[1].value.trim();
+        if (name !== "" || amount !== "") segments.push({ category: name || "Extra", amount: amount === "" ? 0 : Number(amount), fixed: false });
       });
-      const body = { allowance: Number(val("s-allowance")), today: Number(val("s-today")), month_days: Number(val("s-days") || 30), transactions };
+      const body = { allowance: Number(val("s-allowance")), today: Number(val("s-today")), month_days: Number(val("s-days") || 30), segments };
       if (val("s-savings") !== "") body.savings_goal = Number(val("s-savings"));
+      if (val("s-plan-amount") !== "")
+        body.plan = { name: val("s-plan-name"), amount: Number(val("s-plan-amount")), months: Number(val("s-plan-months")), saved_so_far: amountOf("s-plan-saved") };
       const r = F.diagnoseStudent(body);
       if (r.health.score === null) return head(r.health) + findings(r.findings);
-      const b = r.next_month_budget;
+      const b = r.next_month_budget, t = r.savings_target, plan = r.plan;
+      let savingsHtml = "", planHtml = "";
+      if (t) savingsHtml = `<h3>Savings this month</h3><div class="tiles">` + tile(rupees(t.target), "Your target")
+        + tile(rupees(t.projected_month_end_balance), "Left at month end at this pace")
+        + tile(t.daily_limit_to_hit_target === null ? "n/a" : (t.reachable ? rupees(Math.floor(t.daily_limit_to_hit_target)) : "Out of reach"), "Daily limit to hit the target") + "</div>";
+      if (plan) {
+        const tones = { "On track": "t-good", "Already funded": "t-good", "Needs cuts": "t-watch", "Not realistic at this pace": "t-risk" };
+        const alt = plan.months_needed_if_flexible_cut_25pct;
+        const note = plan.status === "Already funded" ? "You have already saved the full amount."
+          : plan.status === "On track" ? "At this month's pace you can cover it without changing your spending."
+          : `At this month's pace you are ${rupees(plan.monthly_gap)} a month short.` + (plan.status === "Not realistic at this pace" && alt ? ` Cutting flexible spending by a quarter would take about ${alt} month${alt === 1 ? "" : "s"}.` : " The budget below sets the plan money aside first.");
+        planHtml = `<h3>Your plan: ${esc(plan.name)}</h3><div class="tiles">` + tile(rupees(plan.save_per_month), "Save every month from now")
+          + tile(rupees(plan.save_per_day), "That is per day") + tile(`${plan.months} month${plan.months === 1 ? "" : "s"}`, "Time you have")
+          + tile(esc(plan.status), "Status", tones[plan.status]) + "</div>"
+          + `<p class="hint">You need ${rupees(plan.amount)} and have saved ${rupees(plan.saved_so_far)}, so ${rupees(plan.remaining)} is left to save. ${note}</p>`;
+      }
       return head(r.health) + `<div class="explain">${esc(F.explain(r))}</div><div class="tiles">`
         + tile(rupees(r.summary.balance), "Balance left") + tile(r.run_out.day ? "Day " + r.run_out.day : "Lasts the month", "Money runs out")
         + tile(rupees(Math.floor(r.run_out.safe_to_spend_per_day)), "Safe to spend per day") + tile(Math.round(100 * r.warning.probability) + "%", "Chance of running short") + "</div>"
-        + findings(r.findings)
-        + `<h3>Where the money went</h3><div class="scroll"><table><tr><th>Category</th><th class="num">Spent</th><th class="num">Share</th><th></th><th>Type</th></tr>`
+        + findings(r.findings) + savingsHtml + planHtml
+        + `<h3>Where the money went</h3><div class="scroll"><table><tr><th>Segment</th><th class="num">Spent</th><th class="num">Share</th><th></th><th>Type</th></tr>`
         + r.categories.map(c => `<tr><td>${esc(c.category)}</td><td class="num">${rupees(c.amount)}</td><td class="num">${Math.round(100 * c.share)}%</td>
             <td><div class="bar"><i style="width:${Math.round(100 * c.share / r.categories[0].share)}%"></i></div></td><td>${c.fixed ? "Fixed bill" : "Flexible"}</td></tr>`).join("")
         + `</table></div><h3>Budget for next month</h3><div class="scroll"><table><tr><th>Line</th><th class="num">Amount</th><th class="num">Change from this month's pace</th></tr>`
@@ -859,8 +1016,13 @@
   }
 
   const S = F.SAMPLES;
-  $("s-allowance").value = S.student.allowance; $("s-today").value = S.student.today; $("s-days").value = S.student.month_days; $("s-savings").value = S.student.savings_goal;
-  $("s-tx").value = S.student.transactions.map(t => [t.day, t.amount, t.category, t.fixed ? "yes" : "no"].join(", ")).join("\n");
+  const G = S.student_segments;
+  $("s-allowance").value = G.allowance; $("s-today").value = G.today; $("s-days").value = G.month_days; $("s-savings").value = G.savings_goal;
+  G.segments.forEach(seg => {
+    const known = S_FIXED.concat(S_FLEX).find(f => f[1] === seg.category);
+    if (known) $("s-seg-" + known[0]).value = seg.amount; else addSegment(seg.category, seg.amount);
+  });
+  $("s-plan-name").value = G.plan.name; $("s-plan-amount").value = G.plan.amount; $("s-plan-months").value = G.plan.months; $("s-plan-saved").value = G.plan.saved_so_far;
   B_FIELDS.forEach(f => { if (S.business[f[0]] !== undefined) $("b-" + f[0]).value = S.business[f[0]]; });
   B_PRIOR.forEach(f => { if (S.business.prior[f[0]] !== undefined) $("p-" + f[0]).value = S.business.prior[f[0]]; });
   $("i-rate").value = 100 * S.invest.discount_rate; $("i-cash").value = S.invest.cash; $("i-reserve").value = S.invest.reserve;
