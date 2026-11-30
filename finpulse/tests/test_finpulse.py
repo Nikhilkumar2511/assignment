@@ -91,6 +91,82 @@ def test_student_bad_input_is_rejected(payload, message):
         diagnose_student(payload)
 
 
+# ------------------------------------------------------------------ segments, savings target and plan
+def test_segments_give_the_same_headline_figures_as_dated_spending():
+    r = diagnose_student(sample("student_segments"))
+    assert r["input_mode"] == "segments" and r["summary"]["spent"] == 8650 and r["summary"]["balance"] == 1350
+    assert r["run_out"]["day"] == 21 and r["run_out"]["safe_to_spend_per_day"] == 112.5
+    assert r["pace"]["last_7_days_per_day"] is None          # totals cannot show the last week
+    assert r["warning"]["basis"] == "model 0.1-synthetic-totals" and r["warning"]["flag"]
+    assert [c["category"] for c in r["categories"][:2]] == ["Food", "Outings and entertainment"]
+    fixed = {c["category"] for c in r["categories"] if c["fixed"]}
+    assert fixed == {"Phone and internet", "Fees and study material"}
+
+
+def test_savings_target_check():
+    t = diagnose_student(sample("student_segments"))["savings_target"]
+    assert t["target"] == 500 and t["on_track"] is False and t["reachable"] is True
+    assert t["projected_month_end_balance"] == round(1350 - 8650 / 18 * 12, 2)
+    assert t["daily_limit_to_hit_target"] == round((1350 - 500) / 12, 2)
+    calm = diagnose_student({"allowance": 10000, "today": 15, "savings_goal": 1000,
+                             "segments": [{"category": "Food", "amount": 2700}]})
+    assert calm["savings_target"]["on_track"] is True and calm["savings_target"]["shortfall"] == 0
+    assert "savings target" not in titles(calm)
+
+
+def test_plan_needs_cuts_and_is_set_aside_in_the_budget():
+    r = diagnose_student(sample("student_segments"))
+    plan = r["plan"]
+    assert plan["save_per_month"] == 2000 and plan["save_per_day"] == round(2000 / 30, 2) and plan["status"] == "Needs cuts"
+    flex_month = 7600 / 18 * 30
+    surplus = 10000 - (1050 + flex_month)
+    assert plan["monthly_surplus_at_current_pace"] == round(surplus, 2)
+    assert plan["monthly_gap"] == round(2000 + 500 - surplus, 2)
+    lines = {l["line"]: l for l in r["next_month_budget"]["lines"]}
+    assert lines["Plan: Trip home"] == {"line": "Plan: Trip home", "amount": 2000, "type": "plan"}
+    assert r["next_month_budget"]["total"] == 10000
+    flexible = sum(l["amount"] for l in r["next_month_budget"]["lines"] if l["type"] == "flexible")
+    assert flexible == 10000 - 1050 - 1000 - 500 - 2000
+    assert "Trip home needs 2,000 saved every month" in titles(r)
+
+
+def test_plan_statuses():
+    base = {"allowance": 10000, "today": 15, "segments": [{"category": "Food", "amount": 2700}]}
+    easy = diagnose_student({**base, "plan": {"name": "Laptop bag", "amount": 3000, "months": 3}})
+    assert easy["plan"]["status"] == "On track" and "can be funded on time" in titles(easy)
+    funded = diagnose_student({**base, "plan": {"amount": 3000, "months": 3, "saved_so_far": 3000}})
+    assert funded["plan"]["status"] == "Already funded" and funded["plan"]["save_per_month"] == 0
+    assert funded["plan"]["name"] == "Your plan"
+    hard = diagnose_student({**base, "plan": {"name": "Phone", "amount": 60000, "months": 2}})
+    assert hard["plan"]["status"] == "Not realistic at this pace"
+    assert hard["plan"]["months_needed_if_flexible_cut_25pct"] == 11       # 60000 / (4600 + 0.25 * 5400) = 10.08, rounded up
+    assert hard["next_month_budget"]["total"] == 10000
+    assert all(l["amount"] >= 0 for l in hard["next_month_budget"]["lines"])
+    uneven = diagnose_student({**base, "plan": {"name": "Trip", "amount": 5000, "months": 3}})
+    plan_line = next(l for l in uneven["next_month_budget"]["lines"] if l["type"] == "plan")
+    assert plan_line["amount"] == 1700 and plan_line["amount"] * 3 >= 5000   # rounded up so the plan is fully funded
+
+
+@pytest.mark.parametrize("payload, message", [
+    ({"allowance": 10000, "today": 5, "segments": [{"category": "Food", "amount": 100}],
+      "transactions": [{"day": 2, "amount": 100}]}, "not both"),
+    ({"allowance": 10000, "today": 5, "segments": [{"category": "Food", "amount": -1}]}, "segment 1"),
+    ({"allowance": 10000, "today": 5, "savings_goal": -1}, "savings_goal"),
+    ({"allowance": 10000, "today": 5, "plan": {"amount": 0, "months": 3}}, "plan amount"),
+    ({"allowance": 10000, "today": 5, "plan": {"amount": 500, "months": 0}}, "plan months"),
+    ({"allowance": 10000, "today": 5, "plan": {"amount": 500, "months": 3, "saved_so_far": -2}}, "saved_so_far"),
+])
+def test_segment_and_plan_bad_input_is_rejected(payload, message):
+    with pytest.raises(InputError, match=message):
+        diagnose_student(payload)
+
+
+def test_empty_segments_ask_for_amounts():
+    r = diagnose_student({"allowance": 10000, "today": 4, "segments": [{"category": "Food", "amount": 0}]})
+    assert r["health"]["status"] == "Insufficient evidence"
+    assert "in each segment" in r["findings"][0]["next_step"]
+
+
 def test_savings_scenarios_match_the_blueprint_table():
     values = [s["value"] for s in savings_scenarios(500, 24)["scenarios"]]
     assert [round(v) for v in values] == [12000, 12716, 13487]
@@ -168,7 +244,7 @@ def test_investment_appraisal_figures_and_reserve_check():
 
 # ------------------------------------------------------------------ explanations
 def test_template_explanation_uses_only_figures_from_the_result():
-    for name, fn in (("student", diagnose_student), ("business", diagnose_business)):
+    for name, fn in (("student", diagnose_student), ("student_segments", diagnose_student), ("business", diagnose_business)):
         result = fn(sample(name))
         assert unsupported_numbers(template_explanation(result), result) == []
 
@@ -197,6 +273,17 @@ def test_api_student_and_business_round_trip():
     assert i.status_code == 200 and len(i.json()["options"]) == 3
     v = client.post("/api/student/savings", json={"monthly": 500, "months": 24})
     assert v.status_code == 200 and v.json()["paid_in"] == 12000
+
+
+def test_api_accepts_segments_and_a_plan():
+    r = client.post("/api/student/diagnose", json=sample("student_segments"))
+    assert r.status_code == 200
+    body = r.json()
+    assert body["input_mode"] == "segments" and body["plan"]["save_per_month"] == 2000
+    assert "For Trip home, save 2,000 a month for the next 3 months." in body["explanation"]
+    assert client.get("/api/samples/student_segments").json()["plan"]["months"] == 3
+    bad = client.post("/api/student/diagnose", json={"allowance": 10000, "today": 5, "plan": {"amount": 500, "months": 0}})
+    assert bad.status_code == 422
 
 
 def test_api_rejects_bad_requests_with_a_readable_message():

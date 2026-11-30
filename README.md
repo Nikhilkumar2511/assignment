@@ -28,7 +28,7 @@ the tests, open a pull request.
 ```bash
 cd finpulse
 pip install -r requirements.txt
-python3 -m pytest -q        # 30 tests, including the Python-versus-website comparison
+python3 -m pytest -q        # 42 tests, including the Python-versus-website comparison
 python3 site/build.py       # rebuilds docs/index.html after any change under finpulse/site/
 ```
 

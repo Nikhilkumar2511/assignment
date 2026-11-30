@@ -48,6 +48,10 @@ def template_explanation(result: dict) -> str:
         if flex:
             parts.append("Your largest flexible spending is " + " and ".join(
                 f"{c['category']} ({inr(c['amount'])})" for c in flex) + ", so start there.")
+        plan = result.get("plan")
+        if plan and plan["remaining"] > 0:
+            parts.append(f"For {plan['name']}, save {inr(plan['save_per_month'])} a month for the next "
+                         f"{plan['months']} month{'' if plan['months'] == 1 else 's'}.")
     elif result.get("mode") == "business":
         if health.get("score") is None:
             parts.append("There is not enough data for an overall health score.")

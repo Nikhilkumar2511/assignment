@@ -44,11 +44,26 @@ class UpcomingBill(BaseModel):
     category: Optional[str] = None
 
 
+class Segment(BaseModel):
+    category: Optional[str] = None
+    amount: float = Field(ge=0, description="Total spent in this segment so far this month")
+    fixed: bool = Field(False, description="True for a recurring bill such as rent or a phone plan")
+
+
+class Plan(BaseModel):
+    name: Optional[str] = None
+    amount: float = Field(gt=0, description="Money the plan needs")
+    months: int = Field(ge=1, le=60, description="Months from now until the money is needed")
+    saved_so_far: float = Field(0, ge=0)
+
+
 class StudentRequest(BaseModel):
     allowance: float = Field(gt=0, description="Money received for the month")
     today: int = Field(ge=1, le=31, description="Day of the month the diagnosis is for")
     month_days: int = Field(30, ge=28, le=31)
-    transactions: list[Transaction] = []
+    transactions: list[Transaction] = Field([], description="Dated spending. Use this or segments, not both")
+    segments: list[Segment] = Field([], description="One total per segment, when there is no day-by-day record")
+    plan: Optional[Plan] = Field(None, description="Something to save for over the coming months")
     upcoming_fixed: list[UpcomingBill] = []
     savings_goal: Optional[float] = Field(None, ge=0)
     buffer_share: Optional[float] = Field(None, ge=0, le=0.5)
@@ -120,7 +135,8 @@ def health():
 
 @app.post("/api/student/diagnose")
 def student_diagnose(body: StudentRequest, explain: Explain = Query("template")):
-    """Run-out date, safe daily spend, early-warning probability, category diagnosis and next-month budget."""
+    """Run-out date, safe daily spend, early-warning probability, category diagnosis, savings target check,
+    plan-ahead calculation and next-month budget."""
     return _run(diagnose_student, body.model_dump(exclude_none=True), explain)
 
 
@@ -146,7 +162,7 @@ def business_invest(body: InvestRequest):
 
 
 @app.get("/api/samples/{name}")
-def sample(name: Literal["student", "business", "invest"]):
+def sample(name: Literal["student", "student_segments", "business", "invest"]):
     """Synthetic sample requests for the demo page."""
     return json.loads((ROOT / "samples" / f"{name}_sample.json").read_text())
 

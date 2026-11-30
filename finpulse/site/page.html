@@ -49,6 +49,10 @@
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .run { margin-top: 16px; width: 100%; padding: 11px; border: 0; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font: 600 15px var(--text); cursor: pointer; }
   .hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  .ghost { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--accent); font: 500 14px var(--text); cursor: pointer; }
+  .extra-row { display: grid; grid-template-columns: minmax(0, 1fr) 104px auto; gap: 8px; margin-top: 8px; align-items: center; }
+  .extra-row .ghost { margin-top: 0; padding: 8px 10px; color: var(--muted); }
+  form h3:first-of-type { margin-top: 14px; }
   .score { display: flex; gap: 16px; align-items: center; }
   .dial { flex: none; width: 78px; height: 78px; border-radius: 50%; border: 6px solid var(--muted); display: grid; place-items: center; font: 500 25px var(--data); }
   .status { font-size: 19px; font-weight: 600; }
@@ -92,16 +96,31 @@
   <section id="view-student" class="bench">
     <form class="panel" id="form-student">
       <h2>Your month so far</h2>
-      <p class="lead">The figures below are an example student. Replace them with your own.</p>
+      <p class="lead">These figures are an example student. Replace them with your own. Leave a box empty if it does not apply.</p>
+      <h3>Money you get</h3>
       <div class="two">
         <div><label for="s-allowance">Monthly allowance (₹)</label><input id="s-allowance" type="number" min="1" step="any"></div>
         <div><label for="s-today">Today, day of month</label><input id="s-today" type="number" min="1" max="31"></div>
         <div><label for="s-days">Days in this month</label><input id="s-days" type="number" min="28" max="31"></div>
-        <div><label for="s-savings">Savings goal (₹)</label><input id="s-savings" type="number" min="0" step="any"></div>
       </div>
-      <label for="s-tx">Spending, one per line: day, amount, category, fixed bill (yes or no)</label>
-      <textarea id="s-tx" spellcheck="false"></textarea>
-      <p class="hint">Mark recurring bills as fixed so they are not projected forward.</p>
+      <h3>Fixed bills paid so far (₹)</h3>
+      <div class="two" id="s-fixed"></div>
+      <h3>Everyday spending so far (₹)</h3>
+      <div class="two" id="s-flex"></div>
+      <div id="s-extra"></div>
+      <button class="ghost" type="button" id="s-add">Add a segment</button>
+      <h3>Savings</h3>
+      <div class="two">
+        <div><label for="s-savings">Target saving this month (₹)</label><input id="s-savings" type="number" min="0" step="any"></div>
+      </div>
+      <h3>A plan to save for</h3>
+      <div class="two">
+        <div><label for="s-plan-name">What is it for?</label><input id="s-plan-name" type="text" maxlength="40"></div>
+        <div><label for="s-plan-amount">Amount needed (₹)</label><input id="s-plan-amount" type="number" min="0" step="any"></div>
+        <div><label for="s-plan-months">Months from now</label><input id="s-plan-months" type="number" min="1" max="60"></div>
+        <div><label for="s-plan-saved">Already saved (₹)</label><input id="s-plan-saved" type="number" min="0" step="any"></div>
+      </div>
+      <p class="hint">Leave the amount empty if you have no plan. Plan money is counted separately from your monthly savings target.</p>
       <button class="run" type="submit">Diagnose my month</button>
     </form>
     <div class="panel" id="out-student" aria-live="polite"></div>
@@ -154,17 +173,18 @@
       <p>FINPULSE AI turns a month of spending, or one period of accounts, into a diagnosis: what the position is, why, and what to do first. It has three layers.</p>
       <ul>
         <li><b>Rules and formulas.</b> Every ratio, date and budget line is a fixed calculation you can trace. The business diagnosis is entirely rule-based.</li>
-        <li><b>A trained model.</b> The student early warning is a logistic regression with six inputs. It estimates the chance that the balance falls under 5% of the allowance five or more days before month end.</li>
+        <li><b>A trained model.</b> The student early warning is a logistic regression. It estimates the chance that the balance falls under 5% of the allowance five or more days before month end. The form on this site asks for one amount per segment, so it uses a version with four inputs built from those totals. With a day-by-day record the model uses six.</li>
         <li><b>A language model, optional.</b> The server version can rewrite a result in friendlier words. This website does not use it. The explanations here are built from the calculated figures.</li>
       </ul>
       <h3>How the early-warning model tested</h3>
       <div class="scroll"><table>
         <tr><th>Method, checked on day 10</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Students flagged</th></tr>
-        <tr><td>Trained model</td><td class="num">68.8%</td><td class="num">80.4%</td><td class="num">42.4%</td></tr>
+        <tr><td>Totals-only model, used by the form on this site</td><td class="num">65.1%</td><td class="num">81.1%</td><td class="num">45.2%</td></tr>
+        <tr><td>Day-by-day model, used when every spend is dated</td><td class="num">68.8%</td><td class="num">80.4%</td><td class="num">42.4%</td></tr>
         <tr><td>Simple pace rule</td><td class="num">67.7%</td><td class="num">77.6%</td><td class="num">41.6%</td></tr>
         <tr><td>Naive rule: spent more than the pro-rata share</td><td class="num">42.6%</td><td class="num">99.0%</td><td class="num">84.3%</td></tr>
       </table></div>
-      <p class="hint">Held-out synthetic student-months, mean of three random seeds. The model was trained on 113,813 synthetic student-months.</p>
+      <p class="hint">Held-out synthetic student-months, mean of three random seeds. Both models were trained on 113,813 synthetic student-months. Asking only for totals costs about 4 points of precision.</p>
       <h3>Limits</h3>
       <ul>
         <li>All training and sample data is synthetic. Accuracy on real students is not known yet.</li>
@@ -202,7 +222,7 @@
   const head = h => `<div class="score"><div class="dial ${tone(h.status) ? "is-" + tone(h.status) : ""}">${h.score === null ? "?" : Math.round(h.score)}</div>
     <div><div class="status ${tone(h.status) ? "t-" + tone(h.status) : ""}">${esc(h.status)}</div>
     <div class="hint" style="margin:0">Health score out of 100${h.note ? ". " + esc(h.note) : ""}</div></div></div>`;
-  const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+  const tile = (v, l, cls) => `<div class="tile"><b${cls ? ` class="${cls}"` : ""}>${v}</b><span>${l}</span></div>`;
   const findings = list => "<h3>What to do, in order</h3>" + list.map(f => `<div class="finding ${ptone(f.priority)}">
     <span class="tag">${esc(f.priority)}</span><b>${esc(f.title)}</b>${esc(f.rationale)}<small>Next step: ${esc(f.next_step)}</small></div>`).join("");
   function guard(out, fn) {
@@ -211,23 +231,61 @@
   }
   const val = id => $(id).value.trim();
 
+  const S_FIXED = [["hostel", "Hostel or rent"], ["phone", "Phone and internet"], ["fees", "Fees and study material"]];
+  const S_FLEX = [["food", "Food"], ["travel", "Travel"], ["shopping", "Shopping"], ["outings", "Outings and entertainment"],
+                  ["health", "Health"], ["misc", "Miscellaneous"]];
+  $("s-fixed").innerHTML = S_FIXED.map(f => box("s-seg-", f)).join("");
+  $("s-flex").innerHTML = S_FLEX.map(f => box("s-seg-", f)).join("");
+  let extraCount = 0;
+  function addSegment(name, amount) {
+    const n = ++extraCount, row = document.createElement("div");
+    row.className = "extra-row";
+    row.innerHTML = `<input id="s-extra-name-${n}" type="text" maxlength="30" placeholder="Segment name" aria-label="Segment name">
+      <input id="s-extra-amount-${n}" type="number" min="0" step="any" placeholder="Amount" aria-label="Amount spent so far">
+      <button class="ghost" type="button" aria-label="Remove this segment">Remove</button>`;
+    row.querySelector("button").addEventListener("click", () => row.remove());
+    $("s-extra").appendChild(row);
+    if (name !== undefined) { row.children[0].value = name; row.children[1].value = amount; } else row.children[0].focus();
+  }
+  $("s-add").addEventListener("click", () => addSegment());
+  const amountOf = id => (val(id) === "" ? 0 : Number(val(id)));
+
   function runStudent(ev) {
     if (ev) ev.preventDefault();
     guard("out-student", () => {
-      const transactions = $("s-tx").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-        const p = l.split(",").map(x => x.trim());
-        return { day: Number(p[0]), amount: Number(p[1]), category: p[2] || null, fixed: /^(y|yes|true|1)$/i.test(p[3] || "") };
+      const segments = S_FIXED.map(f => ({ category: f[1], amount: amountOf("s-seg-" + f[0]), fixed: true }))
+        .concat(S_FLEX.map(f => ({ category: f[1], amount: amountOf("s-seg-" + f[0]), fixed: false })));
+      document.querySelectorAll("#s-extra .extra-row").forEach(row => {
+        const name = row.children[0].value.trim(), amount = row.children[1].value.trim();
+        if (name !== "" || amount !== "") segments.push({ category: name || "Extra", amount: amount === "" ? 0 : Number(amount), fixed: false });
       });
-      const body = { allowance: Number(val("s-allowance")), today: Number(val("s-today")), month_days: Number(val("s-days") || 30), transactions };
+      const body = { allowance: Number(val("s-allowance")), today: Number(val("s-today")), month_days: Number(val("s-days") || 30), segments };
       if (val("s-savings") !== "") body.savings_goal = Number(val("s-savings"));
+      if (val("s-plan-amount") !== "")
+        body.plan = { name: val("s-plan-name"), amount: Number(val("s-plan-amount")), months: Number(val("s-plan-months")), saved_so_far: amountOf("s-plan-saved") };
       const r = F.diagnoseStudent(body);
       if (r.health.score === null) return head(r.health) + findings(r.findings);
-      const b = r.next_month_budget;
+      const b = r.next_month_budget, t = r.savings_target, plan = r.plan;
+      let savingsHtml = "", planHtml = "";
+      if (t) savingsHtml = `<h3>Savings this month</h3><div class="tiles">` + tile(rupees(t.target), "Your target")
+        + tile(rupees(t.projected_month_end_balance), "Left at month end at this pace")
+        + tile(t.daily_limit_to_hit_target === null ? "n/a" : (t.reachable ? rupees(Math.floor(t.daily_limit_to_hit_target)) : "Out of reach"), "Daily limit to hit the target") + "</div>";
+      if (plan) {
+        const tones = { "On track": "t-good", "Already funded": "t-good", "Needs cuts": "t-watch", "Not realistic at this pace": "t-risk" };
+        const alt = plan.months_needed_if_flexible_cut_25pct;
+        const note = plan.status === "Already funded" ? "You have already saved the full amount."
+          : plan.status === "On track" ? "At this month's pace you can cover it without changing your spending."
+          : `At this month's pace you are ${rupees(plan.monthly_gap)} a month short.` + (plan.status === "Not realistic at this pace" && alt ? ` Cutting flexible spending by a quarter would take about ${alt} month${alt === 1 ? "" : "s"}.` : " The budget below sets the plan money aside first.");
+        planHtml = `<h3>Your plan: ${esc(plan.name)}</h3><div class="tiles">` + tile(rupees(plan.save_per_month), "Save every month from now")
+          + tile(rupees(plan.save_per_day), "That is per day") + tile(`${plan.months} month${plan.months === 1 ? "" : "s"}`, "Time you have")
+          + tile(esc(plan.status), "Status", tones[plan.status]) + "</div>"
+          + `<p class="hint">You need ${rupees(plan.amount)} and have saved ${rupees(plan.saved_so_far)}, so ${rupees(plan.remaining)} is left to save. ${note}</p>`;
+      }
       return head(r.health) + `<div class="explain">${esc(F.explain(r))}</div><div class="tiles">`
         + tile(rupees(r.summary.balance), "Balance left") + tile(r.run_out.day ? "Day " + r.run_out.day : "Lasts the month", "Money runs out")
         + tile(rupees(Math.floor(r.run_out.safe_to_spend_per_day)), "Safe to spend per day") + tile(Math.round(100 * r.warning.probability) + "%", "Chance of running short") + "</div>"
-        + findings(r.findings)
-        + `<h3>Where the money went</h3><div class="scroll"><table><tr><th>Category</th><th class="num">Spent</th><th class="num">Share</th><th></th><th>Type</th></tr>`
+        + findings(r.findings) + savingsHtml + planHtml
+        + `<h3>Where the money went</h3><div class="scroll"><table><tr><th>Segment</th><th class="num">Spent</th><th class="num">Share</th><th></th><th>Type</th></tr>`
         + r.categories.map(c => `<tr><td>${esc(c.category)}</td><td class="num">${rupees(c.amount)}</td><td class="num">${Math.round(100 * c.share)}%</td>
             <td><div class="bar"><i style="width:${Math.round(100 * c.share / r.categories[0].share)}%"></i></div></td><td>${c.fixed ? "Fixed bill" : "Flexible"}</td></tr>`).join("")
         + `</table></div><h3>Budget for next month</h3><div class="scroll"><table><tr><th>Line</th><th class="num">Amount</th><th class="num">Change from this month's pace</th></tr>`
@@ -292,8 +350,13 @@
   }
 
   const S = F.SAMPLES;
-  $("s-allowance").value = S.student.allowance; $("s-today").value = S.student.today; $("s-days").value = S.student.month_days; $("s-savings").value = S.student.savings_goal;
-  $("s-tx").value = S.student.transactions.map(t => [t.day, t.amount, t.category, t.fixed ? "yes" : "no"].join(", ")).join("\n");
+  const G = S.student_segments;
+  $("s-allowance").value = G.allowance; $("s-today").value = G.today; $("s-days").value = G.month_days; $("s-savings").value = G.savings_goal;
+  G.segments.forEach(seg => {
+    const known = S_FIXED.concat(S_FLEX).find(f => f[1] === seg.category);
+    if (known) $("s-seg-" + known[0]).value = seg.amount; else addSegment(seg.category, seg.amount);
+  });
+  $("s-plan-name").value = G.plan.name; $("s-plan-amount").value = G.plan.amount; $("s-plan-months").value = G.plan.months; $("s-plan-saved").value = G.plan.saved_so_far;
   B_FIELDS.forEach(f => { if (S.business[f[0]] !== undefined) $("b-" + f[0]).value = S.business[f[0]]; });
   B_PRIOR.forEach(f => { if (S.business.prior[f[0]] !== undefined) $("p-" + f[0]).value = S.business.prior[f[0]]; });
   $("i-rate").value = 100 * S.invest.discount_rate; $("i-cash").value = S.invest.cash; $("i-reserve").value = S.invest.reserve;

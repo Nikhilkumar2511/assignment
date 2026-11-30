@@ -1,0 +1,31 @@
+{
+  "version": "0.1-synthetic-totals",
+  "features": [
+    "spent_share",
+    "time_share",
+    "need_ratio_tagged",
+    "fixed_share"
+  ],
+  "mean": [
+    0.5201167217403347,
+    0.40808929267014016,
+    1.1618273872726521,
+    0.1895403388183079
+  ],
+  "std": [
+    0.17973119147902503,
+    0.1517097741134554,
+    1.1951408352113133,
+    0.040327649775743525
+  ],
+  "weights": [
+    1.9946376471140868,
+    -1.5551308127218106,
+    0.7181963857296259,
+    -0.07959063817650432
+  ],
+  "bias": -1.014573717454826,
+  "threshold": 0.3,
+  "trained_on": "113,813 synthetic student-months, seed 101",
+  "label": "balance under 5% of the allowance on or before five days from month end"
+}

@@ -26,6 +26,9 @@ FEATURES = [
 FLOOR_SHARE = 0.05
 HORIZON_GAP = 5
 MODEL_PATH = Path(__file__).resolve().parent.parent / "model" / "student_warning_model.json"
+# A second model for when only totals per segment are known (no day-by-day record).
+TOTALS_FEATURES = ["spent_share", "time_share", "need_ratio_tagged", "fixed_share"]
+TOTALS_MODEL_PATH = MODEL_PATH.with_name("student_warning_model_totals.json")
 
 
 def floor_of(allowance: float) -> float:
@@ -61,6 +64,23 @@ def build_features(flexible: np.ndarray, fixed: np.ndarray, day: int, allowance:
         need_recent,
         spent_fixed / allowance,
         flexible[:, :day].max(axis=1) / allowance,
+    ])
+    return x, room >= 0
+
+
+def totals_features(spent_flex, spent_fixed, day: int, allowance: float, month_days: int = 30):
+    """The four features that need only totals so far: flexible spending and fixed bills."""
+    spent_flex = np.atleast_1d(np.asarray(spent_flex, dtype=float))
+    spent_fixed = np.atleast_1d(np.asarray(spent_fixed, dtype=float))
+    balance = allowance - spent_flex - spent_fixed
+    room = balance - floor_of(allowance)
+    togo = max(horizon_of(month_days) - day, 0)
+    safe_room = np.maximum(room, 1e-9 * allowance + 1e-9)
+    x = np.column_stack([
+        (spent_flex + spent_fixed) / allowance,
+        np.full(len(balance), day / month_days),
+        np.clip(spent_flex / day * togo / safe_room, 0, 5),
+        spent_fixed / allowance,
     ])
     return x, room >= 0
 
