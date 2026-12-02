@@ -1,34 +1,37 @@
 <title>FINPULSE AI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3d5a'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M10 36h11l5-12 8 22 6-16 4 6h10' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161e21'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e3e0d6' stroke-width='2.4'/%3E%3Cpath d='M14 35h9l4-9 6 17 5-12 3 4h9' fill='none' stroke='%23c7a763' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Kaushan+Script&display=swap">
 <style>
-  /* Layout: a racing-telemetry theme. A full-screen landing page with an animated canvas and
-     five "grid slot" cards, then five hash-routed tool views, each a two-column bench with
-     inputs on the left and the diagnosis on the right. Revvy, the mascot, floats over every view. */
+  /* Layout: a risk chart you can walk into. The landing page is the trained early-warning
+     model drawn as terrain (contour lines of the chance of running short), with a copy
+     column on the left and an index of the five segments on the right. Tool views are a
+     two-column bench: inputs left, diagnosis right. Paper-and-ink palette, one quiet accent,
+     colour reserved for risk status. Revvy, the guide, floats over every view. */
   :root {
-    --bg: #f5f5fb; --surface: #ffffff; --ink: #151729; --muted: #5b6079; --line: #e1e2ee;
-    --accent: #5b3df5; --accent-ink: #ffffff; --soft: #eeedfb;
-    --good: #15803d; --watch: #a16207; --risk: #c81e3a;
-    --brand: linear-gradient(100deg, #ff3d5a 0%, #8b5cf6 52%, #22d3ee 100%);
-    --button: linear-gradient(100deg, #6a3df5, #3b6ff6);
-    --text: "Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bg: #f4f1ea; --surface: #fbfaf6; --ink: #1d2426; --muted: #5c6668; --line: #dcd7ca;
+    --accent: #2c5d5a; --accent-ink: #f7f5ee; --soft: #ebe7dc;
+    --good: #2f6f48; --watch: #8a6212; --risk: #a5463a; --brass: #80601f;
+    --map-line: 29,36,38; --map-warm: 165,70,58;
+    --brand: var(--brass); --button: var(--accent);
+    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-    --radius: 14px;
+    --radius: 10px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0b0c14; --surface: #141626; --ink: #eef0fa; --muted: #9aa0bd; --line: #262a42;
-      --accent: #a48bff; --accent-ink: #0b0c14; --soft: #1b1e33;
-      --good: #4ade80; --watch: #fbbf24; --risk: #fb7185; color-scheme: dark;
-      --button: linear-gradient(100deg, #7c5cff, #3f8cff);
+      --bg: #101618; --surface: #161e21; --ink: #e3e0d6; --muted: #929c9d; --line: #283236;
+      --accent: #8dbab1; --accent-ink: #0f1719; --soft: #1c2629;
+      --good: #86b88f; --watch: #d3ab60; --risk: #d08573; --brass: #c7a763;
+      --map-line: 227,224,214; --map-warm: 208,133,115; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0b0c14; --surface: #141626; --ink: #eef0fa; --muted: #9aa0bd; --line: #262a42;
-    --accent: #a48bff; --accent-ink: #0b0c14; --soft: #1b1e33;
-    --good: #4ade80; --watch: #fbbf24; --risk: #fb7185; color-scheme: dark;
-    --button: linear-gradient(100deg, #7c5cff, #3f8cff);
+    --bg: #101618; --surface: #161e21; --ink: #e3e0d6; --muted: #929c9d; --line: #283236;
+    --accent: #8dbab1; --accent-ink: #0f1719; --soft: #1c2629;
+    --good: #86b88f; --watch: #d3ab60; --risk: #d08573; --brass: #c7a763;
+    --map-line: 227,224,214; --map-warm: 208,133,115; color-scheme: dark;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -38,132 +41,149 @@
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ---------- Brand ---------- */
-  .logo { display: block; flex: none; }
-  .wordmark { font: 900 22px/1 var(--text); letter-spacing: .04em; margin: 0; }
-  .wordmark span, .grad { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .badge { font: 500 11px/1 var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--watch); border: 1px solid currentColor; border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+  .logo { display: block; flex: none; color: var(--ink); overflow: visible; }
+  .logo * { fill: none; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+  .lg-ring { stroke: currentColor; stroke-width: 2.2; animation: lg-beat 1.8s ease-in-out infinite; }
+  .lg-ripple { stroke: var(--brass); stroke-width: 1.6; opacity: 0; animation: lg-ripple 1.8s ease-out infinite; }
+  .lg-arc { stroke: currentColor; stroke-opacity: .3; stroke-width: 1.6; stroke-dasharray: 3 3.5; }
+  .lg-pulse { stroke: var(--brass); stroke-width: 3.6; animation: lg-beat 1.8s ease-in-out infinite; }
+  .lg-trace { stroke: var(--ink); stroke-width: 3.6; stroke-dasharray: 16 100; stroke-dashoffset: 16; animation: lg-run 1.8s cubic-bezier(.4, 0, .3, 1) infinite; }
+  @keyframes lg-beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.08); } 34% { transform: scale(1); } 46% { transform: scale(1.045); } 60% { transform: scale(1); } }
+  @keyframes lg-ripple { 0%, 16% { transform: scale(1); opacity: 0; } 22% { opacity: .55; } 70%, 100% { transform: scale(1.38); opacity: 0; } }
+  @keyframes lg-run { 0% { stroke-dashoffset: 16; } 60%, 100% { stroke-dashoffset: -100; } }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .wordmark { font: 600 17px/1 var(--display); letter-spacing: .14em; margin: 0; white-space: nowrap; }
+  .wordmark i { font-style: normal; color: var(--brass); animation: wm-ai 1.8s ease-in-out infinite; }
+  .hero-top .wordmark { animation: wm-in 1.2s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  @keyframes wm-ai { 0%, 100% { opacity: 1; } 20% { opacity: .5; } 34% { opacity: 1; } 46% { opacity: .7; } 60% { opacity: 1; } }
+  @keyframes wm-in { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 -2% 0 0); opacity: 1; } }
+  .badge { font: 500 10.5px/1 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; white-space: nowrap; background: color-mix(in srgb, var(--surface) 70%, transparent); }
 
+  .theme-btn { all: unset; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; color: var(--muted); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); transition: color .2s, border-color .2s; }
+  .theme-btn:hover { color: var(--ink); border-color: var(--muted); }
+  .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-btn .moon, .theme-btn[data-now="light"] .sun { display: none; }
+  .theme-btn[data-now="light"] .moon { display: block; }
+  .hero-tools { display: flex; align-items: center; gap: 10px; }
+  @media (max-width: 760px) { .topbar .theme-btn { order: 1; margin-left: auto; } .topbar nav { order: 2; flex-basis: 100%; margin-left: 0; } }
   /* ---------- Top bar on tool views ---------- */
-  .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--brand); opacity: .9; }
-  .topbar .wrap { display: flex; align-items: center; gap: 10px 18px; padding-block: 10px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .topbar nav { display: flex; gap: 4px; overflow-x: auto; flex: 0 1 auto; margin-left: auto; min-width: 0; scrollbar-width: none; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; gap: 6px 18px; padding-block: 0; flex-wrap: wrap; }
+  .topbar .brand { padding-block: 12px; }
+  .topbar nav { display: flex; gap: 2px; overflow-x: auto; flex: 0 1 auto; margin-left: auto; min-width: 0; scrollbar-width: none; align-self: stretch; }
   .topbar nav::-webkit-scrollbar { display: none; }
-  .topbar nav a { flex: none; padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid transparent; transition: background .2s, color .2s; }
-  .topbar nav a:hover { color: var(--ink); background: var(--soft); }
-  .topbar nav a[aria-current="page"] { color: #fff; background: var(--button); }
+  .topbar nav a { flex: none; display: flex; align-items: center; padding: 12px 12px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 14.5px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; }
+  .topbar nav a:hover { color: var(--ink); }
+  .topbar nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--brass); }
   body[data-view="home"] .topbar { display: none; }
 
   /* ---------- Landing page ---------- */
-  .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; color: #eef0fa; isolation: isolate;
-    background: radial-gradient(1200px 600px at 8% -10%, rgba(255,61,90,.30), transparent 60%),
-                radial-gradient(900px 600px at 105% 20%, rgba(139,92,246,.35), transparent 60%),
-                radial-gradient(800px 500px at 50% 120%, rgba(34,211,238,.22), transparent 60%),
-                linear-gradient(180deg, #090a12, #0d0f1c 60%, #090a12); }
-  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .hero-inner { padding-block: 40px 70px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .hero-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 30px; }
-  .hero-top .badge { color: #fbbf24; }
-  .hero-top .lights { display: flex; gap: 6px; }
-  .hero-top .lights i { width: 10px; height: 10px; border-radius: 50%; background: #3a1c24; box-shadow: inset 0 0 0 1px #57303a; }
-  .hero-top .lights i.on { background: #ff3d5a; box-shadow: 0 0 10px #ff3d5a; }
-  .hero-logo { display: flex; align-items: center; gap: 18px; justify-content: center; flex-wrap: wrap; }
-  .hero-logo .logo { width: 84px; height: 84px; filter: drop-shadow(0 8px 30px rgba(139,92,246,.55)); animation: pulse-glow 3.2s ease-in-out infinite; }
-  .hero .wordmark { font-size: clamp(42px, 9vw, 86px); letter-spacing: .03em; text-shadow: 0 0 40px rgba(139,92,246,.25); }
-  .hero-tag { font: 700 clamp(20px, 3.4vw, 30px)/1.25 var(--text); margin: 18px 0 8px; max-width: 26ch; text-wrap: balance; }
-  .hero-sub { color: #b7bbd4; max-width: 60ch; margin: 0 0 34px; font-size: 17px; text-wrap: pretty; }
-  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; width: 100%; text-align: left; }
-  .slot { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: var(--radius); color: #eef0fa; text-decoration: none;
-    background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s; overflow: hidden; min-width: 0; }
-  .slot::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--brand); transform: scaleX(.25); transform-origin: left; transition: transform .35s; }
-  .slot:hover, .slot:focus-visible { transform: translateY(-5px); border-color: rgba(164,139,255,.6); box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(164,139,255,.25); outline: none; }
-  .slot:hover::before, .slot:focus-visible::before { transform: scaleX(1); }
-  .slot .pos { font: 600 12px var(--data); color: #9aa0bd; letter-spacing: .1em; }
-  .slot .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(139,92,246,.18); color: #c4b5fd; margin-bottom: 4px; }
-  .slot b { font-size: 19px; font-weight: 700; line-height: 1.2; }
-  .slot span.d { color: #b7bbd4; font-size: 14.5px; line-height: 1.45; flex: 1; }
-  .slot .go { font-weight: 700; font-size: 14px; color: #fff; margin-top: 6px; display: inline-flex; gap: 6px; align-items: center; }
-  .slot .go svg { transition: transform .25s; }
-  .slot:hover .go svg { transform: translateX(4px); }
-  .slot.featured { background: linear-gradient(160deg, rgba(255,61,90,.22), rgba(139,92,246,.16) 60%, rgba(34,211,238,.10)); border-color: rgba(255,120,140,.35); }
-  .hero-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 34px; color: #b7bbd4; font-size: 14px; }
-  .hero-stats b { display: block; font: 600 22px var(--data); color: #fff; }
-  .checker { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; opacity: .22;
-    background: repeating-conic-gradient(#fff 0 25%, transparent 0 50%) 0 0 / 14px 14px; }
-  @keyframes pulse-glow { 0%, 100% { filter: drop-shadow(0 8px 26px rgba(139,92,246,.45)); } 50% { filter: drop-shadow(0 8px 40px rgba(255,61,90,.6)); } }
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--bg); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(58% 62% at 16% 40%, color-mix(in srgb, var(--bg) 82%, transparent), transparent 72%); }
+  .hero-inner { padding-block: 20px 104px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-bottom: clamp(26px, 8vh, 84px); }
+  .hero-top .logo { width: 34px; height: 34px; }
+  .hero-top .wordmark { font-size: 18px; }
+  .hero-grid { display: grid; gap: 26px 56px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "index" "key"; align-items: start; }
+  @media (min-width: 940px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 404px; grid-template-areas: "copy index" "key index"; } }
+  .hero-copy { grid-area: copy; }
+  .eyebrow { font: 500 11.5px/1 var(--data); letter-spacing: .18em; text-transform: uppercase; color: var(--brass); margin: 0 0 16px; }
+  .hero h1 { font: 500 clamp(33px, 5vw, 56px)/1.07 var(--display); letter-spacing: -.018em; margin: 0 0 18px; max-width: 13em; text-wrap: balance; }
+  .hero h1 em { font-style: italic; font-weight: 400; }
+  .hero-sub { color: var(--muted); max-width: 46ch; margin: 0; font-size: 17px; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 26px 0 0; font-size: 13px; color: var(--muted); }
+  .facts b { display: block; font: 500 19px/1.3 var(--data); color: var(--ink); }
+  .index { grid-area: index; background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 12px; padding: 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .index-title { font: 500 11px/1 var(--data); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 13px 14px 10px; margin: 0; }
+  .index .row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 18px; gap: 10px; align-items: center; padding: 13px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; position: relative; transition: background .2s; }
+  .index .row + .row::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; border-top: 1px solid var(--line); }
+  .index .row:hover, .index .row:focus-visible { background: var(--soft); }
+  .index .no { font: 500 12px var(--data); color: var(--muted); align-self: start; padding-top: 5px; transition: color .2s; }
+  .index .row:hover .no { color: var(--brass); }
+  .index b { display: block; font: 500 19px/1.25 var(--display); }
+  .index .d { display: block; font-size: 13.5px; line-height: 1.42; color: var(--muted); margin-top: 2px; }
+  .index svg { color: var(--muted); transition: transform .25s, color .2s; }
+  .index .row:hover svg { transform: translateX(3px); color: var(--ink); }
+  .map-key { grid-area: key; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 48ch; display: grid; gap: 7px; }
+  .map-key p { margin: 0; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: baseline; }
+  .map-key .title { display: block; font: 500 11px/1 var(--data); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 3px; }
+  .k-line { height: 0; border-top: 1.5px dashed var(--brass); align-self: center; }
+  .k-thin { height: 0; border-top: 1px solid rgba(var(--map-line), .4); align-self: center; }
+  .k-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(var(--map-line), .75); justify-self: center; align-self: center; }
+  .k-dot.flag { background: var(--risk); box-shadow: 0 0 0 3px color-mix(in srgb, var(--risk) 25%, transparent); }
+  .probe { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font: 12.5px/1.4 var(--text); color: var(--muted); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .probe b { font: 500 15px var(--data); color: var(--ink); margin-right: 4px; }
+  .probe .over { color: var(--risk); } .probe .under { color: var(--good); }
+  @media (max-width: 600px) { .hero-inner { padding-block: 16px 132px; } .index .row { padding: 11px 12px; } .index b { font-size: 17.5px; } .facts { gap: 8px 22px; } }
 
   /* ---------- Tool views ---------- */
-  main .wrap { padding-block: 26px 48px; }
-  .view-head { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; flex-wrap: wrap; }
+  main .wrap { padding-block: 28px 48px; }
+  .view-head { display: flex; align-items: center; gap: 13px; margin: 0 0 20px; flex-wrap: wrap; }
   .view-head .badge { margin-left: auto; }
   .view-head > div { flex: 1 1 220px; min-width: 0; }
-  @media (max-width: 600px) { .view-head .badge { margin-left: 56px; font-size: 10px; padding: 5px 8px; } .view-head h1 { font-size: 23px; } }
-  .view-head .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--button); color: #fff; flex: none; }
-  .view-head h1 { margin: 0; font: 700 26px/1.15 var(--text); }
+  .view-head .ico { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--brass); flex: none; }
+  .view-head h1 { margin: 0; font: 500 28px/1.15 var(--display); letter-spacing: -.01em; }
   .view-head p { margin: 2px 0 0; color: var(--muted); }
+  @media (max-width: 600px) { .view-head .badge { margin-left: 55px; font-size: 10px; padding: 5px 8px; } .view-head h1 { font-size: 24px; } }
   .bench { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 900px) { .bench { grid-template-columns: 390px minmax(0, 1fr); } }
-  .panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; box-shadow: 0 1px 2px rgba(20,20,50,.04), 0 8px 24px rgba(20,20,50,.05); overflow: hidden; }
-  .panel::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--brand); }
-  h2 { font-size: 19px; font-weight: 700; margin: 0 0 4px; text-wrap: balance; }
-  h3 { font: 600 11.5px/1.3 var(--data); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; min-width: 0; }
+  h2 { font: 500 20px/1.25 var(--display); margin: 0 0 4px; text-wrap: balance; }
+  h3 { font: 500 11px/1.3 var(--data); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; }
   p { margin: 0 0 10px; } .lead { color: var(--muted); max-width: 65ch; }
   label { display: block; font-size: 13.5px; color: var(--muted); margin-top: 10px; }
-  input, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 14px/1.4 var(--data); transition: border-color .2s, box-shadow .2s; }
-  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); outline: none; }
+  input, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); font: 14px/1.4 var(--data); transition: border-color .2s, box-shadow .2s; }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); outline: none; }
+  input[type="text"] { font-family: var(--text); font-size: 15px; }
   textarea { min-height: 200px; white-space: pre; resize: vertical; font-size: 12.5px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  .run { position: relative; margin-top: 18px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--button); color: #fff; font: 700 16px var(--text); cursor: pointer; overflow: hidden; box-shadow: 0 8px 20px rgba(91,61,245,.28); transition: transform .15s, box-shadow .2s; }
-  .run:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(91,61,245,.38); }
-  .run:active { transform: translateY(1px); }
-  .run::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-100%); transition: transform .6s; }
-  .run:hover::after { transform: translateX(100%); }
+  .run { margin-top: 20px; width: 100%; padding: 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: 600 15.5px var(--text); letter-spacing: .01em; cursor: pointer; transition: background .2s, border-color .2s; }
+  .run:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+  .run:active { background: color-mix(in srgb, var(--accent) 74%, var(--ink)); }
   .hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
-  .ghost { margin-top: 10px; padding: 8px 14px; border: 1px dashed var(--line); border-radius: 10px; background: transparent; color: var(--accent); font: 600 14px var(--text); cursor: pointer; }
-  .ghost:hover { border-color: var(--accent); }
+  .ghost { margin-top: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--accent); font: 500 14px var(--text); cursor: pointer; transition: border-color .2s, background .2s; }
+  .ghost:hover { border-color: var(--accent); background: var(--soft); }
   .extra-row { display: grid; grid-template-columns: minmax(0, 1fr) 104px auto; gap: 8px; margin-top: 8px; align-items: center; }
-  .extra-row .ghost { margin-top: 0; padding: 8px 10px; color: var(--muted); border-style: solid; }
+  .extra-row .ghost { margin-top: 0; padding: 8px 10px; color: var(--muted); }
   form h3:first-of-type { margin-top: 14px; }
   .score { display: flex; gap: 16px; align-items: center; }
-  .dial { --c: var(--muted); position: relative; flex: none; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center;
+  .dial { --c: var(--muted); position: relative; flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
     background: conic-gradient(var(--c) calc(var(--p, 0) * 1%), var(--soft) 0); }
-  .dial::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface); }
-  .dial span { position: relative; font: 600 25px var(--data); }
+  .dial::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); }
+  .dial span { position: relative; font: 500 25px var(--data); }
   .dial.is-good { --c: var(--good); } .dial.is-watch { --c: var(--watch); } .dial.is-risk { --c: var(--risk); }
-  .status { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .flagchip { display: inline-block; width: 16px; height: 12px; border-radius: 2px; background: currentColor; }
+  .status { font: 500 24px/1.2 var(--display); display: flex; align-items: center; gap: 9px; }
+  .flagchip { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent); }
   .t-good { color: var(--good); } .t-watch { color: var(--watch); } .t-risk { color: var(--risk); }
-  .explain { margin-top: 14px; padding: 12px 14px; background: var(--soft); border-radius: 10px; max-width: 75ch; border-left: 3px solid var(--accent); }
+  .explain { margin-top: 16px; padding: 13px 15px; background: var(--soft); border-radius: 8px; max-width: 75ch; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
-  .tile { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; min-width: 0; background: linear-gradient(180deg, var(--surface), var(--soft)); }
-  .tile b { display: block; font: 600 19px/1.3 var(--data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; min-width: 0; }
+  .tile b { display: block; font: 500 19px/1.3 var(--data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .tile span { font-size: 13px; color: var(--muted); }
-  .finding { border-left: 4px solid var(--muted); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 13px; margin: 8px 0; }
+  .finding { border-left: 3px solid var(--muted); background: var(--soft); border-radius: 0 8px 8px 0; padding: 10px 13px; margin: 8px 0; }
   .finding.p-urgent { border-color: var(--risk); } .finding.p-improve { border-color: var(--watch); } .finding.p-ok { border-color: var(--good); }
-  .finding .tag { font: 600 11px var(--data); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-  .finding b { display: block; } .finding small { display: block; color: var(--muted); margin-top: 2px; font-size: 13.5px; }
+  .finding .tag { font: 500 10.5px var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .finding b { display: block; font-weight: 600; } .finding small { display: block; color: var(--muted); margin-top: 2px; font-size: 13.5px; }
   .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); }
+  th { font-weight: 500; color: var(--muted); }
   .num { text-align: right; font-family: var(--data); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .bar { height: 7px; background: var(--soft); border-radius: 4px; min-width: 60px; } .bar i { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
-  .error { color: var(--risk); font-weight: 700; }
+  .bar { height: 5px; background: var(--soft); border-radius: 3px; min-width: 60px; margin-top: 8px; } .bar i { display: block; height: 100%; background: var(--accent); opacity: .75; border-radius: 3px; }
+  .error { color: var(--risk); font-weight: 600; }
   .prose { max-width: 74ch; } .prose li { margin-bottom: 6px; } .prose ul { padding-left: 20px; margin: 0 0 10px; }
-  footer .wrap { padding-block: 18px 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
-  body[data-view="home"] footer { background: #090a12; color: #8a8fac; }
-  body[data-view="home"] footer .wrap { border-top-color: #1f2236; }
-  .view-in { animation: view-in .45s cubic-bezier(.2,.8,.2,1); }
-  @keyframes view-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .minimap { display: block; width: 100%; height: 240px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .view-in { animation: view-in .3s ease-out; }
+  @keyframes view-in { from { opacity: 0; } to { opacity: 1; } }
 
   /* ---------- Revvy, the mascot ---------- */
   .mascot { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 50; width: 92px; height: 92px; touch-action: none; user-select: none; -webkit-user-select: none; }
   .mascot-btn { all: unset; display: block; width: 100%; height: 100%; cursor: grab; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
   .mascot-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .mascot.dragging .mascot-btn { cursor: grabbing; }
-  .mascot svg { width: 100%; height: 100%; overflow: visible; animation: bob 3.2s ease-in-out infinite; }
+  .mascot svg { width: 100%; height: 100%; overflow: visible; animation: bob 5s ease-in-out infinite; }
   .mascot svg * { transform-box: fill-box; transform-origin: center; }
   .m-eye-open, .m-eye-happy { transition: opacity .12s; }
   .m-eye-happy { opacity: 0; }
@@ -185,60 +205,94 @@
   .m-flag { opacity: 0; transform: scale(.4) rotate(-20deg); transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
   .mascot.flag-on .m-flag { opacity: 1; transform: none; }
   .mascot.flag-on .m-flag-cloth { animation: wave .7s ease-in-out infinite alternate; }
-  .m-flag-cloth { fill: var(--flag, #4ade80); }
-  .m-shadow { animation: shadow 3.2s ease-in-out infinite; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .m-flag-cloth { fill: var(--flag, #86b88f); }
+  .m-shadow { animation: shadow 5s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: .35; } 50% { transform: scaleX(.85); opacity: .22; } }
   @keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   @keyframes wheel { to { transform: rotate(360deg); } }
-  @keyframes squash { 0% { transform: scale(1); } 30% { transform: scale(1.14, .86); } 60% { transform: scale(.94, 1.08) translateY(-8px); } 100% { transform: scale(1); } }
+  @keyframes squash { 0% { transform: scale(1); } 30% { transform: scale(1.08, .92); } 60% { transform: scale(.97, 1.04) translateY(-5px); } 100% { transform: scale(1); } }
   @keyframes dizzy { 0% { transform: rotate(0); } 60% { transform: rotate(700deg); } 100% { transform: rotate(720deg); } }
   @keyframes pit { 0% { transform: none; } 20% { transform: translateY(180%); } 75% { transform: translateY(180%); } 100% { transform: none; } }
   @keyframes zzz { 0% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px); } }
   @keyframes wave { from { transform: skewY(-6deg); } to { transform: skewY(6deg); } }
-  .bubble { position: fixed; z-index: 51; width: min(310px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; box-shadow: 0 18px 50px rgba(10,10,40,.28); font-size: 15px; line-height: 1.45; }
-  .bubble::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 16px 16px 0 0; background: var(--brand); }
-  .bubble.pop { animation: pop .28s cubic-bezier(.3,1.5,.5,1); }
-  @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
-  .bubble .who { font: 600 11px var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .bubble { position: fixed; z-index: 51; width: min(310px, calc(100vw - 32px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; box-shadow: 0 12px 34px rgba(0,0,0,.16); font-size: 15px; line-height: 1.45; }
+  .bubble.pop { animation: pop .2s ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .bubble .who { font: 600 11px var(--data); letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
   .bubble .x { all: unset; cursor: pointer; color: var(--muted); font: 600 18px/1 var(--text); padding: 2px 6px; border-radius: 6px; }
   .bubble .x:hover { background: var(--soft); color: var(--ink); }
   .bubble .x:focus-visible { outline: 2px solid var(--accent); }
   .bubble .say { margin: 0 0 8px; }
   .bubble .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .bubble .menu button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 10px; border-radius: 10px; background: var(--soft); font: 600 13.5px/1.25 var(--text); color: var(--ink); border: 1px solid transparent; }
+  .bubble .menu button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 10px; border-radius: 7px; background: var(--soft); font: 500 13.5px/1.25 var(--text); color: var(--ink); border: 1px solid transparent; }
   .bubble .menu button:hover { border-color: var(--accent); }
   .bubble .menu button:focus-visible { outline: 2px solid var(--accent); }
   .bubble .menu button.wide { grid-column: 1 / -1; text-align: center; }
   .bubble .menu button.alt { background: transparent; border-color: var(--line); color: var(--muted); }
-  .call-revvy { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 50; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--button); color: #fff; font: 700 14px var(--text); cursor: pointer; box-shadow: 0 8px 22px rgba(91,61,245,.35); }
-  @media (max-width: 600px) { .mascot { width: 74px; height: 74px; } .hero-inner { padding-block: 24px 110px; } .grid-cards { grid-template-columns: 1fr 1fr; } .slot span.d { display: none; } .slot { padding: 14px; } .slot b { font-size: 16.5px; } }
-  @media (max-width: 360px) { .grid-cards { grid-template-columns: 1fr; } }
+  .call-revvy { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 50; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--button); color: var(--accent-ink); font: 600 14px var(--text); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  @media (max-width: 600px) { .mascot { width: 72px; height: 72px; } }
+  /* ---------- Hallmark: an assay-style stamp and a signature ---------- */
+  .hallmark { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 11px; color: var(--ink); }
+  .hm-plate { flex: none; }
+  .hm-out { fill: color-mix(in srgb, var(--surface) 80%, transparent); stroke: var(--brass); stroke-width: 1.2; }
+  .hm-in { fill: none; stroke: var(--brass); stroke-width: .7; opacity: .55; }
+  .hm-plate text { font: italic 500 21px var(--display); fill: var(--brass); }
+  .hm-text { display: flex; flex-direction: column; line-height: 1; }
+  .hm-text small { font: 500 9px var(--data); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .hm-sig { font: 400 27px/1.15 "Kaushan Script", "Brush Script MT", cursive; color: var(--ink); padding: 3px 6px 0 0; }
+  .hm-swoosh { display: block; margin-top: -3px; }
+  .hm-swoosh path { stroke: var(--brass); stroke-dasharray: 120; stroke-dashoffset: 120; animation: hm-draw 1.6s cubic-bezier(.6,0,.2,1) 1s forwards; }
+  @keyframes hm-draw { to { stroke-dashoffset: 0; } }
+  @media (max-width: 600px) { .hallmark { bottom: 30px; transform: scale(.9); transform-origin: left bottom; } }
+
+  /* ---------- Investment projects ---------- */
+  .proj { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin-top: 10px; background: var(--bg); }
+  .proj-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .proj-num { font: 600 12px var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .ghost.small { margin-top: 8px; padding: 5px 10px; font-size: 13px; }
+  .proj-head .ghost.small { margin-top: 0; color: var(--muted); border-style: solid; }
+  .mini { font: 600 11px var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 12px 0 0; }
+  .years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+  .years label { margin-top: 6px; font-size: 12.5px; }
+
+  /* ---------- Revvy chat ---------- */
+  .bubble.chat { width: min(390px, calc(100vw - 24px)); }
+  .bubble .menu button.primary { background: var(--button); color: var(--accent-ink); text-align: center; }
+  .chat-log { max-height: min(44vh, 360px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 0 8px; overscroll-behavior: contain; }
+  .msg { max-width: 90%; padding: 8px 11px; border-radius: 12px; font-size: 14.5px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+  .msg.me { align-self: flex-end; background: var(--button); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 4px; }
+  .msg.typing { color: var(--muted); animation: led 1s ease-in-out infinite; }
+  .msg .acts, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .msg .acts { margin-top: 8px; }
+  .chips { margin: 2px 0 8px; }
+  .msg .acts button, .chips button { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 500 12.5px/1.3 var(--text); color: var(--accent); white-space: normal; }
+  .msg .acts button:hover, .chips button:hover { border-color: var(--accent); }
+  .msg .acts button:focus-visible, .chips button:focus-visible { outline: 2px solid var(--accent); }
+  .ask { display: flex; gap: 6px; }
+  .ask input { border-radius: 999px; padding: 9px 14px; font: 15px var(--text); }
+  .ask button { flex: none; border: 0; border-radius: 999px; padding: 0 16px; background: var(--button); color: var(--accent-ink); font: 600 14px var(--text); cursor: pointer; }
+  .disclaim { font-size: 11.5px; color: var(--muted); margin: 7px 2px 0; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   }
 </style>
 <!--BODY-->
+<script>try{var t=localStorage.getItem("finpulse.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="fp-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d5a"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <symbol id="fp-logo" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="18" fill="url(#fp-brand)"/>
-      <path d="M4 22h9M2 30h8M5 38h6" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M13 36h9l5-13 8 23 6-17 4 7h9" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="54" cy="36" r="3.6" fill="#fff"/>
-    </symbol>
-    <symbol id="i-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5 M22 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-business" viewBox="0 0 24 24"><path d="M3 20h18 M6 16v-4 M11 16V8 M16 16v-6 M3 11l4-3 4 2 5-5 5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-invest" viewBox="0 0 24 24"><path d="M12 3v18 M12 3l7 4-7 4 M5 21h14 M7 14h3 M7 17h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-savings" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6 M5 11v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6 M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9 M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5 M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-business" viewBox="0 0 24 24"><path d="M3 20h18 M6 16v-4 M11 16V8 M16 16v-6 M3 11l4-3 4 2 5-5 5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-invest" viewBox="0 0 24 24"><path d="M12 3v18 M12 3l7 4-7 4 M5 21h14 M7 14h3 M7 17h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-savings" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6 M5 11v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v6 M12 7.5v.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9 M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="#home" aria-label="FINPULSE AI home"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#fp-logo"/></svg><span class="wordmark">FINPULSE <span>AI</span></span></a>
+  <a class="brand" href="#home" aria-label="FINPULSE AI home"><svg class="logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle class="lg-ripple" cx="32" cy="32" r="29"/><circle class="lg-ring" cx="32" cy="32" r="29"/><path class="lg-arc" d="M12 44C22 43 30 37 37 28S49 14 55 13"/><path class="lg-pulse" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/><path class="lg-trace" pathLength="100" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></a>
   <nav aria-label="Tools">
     <a href="#home" data-view="home">Home</a>
     <a href="#student" data-view="student">Student budget</a>
@@ -247,35 +301,54 @@
     <a href="#savings" data-view="savings">Savings scenarios</a>
     <a href="#about" data-view="about">How it works</a>
   </nav>
+  <button class="theme-btn" type="button"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.6M12 18.9v2.6M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
 </div></header>
 
 <section id="view-home" class="hero" aria-labelledby="home-title">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="probe" id="probe" aria-hidden="true" hidden></div>
   <div class="wrap hero-inner">
     <div class="hero-top">
-      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <span class="badge">Prototype · sample data</span>
+      <span class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle class="lg-ripple" cx="32" cy="32" r="29"/><circle class="lg-ring" cx="32" cy="32" r="29"/><path class="lg-arc" d="M12 44C22 43 30 37 37 28S49 14 55 13"/><path class="lg-pulse" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/><path class="lg-trace" pathLength="100" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></span>
+      <span class="hero-tools"><button class="theme-btn" type="button"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.6M12 18.9v2.6M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>
     </div>
-    <div class="hero-logo">
-      <svg class="logo" aria-hidden="true"><use href="#fp-logo"/></svg>
-      <h1 class="wordmark" id="home-title">FINPULSE <span>AI</span></h1>
-    </div>
-    <p class="hero-tag">Know where your money goes before the month runs out.</p>
-    <p class="hero-sub">Budget diagnosis for students and financial health checks for small businesses. Pick a segment to start. Everything runs in your browser.</p>
-    <div class="grid-cards">
-      <a class="slot featured" href="#student"><span class="pos">P1</span><span class="ico"><svg width="24" height="24"><use href="#i-student"/></svg></span><b>Student budget</b><span class="d">Enter what you spent in each segment. See the day your money runs out and a budget for next month.</span><span class="go">Start <svg width="16" height="16"><use href="#i-go"/></svg></span></a>
-      <a class="slot" href="#business"><span class="pos">P2</span><span class="ico"><svg width="24" height="24"><use href="#i-business"/></svg></span><b>Business health</b><span class="d">One period of accounts in. A health score, 13 ratios and the first thing to fix out.</span><span class="go">Start <svg width="16" height="16"><use href="#i-go"/></svg></span></a>
-      <a class="slot" href="#invest"><span class="pos">P3</span><span class="ico"><svg width="24" height="24"><use href="#i-invest"/></svg></span><b>Investment appraisal</b><span class="d">Rank a company's own projects by NPV, IRR and payback, with a 20% stress test.</span><span class="go">Start <svg width="16" height="16"><use href="#i-go"/></svg></span></a>
-      <a class="slot" href="#savings"><span class="pos">P4</span><span class="ico"><svg width="24" height="24"><use href="#i-savings"/></svg></span><b>Savings scenarios</b><span class="d">See what a steady monthly saving adds up to at three example rates.</span><span class="go">Start <svg width="16" height="16"><use href="#i-go"/></svg></span></a>
-      <a class="slot" href="#about"><span class="pos">P5</span><span class="ico"><svg width="24" height="24"><use href="#i-about"/></svg></span><b>How it works</b><span class="d">The formulas, the trained model, how it tested and its limits.</span><span class="go">Read <svg width="16" height="16"><use href="#i-go"/></svg></span></a>
-    </div>
-    <div class="hero-stats">
-      <div><b>113,813</b>synthetic student-months trained on</div>
-      <div><b>13</b>business ratios checked</div>
-      <div><b>0</b>figures sent anywhere</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Financial risk, read early</p>
+        <h1 id="home-title">Know where your money goes <em>before</em> the month runs out.</h1>
+        <p class="hero-sub">Budget diagnosis for students and financial health checks for small businesses. Everything runs in your browser.</p>
+        <div class="facts">
+          <div><b>113,813</b>synthetic student-months trained on</div>
+          <div><b>13</b>business ratios checked</div>
+          <div><b>0</b>figures sent anywhere</div>
+        </div>
+      </div>
+      <nav class="index" aria-label="Segments">
+        <p class="index-title">Choose a segment</p>
+        <a class="row" href="#student"><span class="no">01</span><span><b>Student budget</b><span class="d">Enter what you spent in each segment. See the day your money runs out and a budget for next month.</span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <a class="row" href="#business"><span class="no">02</span><span><b>Business health</b><span class="d">One period of accounts in. A health score, 13 ratios and the first thing to fix out.</span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <a class="row" href="#invest"><span class="no">03</span><span><b>Investment appraisal</b><span class="d">Rank a company's own projects by NPV, IRR and payback, with a 20% stress test.</span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <a class="row" href="#savings"><span class="no">04</span><span><b>Savings scenarios</b><span class="d">See what a steady monthly saving adds up to at three example rates.</span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-go"/></svg></a>
+        <a class="row" href="#about"><span class="no">05</span><span><b>How it works</b><span class="d">The formulas, the trained model, how it tested and its limits.</span></span><svg width="16" height="16" aria-hidden="true"><use href="#i-go"/></svg></a>
+      </nav>
+      <div class="map-key">
+        <span class="title">The background is the model, live</span>
+        <p><span class="k-thin"></span><span>Each line is the trained model's chance that a student runs short: left to right is the day of the month, bottom to top is the share of the allowance spent.</span></p>
+        <p><span class="k-line"></span><span>The alert line. Above it, the model raises a warning.</span></p>
+        <p><span class="k-dot"></span><span>A simulated student-month. It turns <span class="k-dot flag" style="display:inline-block;margin:0 5px 0 3px"></span>when it crosses the line.</span></p>
+        <p><span></span><span id="probe-hint">Move your pointer across the page to read the model at any point.</span></p>
+      </div>
     </div>
   </div>
-  <div class="checker" aria-hidden="true"></div>
+  <div class="hallmark" role="img" aria-label="Designed and built by Nikhil">
+    <svg class="hm-plate" width="42" height="42" viewBox="0 0 44 44" aria-hidden="true">
+      <path class="hm-out" d="M12 1.5h20L42.5 12v20L32 42.5H12L1.5 32V12z"/>
+      <path class="hm-in" d="M13.5 5h17L39 13.5v17L30.500 39h-17L5 30.5v-17z"/>
+      <text x="22" y="30" text-anchor="middle">N</text>
+    </svg>
+    <span class="hm-text" aria-hidden="true"><small>Designed &amp; built by</small><span class="hm-sig">Nikhil</span>
+      <svg class="hm-swoosh" width="96" height="8" viewBox="0 0 96 8"><path d="M2 6C26 1 60 1 94 4" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+  </div>
 </section>
 
 <main id="tools"><div class="wrap">
@@ -336,14 +409,17 @@
     <div class="bench">
     <form class="panel" id="form-invest">
       <h2>Projects to compare</h2>
-      <p class="lead">Example projects. This ranks a company's own spending options. It does not pick shares or funds.</p>
+      <p class="lead">Example projects. Replace them with your own. This ranks a company's own spending options. It does not pick shares or funds.</p>
+      <h3>Rate and cash</h3>
       <div class="two">
         <div><label for="i-rate">Discount rate (% a year)</label><input id="i-rate" type="number" step="any"></div>
         <div><label for="i-cash">Cash available (₹)</label><input id="i-cash" type="number" min="0" step="any"></div>
         <div><label for="i-reserve">Cash reserve to keep (₹)</label><input id="i-reserve" type="number" min="0" step="any"></div>
       </div>
-      <label for="i-options">One project per line: name | cost | yearly cash flows</label>
-      <textarea id="i-options" spellcheck="false" style="min-height:120px"></textarea>
+      <h3>Your projects</h3>
+      <div id="i-projects"></div>
+      <button class="ghost" type="button" id="i-add">+ Add a project</button>
+      <p class="hint">Enter the cash each project brings in per year. Leave later years empty if a project ends sooner.</p>
       <button class="run" type="submit">Compare the projects</button>
     </form>
     <div class="panel" id="out-invest" aria-live="polite"></div>
@@ -393,22 +469,23 @@
         <li>A measure with missing inputs is left out and listed. Nothing is guessed.</li>
         <li>FINPULSE AI gives education and scenarios. It never names a share, fund or scheme, and it never promises a return.</li>
       </ul>
+      <h3>The risk map</h3>
+      <p>The lines on the home page and on the Student budget result are the trained model itself. Each point on the map is one call to the same calculation the Student budget page uses, for a student with no fixed bills. Each line joins the points with the same chance of running short: 10%, 30%, 50%, 70% and 90%. The dashed line is the alert threshold. The moving dots are simulated student-months, made up in your browser, and they are not real people. The map stops at day 24 because the model looks for a shortfall up to five days before month end.</p>
       <h3>Revvy, the guide</h3>
-      <p>Revvy is a guide and nothing more. Its lines are fixed text written for this site, and it never calculates or changes a figure. You can drag it anywhere, tap it, or park it from its menu.</p>
+      <p>Revvy is the guide. Tap it to open the menu or ask a question. Its answers come from fixed rules written for this site and the same calculators the pages use, so it is not a live chatbot and it sends nothing anywhere. It explains and calculates. It never names a share, fund or scheme. You can drag it anywhere, turn its sound off, or park it from its menu.</p>
       <h3>Your data</h3>
       <p>Everything on this website is calculated in your own browser. Nothing you type is sent anywhere or stored.</p>
     </div>
   </section>
 
 </div></main>
-<footer><div class="wrap">Student project for the AI Systems &amp; Data for Decision-Makers course. Sample figures are synthetic. Not financial advice.</div></footer>
 
 <div class="mascot" id="revvy">
   <button class="mascot-btn" type="button" id="revvy-btn" aria-label="Revvy, your guide. Opens the guide menu." aria-haspopup="dialog" aria-expanded="false">
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <defs>
-        <linearGradient id="rv-helmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d63"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffb02e"/></linearGradient>
-        <linearGradient id="rv-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2240"/><stop offset="1" stop-color="#2c2470"/></linearGradient>
+        <linearGradient id="rv-helmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bd6a59"/><stop offset=".6" stop-color="#c98a5c"/><stop offset="1" stop-color="#d3ab60"/></linearGradient>
+        <linearGradient id="rv-visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172124"/><stop offset="1" stop-color="#24393c"/></linearGradient>
       </defs>
       <ellipse class="m-shadow" cx="60" cy="114" rx="30" ry="5" fill="#000"/>
       <g class="m-flag">
@@ -418,7 +495,7 @@
       <g class="m-wheel" data-zone="wheel"><circle cx="38" cy="100" r="10" fill="#1a1c2c"/><circle cx="38" cy="100" r="4" fill="#9aa0bd"/><rect x="36.5" y="91" width="3" height="5" fill="#9aa0bd"/></g>
       <g class="m-wheel" data-zone="wheel"><circle cx="82" cy="100" r="10" fill="#1a1c2c"/><circle cx="82" cy="100" r="4" fill="#9aa0bd"/><rect x="80.5" y="91" width="3" height="5" fill="#9aa0bd"/></g>
       <line x1="62" y1="20" x2="62" y2="7" stroke="#9aa0bd" stroke-width="3" stroke-linecap="round" data-zone="antenna"/>
-      <circle class="m-led" cx="62" cy="6" r="5" fill="#22d3ee" data-zone="antenna"/>
+      <circle class="m-led" cx="62" cy="6" r="5" fill="#8dbab1" data-zone="antenna"/>
       <path data-zone="helmet" d="M18 70C18 36 38 18 62 18c27 0 44 21 44 48v12c0 11-8 18-19 18H35c-11 0-17-8-17-18z" fill="url(#rv-helmet)"/>
       <path data-zone="helmet" d="M40 25c14-9 33-9 48 4" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
       <path data-zone="helmet" d="M22 80h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
@@ -432,14 +509,20 @@
       <circle class="m-cheek" cx="34" cy="80" r="5" fill="#ff9fb0"/><circle class="m-cheek" cx="90" cy="80" r="5" fill="#ff9fb0"/>
       <path class="m-mouth" d="M53 82q9 7 18 0" fill="none" stroke="#5a1720" stroke-width="3" stroke-linecap="round"/>
       <text x="72" y="92" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#fff" opacity=".85">AI</text>
-      <g class="m-zzz" fill="#a48bff" font-family="IBM Plex Mono, monospace" font-weight="600"><text x="96" y="22" font-size="12">z</text><text x="104" y="12" font-size="9">z</text></g>
+      <g class="m-zzz" fill="#929c9d" font-family="IBM Plex Mono, monospace" font-weight="600"><text x="96" y="22" font-size="12">z</text><text x="104" y="12" font-size="9">z</text></g>
     </svg>
   </button>
 </div>
 <div class="bubble" id="revvy-bubble" role="dialog" aria-label="Revvy says" hidden>
-  <div class="who"><span>Revvy · your pit crew</span><button class="x" type="button" id="revvy-close" aria-label="Close">×</button></div>
+  <div class="who"><span>Revvy · your guide</span><button class="x" type="button" id="revvy-close" aria-label="Close">×</button></div>
   <p class="say" id="revvy-say" aria-live="polite"></p>
   <div class="menu" id="revvy-menu"></div>
+  <div id="revvy-chat" hidden>
+    <div class="chat-log" id="revvy-log" aria-live="polite"></div>
+    <div class="chips" id="revvy-chips"></div>
+    <form class="ask" id="revvy-ask" autocomplete="off"><input id="revvy-q" type="text" maxlength="300" placeholder="Ask Revvy about money" aria-label="Your question"><button type="submit">Ask</button></form>
+    <p class="disclaim">Answers come from built-in rules and this site's calculators. For learning, not financial advice.</p>
+  </div>
 </div>
 <button class="call-revvy" type="button" id="revvy-call" hidden>Call Revvy</button>
 
@@ -531,7 +614,7 @@
       return head(r.health) + `<div class="explain">${esc(F.explain(r))}</div><div class="tiles">`
         + tile(rupees(r.summary.balance), "Balance left") + tile(r.run_out.day ? "Day " + r.run_out.day : "Lasts the month", "Money runs out")
         + tile(rupees(Math.floor(r.run_out.safe_to_spend_per_day)), "Safe to spend per day") + tile(Math.round(100 * r.warning.probability) + "%", "Chance of running short") + "</div>"
-        + findings(r.findings) + savingsHtml + planHtml
+        + miniMapHtml(r) + findings(r.findings) + savingsHtml + planHtml
         + `<h3>Where the money went</h3><div class="scroll"><table><tr><th>Segment</th><th class="num">Spent</th><th class="num">Share</th><th></th><th>Type</th></tr>`
         + r.categories.map(c => `<tr><td>${esc(c.category)}</td><td class="num">${rupees(c.amount)}</td><td class="num">${Math.round(100 * c.share)}%</td>
             <td><div class="bar"><i style="width:${Math.round(100 * c.share / r.categories[0].share)}%"></i></div></td><td>${c.fixed ? "Fixed bill" : "Flexible"}</td></tr>`).join("")
@@ -540,6 +623,7 @@
         + `<tr><th>Total</th><th class="num">${rupees(b.total)}</th><th></th></tr></table></div>`
         + `<p class="hint">Flexible spending: ${rupees(b.flexible_per_day)} a day, ${rupees(b.flexible_per_week)} a week. ${esc(b.method)}</p>`;
     });
+    drawMiniMaps();
   }
 
   function runBusiness(ev) {
@@ -559,13 +643,52 @@
     });
   }
 
+  const MAX_YEARS = 15;
+  function yearBox(card, value) {
+    const grid = card.querySelector(".years"), n = grid.children.length + 1, id = card.dataset.id + "-y" + n;
+    const cell = document.createElement("div");
+    cell.innerHTML = `<label for="${id}">Year ${n}</label><input id="${id}" type="number" step="any">`;
+    if (value !== undefined) cell.querySelector("input").value = value;
+    grid.appendChild(cell);
+    card.querySelector(".add-year").hidden = n >= MAX_YEARS;
+  }
+  let projCount = 0;
+  function renumber() {
+    document.querySelectorAll("#i-projects .proj").forEach((c, i) => { c.querySelector(".proj-num").textContent = "Project " + (i + 1); });
+  }
+  function addProject(p) {
+    const n = ++projCount, card = document.createElement("div");
+    card.className = "proj"; card.dataset.id = "i-p" + n;
+    card.innerHTML = `<div class="proj-head"><span class="proj-num"></span><button class="ghost small" type="button">Remove</button></div>
+      <div class="two"><div><label for="i-p${n}-name">Project name</label><input id="i-p${n}-name" type="text" maxlength="40"></div>
+      <div><label for="i-p${n}-cost">Cost today (₹)</label><input id="i-p${n}-cost" type="number" min="0" step="any"></div></div>
+      <p class="mini">Cash it brings in each year (₹)</p><div class="years"></div>
+      <button class="ghost small add-year" type="button">+ Add a year</button>`;
+    card.querySelector(".proj-head button").addEventListener("click", () => { card.remove(); renumber(); });
+    card.querySelector(".add-year").addEventListener("click", () => { yearBox(card); card.querySelector(".years").lastChild.querySelector("input").focus(); });
+    $("i-projects").appendChild(card);
+    const flows = p ? p.cash_flows : [];
+    for (let y = 0; y < Math.max(5, flows.length); y++) yearBox(card, flows[y]);
+    if (p) { card.querySelector(`#i-p${n}-name`).value = p.name; card.querySelector(`#i-p${n}-cost`).value = p.initial_cost; }
+    renumber();
+    if (!p) card.querySelector(`#i-p${n}-name`).focus();
+  }
+  $("i-add").addEventListener("click", () => addProject());
+
   function runInvest(ev) {
     if (ev) ev.preventDefault();
     guard("out-invest", () => {
-      const options = $("i-options").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-        const p = l.split("|").map(x => x.trim());
-        return { name: p[0], initial_cost: Number(p[1]), cash_flows: (p[2] || "").split(",").map(x => x.trim()).filter(Boolean).map(Number) };
+      const options = [];
+      document.querySelectorAll("#i-projects .proj").forEach((card, i) => {
+        const name = card.querySelector('input[type="text"]').value.trim(), cost = card.querySelector('input[id$="-cost"]').value.trim();
+        const years = Array.from(card.querySelectorAll(".years input")).map(x => x.value.trim());
+        while (years.length && years[years.length - 1] === "") years.pop();
+        if (!name && cost === "" && !years.length) return;
+        if (cost === "" || !(Number(cost) > 0)) throw new F.InputError(`Project ${i + 1} needs a cost above zero`);
+        if (!years.length) throw new F.InputError(`Project ${i + 1} needs the cash it brings in for at least one year`);
+        options.push({ name: name || "Project " + (i + 1), initial_cost: Number(cost), cash_flows: years.map(v => (v === "" ? 0 : Number(v))) });
       });
+      if (!options.length) throw new F.InputError("add at least one project");
       const body = { discount_rate: Number(val("i-rate")) / 100, options };
       if (val("i-cash") !== "") { body.cash = Number(val("i-cash")); body.reserve = Number(val("i-reserve") || 0); }
       const r = F.appraiseInvestments(body);
@@ -589,127 +712,519 @@
     });
   }
 
-  /* ---------- Landing animation: telemetry lines, candles, speed streaks, rising symbols ---------- */
+  /* ---------- Risk map: the trained early-warning model drawn as terrain ----------
+     Every value comes from F.diagnoseStudent, the same call the Student budget page makes,
+     for a student with one flexible spending line and no fixed bills. */
+  const riskMap = (function () {
+    const DMAX = 24, ROWS = 40, LEVELS = [0.1, 0.3, 0.5, 0.7, 0.9];
+    let grid = null, alertLevel = 0.3;
+    function build() {
+      if (grid) return grid;
+      grid = [];
+      for (let d = 1; d <= DMAX; d++) {
+        const col = new Float32Array(ROWS + 1);
+        for (let i = 0; i <= ROWS; i++) {
+          try {
+            const r = F.diagnoseStudent({ allowance: 10000, today: d, month_days: 30, segments: [{ category: "Spending", amount: Math.max(1, i * 10000 / ROWS), fixed: false }] });
+            col[i] = r.warning ? r.warning.probability : 0;
+            if (r.warning) alertLevel = r.warning.threshold;
+          } catch (e) { col[i] = 0; }
+        }
+        grid.push(col);
+      }
+      return grid;
+    }
+    function prob(day, share) {
+      const g = build();
+      const x = Math.max(0, Math.min(DMAX - 1, day - 1)), y = Math.max(0, Math.min(ROWS, share * ROWS));
+      const c = Math.min(DMAX - 2, Math.floor(x)), r = Math.min(ROWS - 1, Math.floor(y)), fx = x - c, fy = y - r;
+      return (g[c][r] * (1 - fx) + g[c + 1][r] * fx) * (1 - fy) + (g[c][r + 1] * (1 - fx) + g[c + 1][r + 1] * fx) * fy;
+    }
+    function crossing(share, level) {   /* the day on which the row at this share falls to the level */
+      const y = share * ROWS;
+      for (let c = 0; c < DMAX - 1; c++) {
+        const a = prob(c + 1, share), b = prob(c + 2, share);
+        if ((a >= level) !== (b >= level)) return c + 1 + (level - a) / (b - a);
+      }
+      return null;
+    }
+    function palette() {
+      const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+      return { line: v("--map-line") || "29,36,38", warm: v("--map-warm") || "165,70,58", brass: v("--brass"), ink: v("--ink"), muted: v("--muted"),
+               accent: v("--accent"), watch: v("--watch"), risk: v("--risk"), surface: v("--surface"), bg: v("--bg") };
+    }
+    function trace(ctx, level, X, Y) {
+      const g = build();
+      ctx.beginPath();
+      for (let c = 0; c < DMAX - 1; c++) for (let r = 0; r < ROWS; r++) {
+        const a = g[c][r], b = g[c + 1][r], k = g[c + 1][r + 1], d = g[c][r + 1];
+        const idx = (a >= level ? 1 : 0) | (b >= level ? 2 : 0) | (k >= level ? 4 : 0) | (d >= level ? 8 : 0);
+        if (idx === 0 || idx === 15) continue;
+        const t = (p, q) => (level - p) / (q - p);
+        const B = () => [c + t(a, b), r], R = () => [c + 1, r + t(b, k)], T = () => [c + t(d, k), r + 1], L = () => [c, r + t(a, d)];
+        const seg = (p, q) => { ctx.moveTo(X(1 + p[0]), Y(p[1] / ROWS)); ctx.lineTo(X(1 + q[0]), Y(q[1] / ROWS)); };
+        switch (idx) {
+          case 1: case 14: seg(L(), B()); break;
+          case 2: case 13: seg(B(), R()); break;
+          case 3: case 12: seg(L(), R()); break;
+          case 4: case 11: seg(R(), T()); break;
+          case 6: case 9: seg(B(), T()); break;
+          case 7: case 8: seg(L(), T()); break;
+          case 5: seg(L(), T()); seg(B(), R()); break;
+          case 10: seg(L(), B()); seg(R(), T()); break;
+        }
+      }
+    }
+    function alertLine(ctx, X, Y, pal, alpha, offset) {
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      trace(ctx, alertLevel, X, Y); ctx.strokeStyle = pal.brass; ctx.globalAlpha = alpha; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.lineDashOffset = offset; ctx.stroke();
+      ctx.restore();
+    }
+    /* Paints tint, contour lines and labels into ctx. box = the plot rectangle in CSS pixels. */
+    function paint(ctx, box, pal, opt) {
+      const g = build();
+      const X = day => box.x + (day - 1) / (DMAX - 1) * box.w, Y = share => box.y + (1 - share) * box.h;
+      const tiny = document.createElement("canvas"); tiny.width = DMAX; tiny.height = ROWS + 1;
+      const tc = tiny.getContext("2d"), img = tc.createImageData(DMAX, ROWS + 1), rgb = pal.warm.split(",").map(Number);
+      for (let c = 0; c < DMAX; c++) for (let r = 0; r <= ROWS; r++) {
+        const o = ((ROWS - r) * DMAX + c) * 4;
+        img.data[o] = rgb[0]; img.data[o + 1] = rgb[1]; img.data[o + 2] = rgb[2]; img.data[o + 3] = Math.round(255 * (opt.tint || 0.1) * g[c][r]);
+      }
+      tc.putImageData(img, 0, 0);
+      ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(tiny, 0.5, 0.5, DMAX - 1, ROWS, box.x, box.y, box.w, box.h); ctx.restore();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      LEVELS.forEach(level => {
+        if (level === alertLevel) return;
+        trace(ctx, level, X, Y); ctx.strokeStyle = `rgba(${pal.line},${opt.lineAlpha || 0.2})`; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+      });
+      if (!opt.skipAlert) alertLine(ctx, X, Y, pal, opt.alertAlpha || 0.85, 0);
+      ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline = "middle";
+      if (opt.alertLabelDay) {
+        const d = opt.alertLabelDay;
+        let s = null;
+        for (let i = 0; i < ROWS; i++) { const a = prob(d, i / ROWS), b = prob(d, (i + 1) / ROWS); if ((a >= alertLevel) !== (b >= alertLevel)) { s = (i + (alertLevel - a) / (b - a)) / ROWS; break; } }
+        if (s !== null) {
+          const label = `alert line · ${Math.round(alertLevel * 100)}%`, tw = ctx.measureText(label).width;
+          ctx.fillStyle = pal.bg; ctx.globalAlpha = .82; ctx.fillRect(X(d) + 8, Y(s) + 6, tw + 10, 17); ctx.globalAlpha = 1;
+          ctx.fillStyle = pal.brass; ctx.textAlign = "left"; ctx.fillText(label, X(d) + 13, Y(s) + 15);
+        }
+      }
+      if (opt.levelLabels) {
+        ctx.textAlign = "center";
+        LEVELS.forEach(level => {
+          if (level === alertLevel) return;
+          const d = crossing(opt.levelLabels, level); if (d === null) return;
+          const label = Math.round(level * 100) + "%", tw = ctx.measureText(label).width;
+          ctx.fillStyle = pal.bg; ctx.fillRect(X(d) - tw / 2 - 3, Y(opt.levelLabels) - 7, tw + 6, 14);
+          ctx.fillStyle = pal.muted; ctx.fillText(label, X(d), Y(opt.levelLabels));
+        });
+      }
+      if (opt.ticks) {
+        ctx.fillStyle = pal.muted; ctx.globalAlpha = opt.tickAlpha || 1; ctx.textAlign = "center";
+        [5, 10, 15, 20].forEach(d => { const x = X(d); if (x > (opt.skipLeft || 0) && x < box.x + box.w - (opt.skipRight || 0)) ctx.fillText("day " + d, x, box.y + box.h + 11); });
+        if (opt.shareTicks) { ctx.textAlign = "right"; [0, 0.5, 1].forEach(s => ctx.fillText(Math.round(s * 100) + "%", box.x - 6, Math.max(box.y + 6, Math.min(box.y + box.h - 5, Y(s))))); }
+        ctx.globalAlpha = 1;
+      }
+      return { X, Y };
+    }
+    return { DMAX, build, prob, paint, alertLine, palette, get alertLevel() { build(); return alertLevel; } };
+  })();
+
+  /* ---------- Landing: the risk map with simulated student-months moving through it ---------- */
   const hero = (function () {
-    const c = $("hero-canvas"), ctx = c.getContext("2d");
-    let w = 0, h = 0, raf = 0, last = 0, t = 0, running = false;
-    const rand = (a, b) => a + Math.random() * (b - a);
-    const LINES = [
-      { color: "#ff3d5a", base: .62, amp: .10, f: [.006, .013, .031], s: .55, fill: true },
-      { color: "#a48bff", base: .48, amp: .08, f: [.008, .017, .027], s: .8 },
-      { color: "#22d3ee", base: .74, amp: .06, f: [.005, .021, .04], s: 1.1 },
-    ];
-    let candles = [], streaks = [], floats = [], price = 0;
-    const SPACING = 28, SPEED = 22;
-    function newCandle(x) {
-      const open = price, close = price + rand(-1, 1.08) * 10;
-      price = Math.max(-60, Math.min(60, close));
-      return { x, open, close, hi: Math.max(open, close) + rand(2, 9), lo: Math.min(open, close) - rand(2, 9) };
+    const section = $("view-home"), c = $("hero-canvas"), ctx = c.getContext("2d"), probe = $("probe");
+    let w = 0, h = 0, dpr = 1, raf = 0, last = 0, running = false, layer = null, map = null, pal = null, box = null, reveal = 1, dots = [], point = null, dark = false, alertAlpha = 0.9, phase = 0;
+    const DAYS_PER_SEC = 0.85;
+    const gauss = () => { let u = 0; for (let i = 0; i < 4; i++) u += Math.random(); return (u - 2) / 0.58; };
+    function spawn(d) {
+      const pace = Math.exp(-0.06 + 0.34 * gauss());           /* share of the allowance spent by day 30 at a steady pace */
+      const dot = { day: 1, share: 0.01 + Math.random() * 0.04, pace, lump: Math.random() < 0.3 ? 4 + Math.random() * 16 : 99, trail: [], flagged: false, ring: 0, fade: 1 };
+      if (d) { const steps = Math.floor((d - 1) / 0.25); for (let i = 0; i < steps; i++) step(dot, 0.25, true); }
+      return dot;
     }
-    function newStreak(any) { return { x: any ? rand(0, w) : w + rand(0, w * .5), y: rand(0, h), len: rand(40, 160), v: rand(380, 950), a: rand(.08, .3) }; }
-    const SYMS = ["₹", "%", "+2.4%", "₹", "NPV", "-1.1%", "₹", "IRR", "+0.8%"];
-    function newFloat(any) { return { x: rand(0, w), y: any ? rand(0, h) : h + 20, v: rand(10, 28), a: 0, max: rand(.14, .34), s: SYMS[Math.floor(Math.random() * SYMS.length)], size: rand(12, 22) }; }
+    function step(dot, dd, quiet) {
+      const before = dot.day;
+      dot.day += dd;
+      dot.share = Math.min(1, dot.share + dot.pace / 30 * dd * (0.55 + 0.9 * Math.random()));
+      if (before < dot.lump && dot.day >= dot.lump) dot.share = Math.min(1, dot.share + 0.06 + Math.random() * 0.1);
+      if (!dot.trail.length || dot.day - dot.trail[dot.trail.length - 1][0] > 0.3) { dot.trail.push([dot.day, dot.share]); if (dot.trail.length > 18) dot.trail.shift(); }
+      const p = riskMap.prob(dot.day, dot.share);
+      if (p >= riskMap.alertLevel && !dot.flagged) { dot.flagged = true; dot.ring = quiet ? 0 : 1; }
+      if (p < riskMap.alertLevel * 0.8) dot.flagged = false;
+      dot.p = p;
+    }
     function resize() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
       w = c.clientWidth; h = c.clientHeight;
+      if (!w || !h) return;
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      candles = []; price = 0;
-      for (let x = 0; x < w + SPACING; x += SPACING) candles.push(newCandle(x));
-      streaks = Array.from({ length: Math.round(w / 45) }, () => newStreak(true));
-      floats = Array.from({ length: Math.round(w / 90) }, () => newFloat(true));
-    }
-    function lineY(L, x) {
-      return h * L.base + h * L.amp * (Math.sin(x * L.f[0] + t * L.s) * .6 + Math.sin(x * L.f[1] - t * L.s * 1.7) * .3 + Math.sin(x * L.f[2] + t * .5) * .1);
+      pal = riskMap.palette();
+      box = { x: 0, y: 0, w, h: h - 22 };
+      layer = document.createElement("canvas"); layer.width = c.width; layer.height = c.height;
+      const lc = layer.getContext("2d"); lc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const narrow = w < 700;
+      dark = Number(pal.line.split(",")[0]) > 128; alertAlpha = narrow ? 0.7 : 0.9;
+      map = riskMap.paint(lc, box, pal, { skipAlert: true, tint: dark ? 0.12 : 0.1, lineAlpha: narrow ? (dark ? 0.2 : 0.26) : (dark ? 0.32 : 0.42), alertLabelDay: narrow ? 0 : 12.2,
+        ticks: true, tickAlpha: 0.7, skipLeft: 250, skipRight: 130 });
+      const n = Math.max(10, Math.min(30, Math.round(w / 46)));
+      dots = Array.from({ length: n }, () => spawn(1 + Math.random() * (riskMap.DMAX - 1)));
     }
     function draw(dt) {
+      if (!layer) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      const shift = (t * SPEED) % 48;
-      ctx.strokeStyle = "rgba(255,255,255,.045)"; ctx.lineWidth = 1; ctx.beginPath();
-      for (let x = -shift; x < w; x += 48) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
-      for (let y = 0; y < h; y += 48) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
-      ctx.stroke();
-      const mid = h * .34, scale = Math.min(1.4, h / 700);
-      candles.forEach(k => {
-        k.x -= SPEED * dt;
-        const up = k.close >= k.open, col = up ? "rgba(74,222,128," : "rgba(251,113,133,";
-        ctx.strokeStyle = col + ".28)"; ctx.fillStyle = col + ".18)";
-        ctx.beginPath(); ctx.moveTo(k.x, mid - k.hi * scale); ctx.lineTo(k.x, mid - k.lo * scale); ctx.stroke();
-        const top = mid - Math.max(k.open, k.close) * scale, hgt = Math.max(2, Math.abs(k.close - k.open) * scale);
-        ctx.fillRect(k.x - 6, top, 12, hgt); ctx.strokeRect(k.x - 6, top, 12, hgt);
-      });
-      while (candles.length && candles[0].x < -SPACING) { candles.shift(); candles.push(newCandle(candles[candles.length - 1].x + SPACING)); }
-      LINES.forEach((L, i) => {
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) { const y = lineY(L, x); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-        if (L.fill) {
-          ctx.save(); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
-          const g = ctx.createLinearGradient(0, h * (L.base - L.amp), 0, h);
-          g.addColorStop(0, "rgba(255,61,90,.16)"); g.addColorStop(1, "rgba(255,61,90,0)");
-          ctx.fillStyle = g; ctx.fill(); ctx.restore();
-          ctx.beginPath();
-          for (let x = 0; x <= w; x += 6) { const y = lineY(L, x); if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+      const { X, Y } = map;
+      phase += dt * 10;
+      ctx.save();
+      if (reveal < 1) { ctx.beginPath(); ctx.rect(0, 0, w * reveal, h); ctx.clip(); }
+      ctx.drawImage(layer, 0, 0, w, h);
+      riskMap.alertLine(ctx, X, Y, pal, alertAlpha, -phase);
+      ctx.restore();
+      dots.forEach((d, i) => {
+        if (dt) {
+          step(d, DAYS_PER_SEC * dt);
+          if (d.day > riskMap.DMAX - 1.5) d.fade = Math.max(0, d.fade - dt * 1.2);
+          if (d.day >= riskMap.DMAX || d.fade <= 0) { dots[i] = spawn(); return; }
+          if (d.ring > 0) d.ring = Math.max(0, d.ring - dt * 1.1);
         }
-        ctx.strokeStyle = L.color; ctx.globalAlpha = .55; ctx.lineWidth = i === 0 ? 2.4 : 1.6;
-        ctx.shadowColor = L.color; ctx.shadowBlur = 14; ctx.stroke();
-        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
-        const px = w * (.62 + .1 * i), py = lineY(L, px);
-        ctx.fillStyle = L.color; ctx.beginPath(); ctx.arc(px, py, 3.5 + Math.sin(t * 4 + i) * 1.2, 0, Math.PI * 2); ctx.fill();
-      });
-      streaks.forEach((s, i) => {
-        s.x -= s.v * dt;
-        if (s.x + s.len < 0) streaks[i] = s = newStreak(false);
-        const g = ctx.createLinearGradient(s.x, 0, s.x + s.len, 0);
-        g.addColorStop(0, `rgba(255,255,255,${s.a})`); g.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.len, s.y); ctx.stroke();
-      });
-      ctx.textAlign = "center";
-      floats.forEach((f, i) => {
-        f.y -= f.v * dt; f.a = Math.min(f.max, f.a + dt * .2);
-        const fade = Math.min(1, f.y / (h * .35));
-        if (f.y < -20) { floats[i] = newFloat(false); return; }
-        ctx.globalAlpha = f.a * Math.max(0, fade); ctx.fillStyle = "#c4b5fd";
-        ctx.font = `600 ${f.size}px "IBM Plex Mono", monospace`; ctx.fillText(f.s, f.x, f.y);
+        const x = X(d.day), y = Y(d.share);
+        if (x > w * reveal) return;
+        const col = d.p >= 0.7 ? pal.risk : d.p >= riskMap.alertLevel ? pal.watch : `rgb(${pal.line})`;
+        ctx.beginPath(); d.trail.forEach((t, k) => { const tx = X(t[0]), ty = Y(t[1]); if (k) ctx.lineTo(tx, ty); else ctx.moveTo(tx, ty); }); ctx.lineTo(x, y);
+        const hot = d.p >= riskMap.alertLevel;
+        ctx.strokeStyle = col; ctx.globalAlpha = (dark ? 0.24 : 0.32) * d.fade; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = col;
+        if (hot) { ctx.globalAlpha = 0.16 * d.fade; ctx.beginPath(); ctx.arc(x, y, 8.5, 0, Math.PI * 2); ctx.fill(); }
+        ctx.globalAlpha = (hot ? 0.95 : dark ? 0.62 : 0.74) * d.fade;
+        ctx.beginPath(); ctx.arc(x, y, hot ? 3.2 : 2.8, 0, Math.PI * 2); ctx.fill();
+        if (d.ring > 0) { ctx.globalAlpha = d.ring * 0.7; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 3 + (1 - d.ring) * 13, 0, Math.PI * 2); ctx.stroke(); }
       });
       ctx.globalAlpha = 1;
+      if (point) {
+        ctx.strokeStyle = `rgba(${pal.line},.28)`; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(point.x, 0); ctx.lineTo(point.x, box.h); ctx.moveTo(0, point.y); ctx.lineTo(w, point.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = pal.surface; ctx.strokeStyle = pal.brass; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(point.x, point.y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
     }
     function frame(now) {
       if (!running) return;
-      const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += dt;
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (reveal < 1) reveal = Math.min(1, reveal + dt / 1.4);
       if (!document.hidden) draw(dt);
       raf = requestAnimationFrame(frame);
     }
-    window.addEventListener("resize", () => { if (running || w) { resize(); if (!running) draw(0); } });
+    function onMove(e) {
+      if (!map || e.target.closest(".index, .hallmark, .mascot, .bubble")) { leave(); return; }
+      const r = section.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (y > box.h) { leave(); return; }
+      const day = 1 + x / box.w * (riskMap.DMAX - 1), share = Math.max(0, Math.min(1, 1 - y / box.h)), p = riskMap.prob(day, share);
+      point = { x, y };
+      const over = p >= riskMap.alertLevel;
+      probe.innerHTML = `<b>${Math.round(p * 100)}%</b>chance of running short · <span class="${over ? "over" : "under"}">${over ? "above" : "below"} the alert line</span><br>Day ${Math.round(day)} · ${Math.round(share * 100)}% of the allowance spent`;
+      probe.hidden = false;
+      const pw = probe.offsetWidth, ph = probe.offsetHeight;
+      probe.style.transform = `translate(${Math.round(x + 16 + pw > w ? x - pw - 14 : x + 16)}px, ${Math.round(y + 18 + ph > h ? y - ph - 12 : y + 18)}px)`;
+      if (!running) draw(0);
+    }
+    function leave() { if (!point && probe.hidden) return; point = null; probe.hidden = true; if (!running) draw(0); }
+    section.addEventListener("pointermove", onMove, { passive: true });
+    section.addEventListener("pointerdown", onMove, { passive: true });
+    let touchTimer = 0;
+    section.addEventListener("pointerleave", e => { clearTimeout(touchTimer); if (e.pointerType === "touch") touchTimer = setTimeout(leave, 4000); else leave(); });
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches) $("probe-hint").textContent = "Tap anywhere on the map to read the model at that point.";
+    window.addEventListener("resize", () => { if (!section.hidden) { resize(); if (!running) draw(0); } });
     return {
       start() {
         resize();
-        if (REDUCED) { t = 2; draw(0); return; }
+        if (REDUCED) { reveal = 1; draw(0); return; }
         if (running) return;
-        running = true; last = 0; raf = requestAnimationFrame(frame);
+        reveal = 0; running = true; last = 0; raf = requestAnimationFrame(frame);
       },
-      stop() { running = false; cancelAnimationFrame(raf); },
+      stop() { running = false; cancelAnimationFrame(raf); leave(); },
+      refresh() { if (!section.hidden) { resize(); if (!running) draw(0); } },
     };
   })();
 
-  function startLights() {
-    const lights = document.querySelectorAll(".hero-top .lights i");
-    lights.forEach(l => l.classList.remove("on"));
-    if (REDUCED) return;
-    lights.forEach((l, i) => setTimeout(() => l.classList.add("on"), 300 + i * 350));
-    setTimeout(() => lights.forEach(l => l.classList.remove("on")), 300 + lights.length * 350 + 700);
+  /* The same map, small, on the Student budget result: where this month sits and where it is heading. */
+  function drawMiniMaps() {
+    document.querySelectorAll("canvas.minimap").forEach(cv => {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1), day = Number(cv.dataset.day), share = Number(cv.dataset.share), pal = riskMap.palette();
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const box = { x: 40, y: 12, w: w - 56, h: h - 38 };
+      const { X, Y } = riskMap.paint(ctx, box, pal, { tint: 0.1, lineAlpha: 0.3, alertAlpha: 0.95, alertLabelDay: w > 460 ? 19.6 : 0, levelLabels: w > 460 ? 0.5 : 0, ticks: true, shareTicks: true });
+      const rate = share / day, endDay = Math.min(riskMap.DMAX, rate > 0 ? Math.min(riskMap.DMAX, 1 / rate) : riskMap.DMAX);
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(1), Y(rate)); ctx.lineTo(X(day), Y(share)); ctx.stroke();
+      if (endDay > day) { ctx.setLineDash([3, 4]); ctx.globalAlpha = .7; ctx.beginPath(); ctx.moveTo(X(day), Y(share)); ctx.lineTo(X(endDay), Y(Math.min(1, rate * endDay))); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      const over = riskMap.prob(day, share) >= riskMap.alertLevel, col = over ? pal.risk : pal.accent;
+      ctx.fillStyle = col; ctx.globalAlpha = .2; ctx.beginPath(); ctx.arc(X(day), Y(share), 10, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(X(day), Y(share), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '500 11.5px "IBM Plex Sans", system-ui, sans-serif'; ctx.textBaseline = "middle";
+      const label = "You, day " + day, tw = ctx.measureText(label).width, lx = X(day) + 14 + tw > box.x + box.w ? X(day) - 14 - tw : X(day) + 14, ly = Math.max(box.y + 10, Y(share) + (share > 0.85 ? 16 : -12));
+      ctx.fillStyle = pal.bg; ctx.globalAlpha = .85; ctx.fillRect(lx - 4, ly - 9, tw + 8, 18); ctx.globalAlpha = 1;
+      ctx.fillStyle = pal.ink; ctx.textAlign = "left"; ctx.fillText(label, lx, ly);
+    });
+  }
+  function miniMapHtml(r) {
+    const day = r.summary.today, share = Math.max(0, Math.min(1, r.summary.spent_share));
+    if (day < 1 || day > riskMap.DMAX) return "";
+    const over = riskMap.prob(day, share) >= riskMap.alertLevel;
+    return `<h3>Where you are on the risk map</h3>
+      <canvas class="minimap" data-day="${day}" data-share="${share}" role="img" aria-label="Risk map. On day ${day} you have spent ${Math.round(share * 100)}% of your allowance, which is ${over ? "above" : "below"} the model's alert line."></canvas>
+      <p class="hint">Left to right is the day of the month. Bottom to top is the share of your allowance spent. The solid line is your month so far and the dotted line is where this pace leads. You are ${over ? "above" : "below"} the alert line. The lines are drawn for a student with no fixed bills, so your own figure above, which counts your fixed bills, can differ.</p>`;
   }
 
   /* ---------- Revvy, the mascot ---------- */
+  const sound = (function () {
+    let ctx = null, on = store.get("finpulse.revvy.sound") !== "0";
+    function ac() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try { ctx = new AC(); } catch (e) { return null; }
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function tone(f0, f1, dur, type, vol, at) {
+      const c = ac(); if (!c) return;
+      const t0 = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f0, t0);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+    }
+    function engine(at) {
+      const c = ac(); if (!c) return;
+      const t0 = c.currentTime + (at || 0), o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(70, t0);
+      o.frequency.exponentialRampToValueAtTime(260, t0 + 0.35); o.frequency.exponentialRampToValueAtTime(150, t0 + 0.6);
+      f.type = "lowpass"; f.frequency.value = 900;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.7);
+    }
+    const FX = {
+      boing: () => { tone(260, 620, 0.12, "sine", 0.13); tone(620, 380, 0.14, "sine", 0.09, 0.12); },
+      giggle: () => [950, 1180, 1020, 1300, 1120].forEach((f, i) => tone(f, f * 1.08, 0.07, "triangle", 0.07, i * 0.07)),
+      wink: () => { tone(1200, 1500, 0.05, "sine", 0.07); tone(1700, 1900, 0.06, "sine", 0.06, 0.07); },
+      zap: () => tone(2200, 260, 0.22, "square", 0.04),
+      vroom: () => engine(0),
+      dizzy: () => { for (let i = 0; i < 6; i++) tone(700 - i * 60, 500 - i * 50, 0.14, "sine", 0.06, i * 0.13); },
+      pit: () => { tone(740, 740, 0.09, "square", 0.04); tone(740, 740, 0.09, "square", 0.04, 0.16); engine(0.4); },
+      open: () => tone(620, 930, 0.09, "sine", 0.08),
+      send: () => tone(880, 1180, 0.06, "triangle", 0.06),
+      reply: () => { tone(1040, 1040, 0.06, "sine", 0.06); tone(1390, 1390, 0.08, "sine", 0.06, 0.08); },
+      good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.14, "triangle", 0.08, i * 0.1)),
+      watch: () => { tone(587, 587, 0.12, "triangle", 0.07); tone(587, 587, 0.12, "triangle", 0.07, 0.18); },
+      risk: () => { tone(392, 330, 0.18, "sawtooth", 0.04); tone(330, 262, 0.26, "sawtooth", 0.04, 0.2); },
+      drop: () => tone(520, 240, 0.14, "sine", 0.09),
+    };
+    return {
+      get on() { return on; },
+      toggle() { on = !on; store.set("finpulse.revvy.sound", on ? "1" : "0"); if (on) FX.open(); return on; },
+      play(name) { if (!on || !FX[name]) return; try { FX[name](); } catch (e) { /* audio not available */ } },
+    };
+  })();
+
+  /* Revvy's answers: fixed rules plus the same calculators the site uses. Nothing leaves the browser. */
+  const brain = (function () {
+    const NUM = "(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k|thousand|lakhs?|lacs?|crores?)?\\b";
+    const R = s => new RegExp(s, "i");
+    function toNum(raw, unit) {
+      let v = parseFloat(String(raw).replace(/,/g, ""));
+      if (!isFinite(v)) return null;
+      unit = (unit || "").toLowerCase();
+      if (unit === "k" || unit === "thousand") v *= 1e3;
+      else if (unit.startsWith("lakh") || unit.startsWith("lac")) v *= 1e5;
+      else if (unit.startsWith("crore")) v *= 1e7;
+      return v;
+    }
+    function grab(t, patterns) {
+      for (const p of patterns) { const m = t.match(p); if (m) return { v: toNum(m[1], m[2]), at: m.index + m[0].lastIndexOf(m[1]) }; }
+      return null;
+    }
+    const pct = t => { const m = t.match(/(\d+(?:\.\d+)?)\s*%/); return m ? parseFloat(m[1]) : null; };
+    function monthsIn(t) {
+      const m = t.match(/(\d{1,3})\s*(months?|mos?|yrs?|years?)\b/i);
+      if (!m) return null;
+      return /^y/i.test(m[2]) ? parseInt(m[1], 10) * 12 : parseInt(m[1], 10);
+    }
+    const ask = (label, q) => ({ label, ask: q || label });
+    const go = (label, view) => ({ label, go: view });
+    const SAMPLE_ASKS = [ask("When will my money run out?"), ask("Save ₹30,000 in 6 months"), ask("What is NPV?"), ask("Tips to save money")];
+
+    const DEFS = [
+      [/cash conversion|\bccc\b/, "The cash conversion cycle is receivable days + inventory days − payable days: how long cash is tied up between paying suppliers and getting paid. Shorter is better. This site scores 90 days as poor and 30 as good."],
+      [/operating margin/, "Operating margin = operating profit ÷ revenue: profit after running costs, before interest and tax. This site scores 0% as poor and 20% as good."],
+      [/net margin|net profit margin/, "Net margin = net profit ÷ revenue: what's left after every cost, interest and tax. This site scores 0% as poor and 10% as good."],
+      [/gross margin/, "Gross margin = (revenue − cost of goods sold) ÷ revenue: what each sale keeps before overheads. This site scores 10% as poor and 40% as good, but it varies a lot by industry."],
+      [/quick ratio|acid test/, "Quick ratio = current assets without inventory ÷ current liabilities. It's the current ratio without stock you still have to sell. This site scores 0.5 as poor and 1.0 as good."],
+      [/current ratio/, "Current ratio = current assets ÷ current liabilities. It shows whether bills due within a year are covered. This site scores 1.0 as poor and 2.0 as good."],
+      [/cash cover/, "Cash cover = cash ÷ monthly costs, in months: how long the business can pay its bills from cash alone. This site scores under 1 month as poor and 3 months as good."],
+      [/debt.?to.?equity|gearing|leverage/, "Debt to equity = total debt ÷ owners' equity. Higher means more borrowed money for every rupee the owners put in. This site scores 2.0 as poor and 0.5 as good."],
+      [/interest cover/, "Interest coverage = operating profit ÷ interest: how many times profit covers the interest bill. This site scores 1.5 times as poor and 5 times as good."],
+      [/receivable|debtor days|collection period/, "Receivable days = receivables ÷ revenue × days in the period: how long customers take to pay. This site scores 90 days as poor and 30 as good."],
+      [/inventory days|stock days/, "Inventory days: how long stock sits before it's sold. This site scores 120 days as poor and 45 as good."],
+      [/payable days|creditor days/, "Payable days: how long the business takes to pay suppliers. Paying later helps cash, but paying too late hurts supplier trust."],
+      [/working capital/, "Working capital = current assets − current liabilities. Positive means short-term assets cover short-term bills."],
+      [/\birr\b|internal rate/, "IRR (internal rate of return) is the yearly return at which a project's NPV is exactly zero. If it's above your discount rate, the project adds value. Read it next to NPV, because IRR can mislead when cash flows change sign more than once.", [ask("Try an example", "Project costs 500000 and returns 180000, 200000, 220000, 220000 at 12%")]],
+      [/\bnpv\b|net present value|present value/, "NPV (net present value) is what a project's future cash is worth today, minus its cost. Future cash is discounted because ₹100 next year is worth less than ₹100 now. NPV above zero means the project beats your discount rate.", [ask("Try an example", "Project costs 100000 and returns 40000 a year for 3 years at 10%"), go("Open Investment appraisal", "invest")]],
+      [/payback/, "Payback is how many years a project's cash takes to repay its cost. It ignores the time value of money and any cash after payback, so use it as a risk check, not the decision."],
+      [/discount rate|hurdle rate|cost of capital/, "The discount rate is the yearly return a project has to beat, usually your cost of borrowing or what the money could earn elsewhere. A higher rate lowers NPV. The example on this site uses 12%."],
+      [/\bemi\b/, "EMI is the fixed monthly payment on a loan. Each one covers that month's interest and part of the amount borrowed.", [ask("Try: EMI for 50000 at 12% for 12 months")]],
+      [/\bsip\b|systematic investment/, "A SIP (systematic investment plan) puts a fixed amount into a mutual fund every month. Returns go up and down and aren't guaranteed. I don't name funds, but Savings scenarios shows what a monthly amount adds up to at example rates.", [go("Open Savings scenarios", "savings")]],
+      [/compound/, "Compound interest means your returns also earn returns, so growth speeds up over time. The amount you put in each month still matters more than the rate for most students.", [ask("Try: save 500 a month for 24 months")]],
+      [/inflation/, "Inflation is the rise in prices over time, so the same rupees buy less each year. Money that earns less than inflation loses buying power."],
+      [/50.?30.?20|budget rule/, "A common starting rule is 50/30/20: half for needs, 30% for wants, 20% for savings. On ₹10,000 that's ₹5,000, ₹3,000 and ₹2,000. It's a rule of thumb. The Student budget page builds next month's plan from your own spending instead.", [go("Open Student budget", "student")]],
+      [/emergency|buffer/, "An emergency buffer is money you leave untouched for surprises, like a medical bill or a broken phone. Next month's plan on the Student budget page sets one aside: 10% of your allowance by default.", [go("Open Student budget", "student")]],
+      [/fixed (?:bill|cost|expense)|flexible/, "Fixed bills are amounts you can't change this month, like rent, phone or fees. Flexible spending is food outside the mess, travel, outings and shopping. The Student budget cuts flexible lines first and keeps fixed bills whole."],
+      [/health score|score work|status mean|at risk mean|watch mean/, "The business score averages four areas: profitability 30%, liquidity 30%, solvency 20% and efficiency 20%. 70 and above is Healthy, 45 to 69 is Watch and under 45 is At risk. Any urgent finding caps the score at 44. For students, 70 and above is On track, 40 and above is Watch, and below 40 is At risk."],
+      [/model|accura|early warning|machine learning|trained|precision|recall/, "The student early warning is a logistic regression trained on 113,813 synthetic student-months. On day 10, the version this site uses caught 81.1% of students who later ran short, and 65.1% of its alerts were right. It hasn't been tested on real students yet.", [go("See how it tested", "about")]],
+      [/synthetic|sample data|real data/, "Every figure on this site is synthetic sample data, made up to look realistic. Replace the example figures with your own to get your own diagnosis."],
+      [/privacy|my data|stored|safe to type|track/, "Everything runs in your browser. Nothing you type, including your questions to me, is sent anywhere or stored. I only remember where you parked me and whether my sound is on."],
+    ];
+    const ADVICE = "I can't tell you which share, fund or crypto to buy, and nobody can promise a return. Here's what I can do: rank your own projects in Investment appraisal, or show what a monthly saving adds up to at example rates. For personal advice, talk to a SEBI-registered investment adviser.";
+    const TIPS_TEXT = "Seven ways to stretch a student month:\n1. Move your saving out on the day the money arrives.\n2. Set a daily limit: balance ÷ days left. Check it each evening.\n3. Give your biggest flexible line, usually food outside the mess, a weekly cap.\n4. Wait 48 hours before any buy over ₹1,000.\n5. Cancel subscriptions you didn't use last month.\n6. Agree a per-person amount before an outing.\n7. Keep ₹500 untouched for surprises.";
+
+    function runOut(t, raw) {
+      const spent = grab(t, [R("(?:spent|spend|spending|used|expenses?|gone)(?: is| of| so far| already| till now)?[^\\d%]{0,15}?" + NUM), R(NUM + "[^\\d]{0,10}(?:spent|gone|used)")]);
+      const left = grab(t, [R(NUM + "[^\\d]{0,10}(?:left|remaining)"), R("(?:left with|balance(?: is| of)?|remaining(?: is)?)[^\\d%]{0,10}" + NUM)]);
+      let allowance = null;
+      const allowRe = R("(?:allowance|pocket money|get|gets|getting|receive|received|given|send|sends|budget(?: is| of)?|income|monthly)(?: of| is| me)?[^\\d%]{0,20}?" + NUM);
+      const g = new RegExp(allowRe.source, "gi"); let m;
+      while ((m = g.exec(t))) {
+        const at = m.index + m[0].lastIndexOf(m[1]);
+        if ((!spent || at !== spent.at) && (!left || at !== left.at)) { allowance = toNum(m[1], m[2]); break; }
+      }
+      if (allowance === null) { const o = grab(t, [R("out of " + NUM)]); if (o) allowance = o.v; }
+      const md = (t.match(/\b(28|29|30|31)[ -]?day month/) || [])[1];
+      const monthDays = md ? parseInt(md, 10) : 30;
+      let day = null;
+      const dm = t.match(/day\s*(?:no\.?\s*)?(\d{1,2})\b/) || t.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/) || t.match(/\b(\d{1,2}) days? (?:in|into|passed|gone|over)\b/);
+      if (dm) day = parseInt(dm[1], 10);
+      const dl = t.match(/\b(\d{1,2}) days? (?:left|remaining|to go)\b/);
+      if (day === null && dl) day = monthDays - parseInt(dl[1], 10);
+      let spentV = spent ? spent.v : null;
+      if (spentV === null && left && allowance !== null) spentV = allowance - left.v;
+      if (allowance === null && left && spentV !== null) allowance = spentV + left.v;
+      if (allowance === null || spentV === null || day === null) {
+        return { text: "I can work that out. Tell me three things in one line: what you get a month, what you've spent so far, and today's date.", acts: [ask("Try: I get 10000 and spent 6000 by day 15")] };
+      }
+      try {
+        const r = F.diagnoseStudent({ allowance, today: day, month_days: monthDays, segments: [{ category: "Spending so far", amount: spentV, fixed: false }] });
+        const pace = spentV / day;
+        let text = `You have ${rupees(r.summary.balance)} left for ${r.summary.days_left} day${r.summary.days_left === 1 ? "" : "s"}. `;
+        text += r.run_out.day ? `At your pace of ${rupees(Math.round(pace))} a day, the money runs out on day ${r.run_out.day}. ` : `At your pace of ${rupees(Math.round(pace))} a day, it lasts the month. `;
+        text += `To reach month end, keep to ${rupees(Math.floor(r.run_out.safe_to_spend_per_day))} a day.\nChance of running short: ${Math.round(100 * r.warning.probability)}%. Status: ${r.health.status}.`;
+        return { text, acts: [go("Full diagnosis by segment", "student")], mood: tone(r.health.status) };
+      } catch (e) {
+        if (!(e instanceof F.InputError)) throw e;
+        return { text: `Those numbers don't fit together: ${e.message}. Check them and ask again.` };
+      }
+    }
+    function plan(t) {
+      const months = monthsIn(t);
+      const saved = grab(t, [R("(?:saved|already have|already got|have already)[^\\d%]{0,12}" + NUM)]);
+      const target = grab(t, [R("(?:save|saving|need|needs|costs?|for|buy|of|target|goal|worth|price|collect|arrange)[^\\d%]{0,25}?" + NUM + "(?!\\s*(?:months?|mos?|years?|yrs?))")]);
+      if (!months || !target || (saved && target.at === saved.at)) {
+        return { text: "Tell me the amount and the time, and I'll split it into a monthly and daily saving.", acts: [ask("Try: save 30000 in 6 months"), ask("Try: laptop worth 60000 in 10 months, already saved 5000")] };
+      }
+      const have = saved ? saved.v : 0, left = Math.max(0, target.v - have);
+      if (left === 0) return { text: `You've already saved ${rupees(have)}, which covers ${rupees(target.v)}. Nice driving.`, mood: "good" };
+      const perMonth = Math.ceil(left / months), perDay = Math.ceil(perMonth / 30);
+      return { text: `To reach ${rupees(target.v)} in ${months} month${months === 1 ? "" : "s"}${have ? `, with ${rupees(have)} already saved,` : ","} save ${rupees(perMonth)} a month. That's about ${rupees(perDay)} a day.\nMove it out on the day your money arrives, before you spend.`, acts: [go("Plan it in Student budget", "student")] };
+    }
+    function growth(t, monthly, months) {
+      const r = F.savingsScenarios(monthly, months);
+      const lines = r.scenarios.map(s => `• ${s.annual_rate === 0 ? "No return" : Math.round(100 * s.annual_rate) + "% a year"}: ${rupees(s.value)}`).join("\n");
+      return { text: `Saving ${rupees(monthly)} a month for ${months} months pays in ${rupees(r.paid_in)}. At example rates it grows to:\n${lines}\nThese rates are examples, not a forecast.`, acts: [go("Open Savings scenarios", "savings")] };
+    }
+    function emi(t) {
+      const rate = pct(t), months = monthsIn(t);
+      const p = grab(t, [R("(?:loan|borrow|borrowing|emi (?:for|on|of)|principal|amount)(?: of| is)?[^\\d%]{0,15}?" + NUM + "(?!\\s*%)")]);
+      if (rate === null || !months || !p) return { text: "Give me the loan amount, the yearly interest rate and the months, and I'll work out the EMI.", acts: [ask("Try: EMI for 50000 at 12% for 12 months")] };
+      const r = rate / 1200, n = months;
+      const pay = r === 0 ? p.v / n : p.v * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      const total = pay * n;
+      return { text: `A loan of ${rupees(p.v)} at ${rate}% a year over ${n} months costs ${rupees(Math.round(pay))} a month.\nYou repay ${rupees(Math.round(total))} in total, so the interest is ${rupees(Math.round(total - p.v))}.` };
+    }
+    function npv(t) {
+      const cost = grab(t, [R("(?:costs?|invest(?:ment)?|outlay|spend|price|initial)(?: of| is)?[^\\d%]{0,15}?" + NUM)]);
+      const cue = t.match(/(?:returns?|brings?(?: in)?|cash ?flows?|earns?|earning|income|generates?|inflows?|gives?|makes?)\b(.*)$/);
+      if (!cost || !cue) return null;
+      const flows = []; let m; const re = new RegExp(NUM + "(?!\\s*(?:%|years?|yrs?))", "gi");
+      while ((m = re.exec(cue[1])) && flows.length < 30) {
+        const after = cue[1].slice(m.index + m[0].length);
+        if (/^\s*(?:%|years?|yrs?)/i.test(after) || /^\s*\.\d/.test(after)) continue;
+        flows.push(toNum(m[1], m[2]));
+      }
+      const rep = cue[1].match(/for (\d{1,2}) (?:years?|yrs?)/);
+      if (flows.length === 1 && rep) { const n = parseInt(rep[1], 10); while (flows.length < n) flows.push(flows[0]); }
+      if (!flows.length) return null;
+      const given = pct(t), rate = given === null ? 12 : given;
+      try {
+        const r = F.appraiseInvestments({ discount_rate: rate / 100, options: [{ name: "Your project", initial_cost: cost.v, cash_flows: flows }] }).options[0];
+        const text = `Cost ${rupees(cost.v)}, cash in over ${flows.length} year${flows.length === 1 ? "" : "s"}, at ${rate}%${given === null ? " (I assumed 12%, add your own rate with %)" : ""}:\n• NPV: ${rupees(r.npv)}\n• IRR: ${r.irr === null ? "n/a" : (100 * r.irr).toFixed(1) + "%"}\n• Payback: ${r.payback_years === null ? "never within these years" : r.payback_years.toFixed(1) + " years"}\n• NPV if cash comes in 20% lower: ${rupees(r.npv_if_cash_flows_20pct_lower)}\nVerdict: ${r.verdict}.`;
+        return { text, acts: [go("Compare projects side by side", "invest")], mood: r.npv > 0 ? "good" : "risk" };
+      } catch (e) {
+        if (!(e instanceof F.InputError)) throw e;
+        return { text: `I couldn't use those figures: ${e.message}.` };
+      }
+    }
+    const VIEWWORDS = [[/student|my budget|allowance/, "student"], [/business|company|ratio/, "business"], [/invest|project|npv|irr|apprais/, "invest"], [/saving|scenario/, "savings"], [/how it works|about|model|limits/, "about"], [/home|start line|main page|first page/, "home"]];
+    const NAMES = { student: "Student budget", business: "Business health", invest: "Investment appraisal", savings: "Savings scenarios", about: "How it works", home: "the start line" };
+
+    return function answer(raw) {
+      const t = " " + raw.toLowerCase().replace(/₹|\brs\.?|\binr\b|rupees?/g, " ").replace(/\s+/g, " ").trim() + " ";
+      if (!t.trim()) return { text: "Ask me anything about budgets, saving or business numbers.", acts: SAMPLE_ASKS };
+      const isDefQ = /\b(what is|what's|whats|what are|meaning of|define|explain|tell me about)\b/.test(t);
+      if (/guarantee|double (?:my|the) money|sure.?shot|risk.?free return|get rich/.test(t)) return { text: ADVICE, acts: [go("Investment appraisal", "invest"), go("Savings scenarios", "savings")] };
+      if (isDefQ) { const d = DEFS.find(x => x[0].test(t)); if (d) return { text: d[1], acts: d[2] }; }
+      if (/\b(stocks?|shares?|equity|crypto|bitcoin|ethereum|mutual funds?|funds?|ipo|trading|intraday|f&o|forex|gold)\b/.test(t) && /\b(buy|sell|invest|best|which|should|recommend|suggest|tips?|good|returns?|profit|pick)\b/.test(t))
+        return { text: ADVICE, acts: [go("Investment appraisal", "invest"), go("Savings scenarios", "savings")] };
+      const hasNum = /\d/.test(t);
+      if (/\bemi\b|\bloan\b|instal/.test(t) && hasNum) return emi(t);
+      if (hasNum && /npv|irr|payback|project|worth it|machine|invest/.test(t)) { const n = npv(t); if (n) return n; }
+      const monthly = grab(t, [R(NUM + "\\s*(?:a|per|every|each|/)\\s*month"), R(NUM + "\\s*monthly"), R("monthly (?:saving|deposit|sip|investment)s?(?: of| is)?[^\\d]{0,6}" + NUM)]);
+      const months = monthsIn(t);
+      if (monthly && months && !/\b(?:spent|spend|day \d)/.test(t)) return growth(t, monthly.v, months);
+      if (hasNum && /spent|spend|left|remaining|balance|run out|runs out|last|day \d/.test(t)) return runOut(t, raw);
+      if (hasNum && months && /\bsave|saving|goal|target|plan|buy|afford|trip|laptop|phone|bike|fees|need/.test(t)) return plan(t);
+      if (/run out|runs out|last till|last the month|bankrupt|broke|enough money|month end|how long will|safe to spend|daily limit/.test(t)) return runOut(t, raw);
+      if (/how much (?:should|do|can) i save|save for|saving for|savings plan|save up/.test(t)) return plan(t);
+      if (/\b(open|go to|goto|take me|show me|navigate|switch to|bring me)\b/.test(t)) {
+        const v = VIEWWORDS.find(x => x[0].test(t));
+        if (v) return { text: `Heading to ${NAMES[v[1]]}. Vroom.`, nav: v[1] };
+      }
+      const d = DEFS.find(x => x[0].test(t));
+      if (d) return { text: d[1], acts: d[2] };
+      if (/\btips?\b|advice|how (?:can|do|to|should) i save|save money|spend less|cut (?:my )?spending|overspend|reduce (?:my )?expenses|stop spending|manage (?:my )?money/.test(t)) return { text: TIPS_TEXT, acts: [go("Open Student budget", "student")] };
+      if (/financial advice|is this advice|can i trust|legit|accurate/.test(t)) return { text: "No. FINPULSE AI is a student prototype for learning. It runs on synthetic sample data and its model hasn't been tested on real students. Use it to understand your numbers, not as advice." };
+      if (/who (?:made|built|created|designed|developed)|creator|developer|your (?:maker|boss)|nikhil/.test(t)) return { text: "FINPULSE AI was designed and built by Nikhil with the FINPULSE AI team. I'm Revvy, the guide.", mood: "good" };
+      if (/\b(hi|hello|hey|hii+|namaste|yo|good (?:morning|evening|afternoon))\b/.test(t)) return { text: "Hey! Ask me about budgets, saving, loans, a project's NPV or business ratios. I can do the maths too.", acts: SAMPLE_ASKS };
+      if (/how are you|how's it going|what's up|wassup/.test(t)) return { text: "Engine warm, tyres fresh, visor clean. Ready when you are." };
+      if (/who are you|your name|what can you do|help|what do you do/.test(t)) return { text: "I'm Revvy, FINPULSE AI's guide. I can tell you when your money runs out, split a goal into a monthly saving, show what a monthly saving grows to, work out an EMI, check a project's NPV and IRR, and explain business ratios.", acts: SAMPLE_ASKS };
+      if (/joke|funny|make me laugh/.test(t)) return { joke: true };
+      if (/thank|thanks|thx|great|awesome|nice|cool/.test(t)) return { text: "Any time. Green flags all the way.", mood: "good" };
+      if (/\bbye|goodbye|see you|later\b/.test(t)) return { text: "See you at the next pit stop." };
+      return { text: "I didn't catch that one. I'm good at: when your money runs out, savings plans, what a monthly saving grows to, EMI, NPV and IRR, business ratios and how this site works. Try one of these:", acts: SAMPLE_ASKS.concat([ask("What is a current ratio?"), ask("EMI for 50000 at 12% for 12 months")]) };
+    };
+  })();
+
   const revvy = (function () {
     const root = $("revvy"), btn = $("revvy-btn"), bubble = $("revvy-bubble"), say = $("revvy-say"), menu = $("revvy-menu"), call = $("revvy-call");
+    const chat = $("revvy-chat"), log = $("revvy-log"), chips = $("revvy-chips"), form = $("revvy-ask"), input = $("revvy-q");
     const pupils = root.querySelectorAll(".m-pupil");
     const pick = a => a[Math.floor(Math.random() * a.length)];
     const DEST = [["student", "Student budget"], ["business", "Business health"], ["invest", "Investment appraisal"], ["savings", "Savings scenarios"], ["about", "How it works"], ["home", "Start line"]];
     const TIPS = {
-      home: "Hi, I'm Revvy, your pit crew for money. Pick a card to start, or tap me any time for shortcuts and jokes.",
+      home: "Hi, I'm Revvy, your guide. Pick a segment to start, or tap me to ask a question.",
       student: "Type what you spent in each segment, then press Diagnose. I'll tell you which day the money runs out.",
       business: "One period of accounts in, one health check out. The most urgent problem shows first.",
-      invest: "Put in your company's own projects. I rank them. I never pick shares, honest.",
+      invest: "Add your company's own projects and the cash each brings in per year. I rank them. I never pick shares, honest.",
       savings: "See what a steady monthly saving adds up to. The rates are examples, not promises.",
       about: "The pit manual: how every number is made, and what the model can't do yet.",
     };
@@ -727,7 +1242,9 @@
       antenna: ["Signal boosted. I can see your receipts from orbit.", "Beep beep. AI mode on.", "Ouch, that's my Wi-Fi."],
       wheel: ["Vroom vroom!", "Wheel spin! Don't tell the pit crew.", "Brakes are fine. Budget brakes, less sure."],
     };
+    const ZONE_SOUND = { visor: "wink", helmet: "giggle", antenna: "zap", wheel: "vroom", button: "boing" };
     let open = false, taps = [], timers = {}, seen = {}, idleTimer = 0, sleepTimer = 0, drag = null, moved = false;
+    const history = [];
 
     function flash(cls, ms) {
       root.classList.remove(cls); void root.offsetWidth; root.classList.add(cls);
@@ -749,32 +1266,90 @@
       left = Math.max(12, Math.min(vw - bw - 12, left));
       bubble.style.left = left + "px"; bubble.style.top = Math.max(12, top) + "px";
     }
-    function show(text, withMenu, autoHide) {
-      say.textContent = text;
-      menu.innerHTML = "";
-      if (withMenu) {
-        const current = (location.hash || "#home").slice(1);
-        DEST.filter(d => d[0] !== current).forEach(d => menu.appendChild(item(d[1], () => { location.hash = d[0]; hide(); }, d[0] === "home" ? "wide alt" : "")));
-        menu.appendChild(item("Tell me a joke", () => { show(pick(JOKES), true); flash("happy", 1800); }, "alt"));
-        menu.appendChild(item("Park Revvy", park, "alt"));
-      }
-      bubble.hidden = false; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
-      open = withMenu; btn.setAttribute("aria-expanded", String(withMenu));
-      place();
-      clearTimeout(timers.hide);
-      if (autoHide) timers.hide = setTimeout(hide, autoHide);
-    }
     function item(label, fn, cls) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls;
       b.addEventListener("click", fn); return b;
     }
+    function reveal() {
+      bubble.hidden = false; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+      place();
+    }
+    function show(text, withMenu, autoHide) {
+      bubble.classList.remove("chat"); chat.hidden = true; say.hidden = false;
+      say.textContent = text;
+      menu.innerHTML = "";
+      if (withMenu) {
+        const current = (location.hash || "#home").slice(1);
+        menu.appendChild(item("Ask me a question", openChat, "wide primary"));
+        DEST.filter(d => d[0] !== current).forEach(d => menu.appendChild(item(d[1], () => { location.hash = d[0]; hide(); }, d[0] === "home" ? "wide alt" : "")));
+        menu.appendChild(item("Tell me a joke", () => { show(pick(JOKES), true); flash("happy", 1800); sound.play("giggle"); }, "alt"));
+        const sb = item(sound.on ? "Sound: on" : "Sound: off", () => { sb.textContent = sound.toggle() ? "Sound: on" : "Sound: off"; }, "alt");
+        menu.appendChild(sb);
+        menu.appendChild(item("Park Revvy", park, "alt wide"));
+      }
+      open = withMenu; btn.setAttribute("aria-expanded", String(withMenu));
+      reveal();
+      clearTimeout(timers.hide);
+      if (autoHide) timers.hide = setTimeout(hide, autoHide);
+    }
     function hide() { bubble.hidden = true; open = false; btn.setAttribute("aria-expanded", "false"); clearTimeout(timers.hide); }
+
+    /* chat */
+    function msg(who, text, acts) {
+      const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
+      if (acts && acts.length) {
+        const row = document.createElement("div"); row.className = "acts";
+        acts.forEach(a => row.appendChild(item(a.label, () => a.go !== undefined ? goTo(a.go) : submit(a.ask))));
+        m.appendChild(row);
+      }
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+      return m;
+    }
+    function goTo(view) { location.hash = view; hide(); }
+    function renderChips() {
+      chips.innerHTML = "";
+      if (history.length > 1) return;
+      [["When will my money run out?"], ["Save ₹30,000 in 6 months"], ["What is NPV?"], ["Tips to save money"], ["EMI for 50000 at 12% for 12 months"]]
+        .forEach(c => chips.appendChild(item(c[0], () => submit(c[0]))));
+    }
+    function openChat() {
+      bubble.classList.add("chat"); say.hidden = true; menu.innerHTML = ""; chat.hidden = false;
+      if (!history.length) {
+        const hi = "Ask me about your budget, a savings goal, a loan EMI, a project's NPV or business ratios. I can do the maths too.";
+        history.push({ who: "bot", text: hi }); msg("bot", hi);
+      }
+      renderChips();
+      open = true; btn.setAttribute("aria-expanded", "true");
+      reveal(); clearTimeout(timers.hide);
+      flash("happy", 900); sound.play("open");
+      setTimeout(() => input.focus({ preventScroll: true }), 50);
+    }
+    function submit(q) {
+      q = String(q || "").trim().slice(0, 300);
+      if (!q) return;
+      msg("me", q); history.push({ who: "me", text: q }); sound.play("send");
+      input.value = ""; renderChips();
+      const dots = msg("bot typing", "• • •");
+      setTimeout(() => {
+        dots.remove();
+        let a;
+        try { a = brain(q); } catch (e) { a = { text: "My engine hiccupped on that one. Try asking it another way." }; }
+        if (a.joke) a = { text: pick(JOKES), mood: "good" };
+        msg("bot", a.text, a.acts); history.push({ who: "bot", text: a.text });
+        sound.play("reply");
+        if (a.mood === "good") flash("happy", 1500); else flash("squash", 500);
+        if (a.nav !== undefined) setTimeout(() => goTo(a.nav), 700);
+        place();
+      }, REDUCED ? 0 : 450);
+    }
+    form.addEventListener("submit", e => { e.preventDefault(); submit(input.value); });
+
     function park() {
       hide(); root.hidden = true; call.hidden = false; store.set("finpulse.revvy.parked", "1");
     }
     function unpark() {
       root.hidden = false; call.hidden = true; store.set("finpulse.revvy.parked", "0");
-      flash("squash", 500); show("I'm back! Did you miss me? Don't answer that.", true);
+      flash("squash", 500); sound.play("boing"); show("I'm back! Did you miss me? Don't answer that.", true);
     }
     function wake() {
       root.classList.remove("sleep");
@@ -787,19 +1362,20 @@
       taps = taps.filter(x => now - x < 3000); taps.push(now);
       wake();
       if (taps.length >= 9) {
-        taps = []; hide(); flash("pit", 2700);
+        taps = []; hide(); flash("pit", 2700); sound.play("pit");
         setTimeout(() => show("Box box! Quick pit stop done. Fresh tyres, same Revvy.", true), 2700);
         return;
       }
-      if (taps.length >= 5) { flash("dizzy", 1200); show("Too many laps... the room is spinning. Maybe tap the menu instead?", true); return; }
-      if (taps.length >= 3) { flash("squash", 500); flash("happy", 1500); show("Hahaha, stop it, that tickles!", true); return; }
+      if (taps.length >= 5) { flash("dizzy", 1200); sound.play("dizzy"); show("Too many laps... the room is spinning. Maybe tap the menu instead?", true); return; }
+      if (taps.length >= 3) { flash("squash", 500); flash("happy", 1500); sound.play("giggle"); show("Hahaha, stop it, that tickles!", true); return; }
       flash("squash", 500);
+      sound.play(ZONE_SOUND[zone] || "boing");
       if (zone === "visor") flash("wink", 500);
       if (zone === "antenna") flash("zap", 1200);
       if (zone === "wheel") flash("spin-wheels", 1700);
       if (zone === "helmet") flash("happy", 1200);
       if (open && zone === "button") { hide(); return; }
-      show(zone && TOUCH[zone] ? pick(TOUCH[zone]) + " Where to next?" : "Where to next?", true);
+      show(zone && TOUCH[zone] ? pick(TOUCH[zone]) + " Where to next?" : "Where to next? You can also ask me a question.", true);
     }
     function look(x, y) {
       if (REDUCED || root.hidden) return;
@@ -835,7 +1411,7 @@
       if (moved) {
         root.classList.remove("dragging");
         const r = root.getBoundingClientRect(); store.set("finpulse.revvy.pos", JSON.stringify([r.left / window.innerWidth, r.top / window.innerHeight]));
-        flash("squash", 500); show(pick(["Wheee! New parking spot.", "Nice drift.", "This corner has a better view of your budget."]), false, 2500);
+        flash("squash", 500); sound.play("drop"); show(pick(["Wheee! New parking spot.", "Nice drift.", "This corner has a better view of your budget."]), false, 2500);
       } else onTap(zone);
     });
     btn.addEventListener("pointercancel", () => { drag = null; root.classList.remove("dragging"); });
@@ -863,28 +1439,30 @@
     wake();
 
     return {
+      ask: q => { if (root.hidden) unpark(); openChat(); submit(q); },
       onView(view) {
         if (root.hidden) return;
-        if (seen[view]) { hide(); return; }
+        if (seen[view]) { if (!bubble.classList.contains("chat")) hide(); return; }
         seen[view] = true;
-        setTimeout(() => { if ((location.hash.slice(1) || "home") === view) show(TIPS[view], false, window.innerWidth < 600 ? 5000 : 7000); }, view === "home" ? 1400 : 500);
+        setTimeout(() => { if ((location.hash.slice(1) || "home") === view && !bubble.classList.contains("chat")) show(TIPS[view], false, window.innerWidth < 600 ? 5000 : 7000); }, view === "home" ? 1400 : 500);
       },
       onResult(kind, out) {
         if (root.hidden) return;
         const el = $(out);
-        if (el.querySelector(".error")) { flash("squash", 500); show("Hmm, one box looks off. Check the figures and try again.", false, 6000); return; }
+        if (el.querySelector(".error")) { flash("squash", 500); sound.play("watch"); show("Hmm, one box looks off. Check the figures and try again.", false, 6000); return; }
         const st = (el.querySelector(".status") || {}).textContent || "";
         const t = tone(st.trim());
-        const flag = { good: "#4ade80", watch: "#fbbf24", risk: "#fb7185" }[t];
+        const flag = { good: "#86b88f", watch: "#d3ab60", risk: "#d08573" }[t];
         const lines = {
           student: { good: "Green flag! At this pace your money lasts the month.", watch: "Yellow flag. Ease off the flexible spending a little.", risk: "Red flag! Box, box: start with the first finding." },
           business: { good: "Green flag. The business runs clean on these figures.", watch: "Yellow flag. A few measures need watching.", risk: "Red flag! The first finding needs action before anything else." },
         };
-        if (kind === "invest") { flash("happy", 1500); show("Projects ranked. Read the 20% stress column before you trust the top one.", false, 7000); return; }
-        if (kind === "savings") { flash("happy", 1500); show("Done. Notice how much the monthly amount matters compared with the rate.", false, 7000); return; }
+        if (kind === "invest") { flash("happy", 1500); sound.play("good"); show("Projects ranked. Read the 20% stress column before you trust the top one.", false, 7000); return; }
+        if (kind === "savings") { flash("happy", 1500); sound.play("good"); show("Done. Notice how much the monthly amount matters compared with the rate.", false, 7000); return; }
         if (!t) return;
         root.style.setProperty("--flag", flag);
         flash("flag-on", 4200); flash(t === "good" ? "happy" : "squash", t === "good" ? 2200 : 500);
+        sound.play(t);
         show(lines[kind][t], false, 7000);
       },
     };
@@ -897,11 +1475,12 @@
     $("tools").hidden = view === "home";
     document.body.dataset.view = view;
     document.querySelectorAll("nav a").forEach(a => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (view === "home") { hero.start(); startLights(); } else {
+    if (view === "home") hero.start(); else {
       hero.stop();
       const sec = $("view-" + view); sec.classList.remove("view-in"); void sec.offsetWidth; sec.classList.add("view-in");
     }
     window.scrollTo(0, 0);
+    if (view === "student") drawMiniMaps();
     revvy.onView(view);
   }
 
@@ -916,13 +1495,30 @@
   B_FIELDS.forEach(f => { if (S.business[f[0]] !== undefined) $("b-" + f[0]).value = S.business[f[0]]; });
   B_PRIOR.forEach(f => { if (S.business.prior[f[0]] !== undefined) $("p-" + f[0]).value = S.business.prior[f[0]]; });
   $("i-rate").value = 100 * S.invest.discount_rate; $("i-cash").value = S.invest.cash; $("i-reserve").value = S.invest.reserve;
-  $("i-options").value = S.invest.options.map(o => `${o.name} | ${o.initial_cost} | ${o.cash_flows.join(", ")}`).join("\n");
+  S.invest.options.forEach(o => addProject(o));
   const withRevvy = (fn, kind, out) => ev => { fn(ev); revvy.onResult(kind, out); };
   $("form-student").addEventListener("submit", withRevvy(runStudent, "student", "out-student"));
   $("form-business").addEventListener("submit", withRevvy(runBusiness, "business", "out-business"));
   $("form-invest").addEventListener("submit", withRevvy(runInvest, "invest", "out-invest"));
   $("form-savings").addEventListener("submit", withRevvy(runSavings, "savings", "out-savings"));
+  /* Theme: follows the device until the user picks one, then remembers the choice. */
+  const themeButtons = document.querySelectorAll(".theme-btn"), darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const themeNow = () => document.documentElement.dataset.theme || (darkQuery && darkQuery.matches ? "dark" : "light");
+  function labelTheme() {
+    const now = themeNow(), next = now === "dark" ? "light" : "dark";
+    themeButtons.forEach(b => { b.dataset.now = now; b.setAttribute("aria-label", `Switch to ${next} theme`); b.title = `Switch to ${next} theme`; });
+  }
+  themeButtons.forEach(b => b.addEventListener("click", () => {
+    const next = themeNow() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next; store.set("finpulse.theme", next);
+  }));
+  labelTheme();
   window.addEventListener("hashchange", route);
+  const repaint = () => { labelTheme(); hero.refresh(); drawMiniMaps(); };
+  window.addEventListener("resize", drawMiniMaps);
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(repaint);
   runStudent(); runBusiness(); runInvest(); runSavings(); route();
 })();
 </script>
