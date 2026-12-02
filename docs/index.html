@@ -46,10 +46,22 @@
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ---------- Brand ---------- */
-  .logo { display: block; flex: none; color: var(--ink); }
+  .logo { display: block; flex: none; color: var(--ink); overflow: visible; }
+  .logo * { fill: none; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+  .lg-ring { stroke: currentColor; stroke-width: 2.2; animation: lg-beat 1.8s ease-in-out infinite; }
+  .lg-ripple { stroke: var(--brass); stroke-width: 1.6; opacity: 0; animation: lg-ripple 1.8s ease-out infinite; }
+  .lg-arc { stroke: currentColor; stroke-opacity: .3; stroke-width: 1.6; stroke-dasharray: 3 3.5; }
+  .lg-pulse { stroke: var(--brass); stroke-width: 3.6; animation: lg-beat 1.8s ease-in-out infinite; }
+  .lg-trace { stroke: var(--ink); stroke-width: 3.6; stroke-dasharray: 16 100; stroke-dashoffset: 16; animation: lg-run 1.8s cubic-bezier(.4, 0, .3, 1) infinite; }
+  @keyframes lg-beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.08); } 34% { transform: scale(1); } 46% { transform: scale(1.045); } 60% { transform: scale(1); } }
+  @keyframes lg-ripple { 0%, 16% { transform: scale(1); opacity: 0; } 22% { opacity: .55; } 70%, 100% { transform: scale(1.38); opacity: 0; } }
+  @keyframes lg-run { 0% { stroke-dashoffset: 16; } 60%, 100% { stroke-dashoffset: -100; } }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
   .wordmark { font: 600 17px/1 var(--display); letter-spacing: .14em; margin: 0; white-space: nowrap; }
-  .wordmark i { font-style: normal; color: var(--brass); }
+  .wordmark i { font-style: normal; color: var(--brass); animation: wm-ai 1.8s ease-in-out infinite; }
+  .hero-top .wordmark { animation: wm-in 1.2s cubic-bezier(.2, .7, .2, 1) .15s both; }
+  @keyframes wm-ai { 0%, 100% { opacity: 1; } 20% { opacity: .5; } 34% { opacity: 1; } 46% { opacity: .7; } 60% { opacity: 1; } }
+  @keyframes wm-in { from { clip-path: inset(0 100% 0 0); opacity: 0; } to { clip-path: inset(0 -2% 0 0); opacity: 1; } }
   .badge { font: 500 10.5px/1 var(--data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; white-space: nowrap; background: color-mix(in srgb, var(--surface) 70%, transparent); }
 
   .theme-btn { all: unset; box-sizing: border-box; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; color: var(--muted); border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); transition: color .2s, border-color .2s; }
@@ -278,11 +290,6 @@
 <script>try{var t=localStorage.getItem("finpulse.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="fp-logo" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.2"/>
-      <path d="M12 44C22 43 30 37 37 28S49 14 55 13" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="3 3.5"/>
-      <path d="M9 35h11l4.5-11 7.5 21 5.5-15 3.5 5h14" fill="none" style="stroke:var(--brass)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
     <symbol id="i-student" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5 M22 9v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-business" viewBox="0 0 24 24"><path d="M3 20h18 M6 16v-4 M11 16V8 M16 16v-6 M3 11l4-3 4 2 5-5 5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-invest" viewBox="0 0 24 24"><path d="M12 3v18 M12 3l7 4-7 4 M5 21h14 M7 14h3 M7 17h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -293,7 +300,7 @@
 </svg>
 
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="#home" aria-label="FINPULSE AI home"><svg class="logo" width="28" height="28" aria-hidden="true"><use href="#fp-logo"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></a>
+  <a class="brand" href="#home" aria-label="FINPULSE AI home"><svg class="logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle class="lg-ripple" cx="32" cy="32" r="29"/><circle class="lg-ring" cx="32" cy="32" r="29"/><path class="lg-arc" d="M12 44C22 43 30 37 37 28S49 14 55 13"/><path class="lg-pulse" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/><path class="lg-trace" pathLength="100" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></a>
   <nav aria-label="Tools">
     <a href="#home" data-view="home">Home</a>
     <a href="#student" data-view="student">Student budget</a>
@@ -310,8 +317,8 @@
   <div class="probe" id="probe" aria-hidden="true" hidden></div>
   <div class="wrap hero-inner">
     <div class="hero-top">
-      <span class="brand"><svg class="logo" aria-hidden="true"><use href="#fp-logo"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></span>
-      <span class="hero-tools"><span class="badge">Prototype · sample data</span><button class="theme-btn" type="button"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.6M12 18.9v2.6M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>
+      <span class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle class="lg-ripple" cx="32" cy="32" r="29"/><circle class="lg-ring" cx="32" cy="32" r="29"/><path class="lg-arc" d="M12 44C22 43 30 37 37 28S49 14 55 13"/><path class="lg-pulse" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/><path class="lg-trace" pathLength="100" d="M9 35h11l4.500-11 7.500 21 5.500-15 3.500 5h14"/></svg><span class="wordmark">FINPULSE <i>AI</i></span></span>
+      <span class="hero-tools"><button class="theme-btn" type="button"><svg class="sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.6M12 18.9v2.6M2.500 12h2.600M18.900 12h2.600M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button></span>
     </div>
     <div class="hero-grid">
       <div class="hero-copy">
@@ -1437,6 +1444,11 @@
         }
       }
     }
+    function alertLine(ctx, X, Y, pal, alpha, offset) {
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      trace(ctx, alertLevel, X, Y); ctx.strokeStyle = pal.brass; ctx.globalAlpha = alpha; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]); ctx.lineDashOffset = offset; ctx.stroke();
+      ctx.restore();
+    }
     /* Paints tint, contour lines and labels into ctx. box = the plot rectangle in CSS pixels. */
     function paint(ctx, box, pal, opt) {
       const g = build();
@@ -1455,8 +1467,7 @@
         if (level === alertLevel) return;
         trace(ctx, level, X, Y); ctx.strokeStyle = `rgba(${pal.line},${opt.lineAlpha || 0.2})`; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
       });
-      trace(ctx, alertLevel, X, Y); ctx.strokeStyle = pal.brass; ctx.globalAlpha = opt.alertAlpha || 0.85; ctx.lineWidth = 1.4; ctx.setLineDash([6, 5]); ctx.stroke();
-      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      if (!opt.skipAlert) alertLine(ctx, X, Y, pal, opt.alertAlpha || 0.85, 0);
       ctx.font = '500 10.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline = "middle";
       if (opt.alertLabelDay) {
         const d = opt.alertLabelDay;
@@ -1486,13 +1497,13 @@
       }
       return { X, Y };
     }
-    return { DMAX, build, prob, paint, palette, get alertLevel() { build(); return alertLevel; } };
+    return { DMAX, build, prob, paint, alertLine, palette, get alertLevel() { build(); return alertLevel; } };
   })();
 
   /* ---------- Landing: the risk map with simulated student-months moving through it ---------- */
   const hero = (function () {
     const section = $("view-home"), c = $("hero-canvas"), ctx = c.getContext("2d"), probe = $("probe");
-    let w = 0, h = 0, dpr = 1, raf = 0, last = 0, running = false, layer = null, map = null, pal = null, box = null, reveal = 1, dots = [], point = null;
+    let w = 0, h = 0, dpr = 1, raf = 0, last = 0, running = false, layer = null, map = null, pal = null, box = null, reveal = 1, dots = [], point = null, dark = false, alertAlpha = 0.9, phase = 0;
     const DAYS_PER_SEC = 0.85;
     const gauss = () => { let u = 0; for (let i = 0; i < 4; i++) u += Math.random(); return (u - 2) / 0.58; };
     function spawn(d) {
@@ -1522,7 +1533,8 @@
       layer = document.createElement("canvas"); layer.width = c.width; layer.height = c.height;
       const lc = layer.getContext("2d"); lc.setTransform(dpr, 0, 0, dpr, 0, 0);
       const narrow = w < 700;
-      map = riskMap.paint(lc, box, pal, { tint: 0.09, lineAlpha: narrow ? 0.16 : 0.3, alertAlpha: narrow ? 0.6 : 0.85, alertLabelDay: narrow ? 0 : 12.2,
+      dark = Number(pal.line.split(",")[0]) > 128; alertAlpha = narrow ? 0.7 : 0.9;
+      map = riskMap.paint(lc, box, pal, { skipAlert: true, tint: dark ? 0.12 : 0.1, lineAlpha: narrow ? (dark ? 0.2 : 0.26) : (dark ? 0.32 : 0.42), alertLabelDay: narrow ? 0 : 12.2,
         ticks: true, tickAlpha: 0.7, skipLeft: 250, skipRight: 130 });
       const n = Math.max(10, Math.min(30, Math.round(w / 46)));
       dots = Array.from({ length: n }, () => spawn(1 + Math.random() * (riskMap.DMAX - 1)));
@@ -1531,9 +1543,13 @@
       if (!layer) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      if (reveal < 1) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w * reveal, h); ctx.clip(); ctx.drawImage(layer, 0, 0, w, h); ctx.restore(); }
-      else ctx.drawImage(layer, 0, 0, w, h);
       const { X, Y } = map;
+      phase += dt * 10;
+      ctx.save();
+      if (reveal < 1) { ctx.beginPath(); ctx.rect(0, 0, w * reveal, h); ctx.clip(); }
+      ctx.drawImage(layer, 0, 0, w, h);
+      riskMap.alertLine(ctx, X, Y, pal, alertAlpha, -phase);
+      ctx.restore();
       dots.forEach((d, i) => {
         if (dt) {
           step(d, DAYS_PER_SEC * dt);
@@ -1545,10 +1561,13 @@
         if (x > w * reveal) return;
         const col = d.p >= 0.7 ? pal.risk : d.p >= riskMap.alertLevel ? pal.watch : `rgb(${pal.line})`;
         ctx.beginPath(); d.trail.forEach((t, k) => { const tx = X(t[0]), ty = Y(t[1]); if (k) ctx.lineTo(tx, ty); else ctx.moveTo(tx, ty); }); ctx.lineTo(x, y);
-        ctx.strokeStyle = col; ctx.globalAlpha = 0.16 * d.fade; ctx.lineWidth = 1; ctx.stroke();
-        ctx.globalAlpha = (d.p >= riskMap.alertLevel ? 0.9 : 0.55) * d.fade; ctx.fillStyle = col;
-        ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
-        if (d.ring > 0) { ctx.globalAlpha = d.ring * 0.5; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 3 + (1 - d.ring) * 13, 0, Math.PI * 2); ctx.stroke(); }
+        const hot = d.p >= riskMap.alertLevel;
+        ctx.strokeStyle = col; ctx.globalAlpha = (dark ? 0.24 : 0.32) * d.fade; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = col;
+        if (hot) { ctx.globalAlpha = 0.16 * d.fade; ctx.beginPath(); ctx.arc(x, y, 8.5, 0, Math.PI * 2); ctx.fill(); }
+        ctx.globalAlpha = (hot ? 0.95 : dark ? 0.62 : 0.74) * d.fade;
+        ctx.beginPath(); ctx.arc(x, y, hot ? 3.2 : 2.8, 0, Math.PI * 2); ctx.fill();
+        if (d.ring > 0) { ctx.globalAlpha = d.ring * 0.7; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 3 + (1 - d.ring) * 13, 0, Math.PI * 2); ctx.stroke(); }
       });
       ctx.globalAlpha = 1;
       if (point) {
