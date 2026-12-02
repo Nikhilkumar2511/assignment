@@ -6,7 +6,7 @@
 <title>FINPULSE AI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff3d5a'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M10 36h11l5-12 8 22 6-16 4 6h10' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Kaushan+Script&display=swap">
 <style>
   /* Layout: a racing-telemetry theme. A full-screen landing page with an animated canvas and
      five "grid slot" cards, then five hash-routed tool views, each a two-column bench with
@@ -67,7 +67,7 @@
                 radial-gradient(800px 500px at 50% 120%, rgba(34,211,238,.22), transparent 60%),
                 linear-gradient(180deg, #090a12, #0d0f1c 60%, #090a12); }
   .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .hero-inner { padding-block: 40px 70px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-inner { padding-block: 40px 110px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hero-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 30px; }
   .hero-top .badge { color: #fbbf24; }
   .hero-top .lights { display: flex; gap: 6px; }
@@ -118,6 +118,7 @@
   label { display: block; font-size: 13.5px; color: var(--muted); margin-top: 10px; }
   input, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 14px/1.4 var(--data); transition: border-color .2s, box-shadow .2s; }
   input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); outline: none; }
+  input[type="text"] { font-family: var(--text); font-size: 15px; }
   textarea { min-height: 200px; white-space: pre; resize: vertical; font-size: 12.5px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
   .run { position: relative; margin-top: 18px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--button); color: #fff; font: 700 16px var(--text); cursor: pointer; overflow: hidden; box-shadow: 0 8px 20px rgba(91,61,245,.28); transition: transform .15s, box-shadow .2s; }
@@ -158,8 +159,7 @@
   .error { color: var(--risk); font-weight: 700; }
   .prose { max-width: 74ch; } .prose li { margin-bottom: 6px; } .prose ul { padding-left: 20px; margin: 0 0 10px; }
   footer .wrap { padding-block: 18px 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
-  body[data-view="home"] footer { background: #090a12; color: #8a8fac; }
-  body[data-view="home"] footer .wrap { border-top-color: #1f2236; }
+  body[data-view="home"] footer { display: none; }
   .view-in { animation: view-in .45s cubic-bezier(.2,.8,.2,1); }
   @keyframes view-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -217,8 +217,54 @@
   .bubble .menu button.wide { grid-column: 1 / -1; text-align: center; }
   .bubble .menu button.alt { background: transparent; border-color: var(--line); color: var(--muted); }
   .call-revvy { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 50; border: 0; border-radius: 999px; padding: 10px 16px; background: var(--button); color: #fff; font: 700 14px var(--text); cursor: pointer; box-shadow: 0 8px 22px rgba(91,61,245,.35); }
-  @media (max-width: 600px) { .mascot { width: 74px; height: 74px; } .hero-inner { padding-block: 24px 110px; } .grid-cards { grid-template-columns: 1fr 1fr; } .slot span.d { display: none; } .slot { padding: 14px; } .slot b { font-size: 16.5px; } }
+  @media (max-width: 600px) { .mascot { width: 74px; height: 74px; } .hero-inner { padding-block: 24px 120px; } .grid-cards { grid-template-columns: 1fr 1fr; } .slot span.d { display: none; } .slot { padding: 14px; } .slot b { font-size: 16.5px; } }
   @media (max-width: 360px) { .grid-cards { grid-template-columns: 1fr; } }
+  /* ---------- Hallmark ---------- */
+  .hallmark { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 28px; z-index: 2; display: flex; align-items: center; gap: 12px;
+    padding: 7px 18px 7px 7px; border-radius: 999px; color: #eef0fa; overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .hallmark::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); transform: translateX(-120%); animation: hm-shine 6s ease-in-out 2s infinite; pointer-events: none; }
+  .hm-plate { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: radial-gradient(circle at 50% 50%, #12142a 0 52%, transparent 53%), repeating-conic-gradient(#fff 0 25%, #12142a 0 50%) 0 0 / 10px 10px; box-shadow: 0 0 0 2px #ff3d5a, 0 0 18px rgba(255,61,90,.5); }
+  .hm-plate b { font: italic 900 21px/1 var(--text); background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; transform: skewX(-8deg); }
+  .hm-text { display: flex; flex-direction: column; line-height: 1; }
+  .hm-text small { font: 600 9.5px var(--data); letter-spacing: .18em; text-transform: uppercase; color: #9aa0bd; }
+  .hm-sig { font: 400 30px/1.15 "Kaushan Script", "Brush Script MT", cursive; background: linear-gradient(100deg, #ff6b81, #c4b5fd 55%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 2px 6px 0 0; }
+  .hm-swoosh { display: block; margin-top: -4px; }
+  .hm-swoosh path { stroke-dasharray: 130; stroke-dashoffset: 130; animation: hm-draw 1.4s cubic-bezier(.6,0,.2,1) .8s forwards; }
+  @keyframes hm-shine { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  @keyframes hm-draw { to { stroke-dashoffset: 0; } }
+  @media (max-width: 600px) { .hallmark { bottom: 24px; transform: scale(.86); transform-origin: left bottom; } }
+
+  /* ---------- Investment projects ---------- */
+  .proj { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 12px; margin-top: 10px; background: var(--bg); }
+  .proj-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .proj-num { font: 600 12px var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .ghost.small { margin-top: 8px; padding: 5px 10px; font-size: 13px; }
+  .proj-head .ghost.small { margin-top: 0; color: var(--muted); border-style: solid; }
+  .mini { font: 600 11px var(--data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 12px 0 0; }
+  .years { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+  .years label { margin-top: 6px; font-size: 12.5px; }
+
+  /* ---------- Revvy chat ---------- */
+  .bubble.chat { width: min(390px, calc(100vw - 24px)); }
+  .bubble .menu button.primary { background: var(--button); color: #fff; text-align: center; }
+  .chat-log { max-height: min(44vh, 360px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 0 8px; overscroll-behavior: contain; }
+  .msg { max-width: 90%; padding: 8px 11px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+  .msg.me { align-self: flex-end; background: var(--button); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.bot { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 4px; }
+  .msg.typing { color: var(--muted); animation: led 1s ease-in-out infinite; }
+  .msg .acts, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .msg .acts { margin-top: 8px; }
+  .chips { margin: 2px 0 8px; }
+  .msg .acts button, .chips button { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 600 12.5px/1.3 var(--text); color: var(--accent); white-space: normal; }
+  .msg .acts button:hover, .chips button:hover { border-color: var(--accent); }
+  .msg .acts button:focus-visible, .chips button:focus-visible { outline: 2px solid var(--accent); }
+  .ask { display: flex; gap: 6px; }
+  .ask input { border-radius: 999px; padding: 9px 14px; font: 15px var(--text); }
+  .ask button { flex: none; border: 0; border-radius: 999px; padding: 0 16px; background: var(--button); color: #fff; font: 700 14px var(--text); cursor: pointer; }
+  .disclaim { font-size: 11.5px; color: var(--muted); margin: 7px 2px 0; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   }
@@ -281,6 +327,11 @@
       <div><b>0</b>figures sent anywhere</div>
     </div>
   </div>
+  <div class="hallmark" role="img" aria-label="Designed and built by Nikhil">
+    <span class="hm-plate" aria-hidden="true"><b>N</b></span>
+    <span class="hm-text" aria-hidden="true"><small>Designed &amp; built by</small><span class="hm-sig">Nikhil</span>
+      <svg class="hm-swoosh" width="104" height="10" viewBox="0 0 104 10"><path d="M2 8C28 1 64 1 102 5" fill="none" stroke="url(#fp-brand)" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+  </div>
   <div class="checker" aria-hidden="true"></div>
 </section>
 
@@ -342,14 +393,17 @@
     <div class="bench">
     <form class="panel" id="form-invest">
       <h2>Projects to compare</h2>
-      <p class="lead">Example projects. This ranks a company's own spending options. It does not pick shares or funds.</p>
+      <p class="lead">Example projects. Replace them with your own. This ranks a company's own spending options. It does not pick shares or funds.</p>
+      <h3>Rate and cash</h3>
       <div class="two">
         <div><label for="i-rate">Discount rate (% a year)</label><input id="i-rate" type="number" step="any"></div>
         <div><label for="i-cash">Cash available (₹)</label><input id="i-cash" type="number" min="0" step="any"></div>
         <div><label for="i-reserve">Cash reserve to keep (₹)</label><input id="i-reserve" type="number" min="0" step="any"></div>
       </div>
-      <label for="i-options">One project per line: name | cost | yearly cash flows</label>
-      <textarea id="i-options" spellcheck="false" style="min-height:120px"></textarea>
+      <h3>Your projects</h3>
+      <div id="i-projects"></div>
+      <button class="ghost" type="button" id="i-add">+ Add a project</button>
+      <p class="hint">Enter the cash each project brings in per year. Leave later years empty if a project ends sooner.</p>
       <button class="run" type="submit">Compare the projects</button>
     </form>
     <div class="panel" id="out-invest" aria-live="polite"></div>
@@ -400,7 +454,7 @@
         <li>FINPULSE AI gives education and scenarios. It never names a share, fund or scheme, and it never promises a return.</li>
       </ul>
       <h3>Revvy, the guide</h3>
-      <p>Revvy is a guide and nothing more. Its lines are fixed text written for this site, and it never calculates or changes a figure. You can drag it anywhere, tap it, or park it from its menu.</p>
+      <p>Revvy is the guide. Tap it to open the menu or ask a question. Its answers come from fixed rules written for this site and the same calculators the pages use, so it is not a live chatbot and it sends nothing anywhere. It explains and calculates. It never names a share, fund or scheme. You can drag it anywhere, turn its sound off, or park it from its menu.</p>
       <h3>Your data</h3>
       <p>Everything on this website is calculated in your own browser. Nothing you type is sent anywhere or stored.</p>
     </div>
@@ -446,6 +500,12 @@
   <div class="who"><span>Revvy · your pit crew</span><button class="x" type="button" id="revvy-close" aria-label="Close">×</button></div>
   <p class="say" id="revvy-say" aria-live="polite"></p>
   <div class="menu" id="revvy-menu"></div>
+  <div id="revvy-chat" hidden>
+    <div class="chat-log" id="revvy-log" aria-live="polite"></div>
+    <div class="chips" id="revvy-chips"></div>
+    <form class="ask" id="revvy-ask" autocomplete="off"><input id="revvy-q" type="text" maxlength="300" placeholder="Ask Revvy about money" aria-label="Your question"><button type="submit">Ask</button></form>
+    <p class="disclaim">Answers come from built-in rules and this site's calculators. For learning, not financial advice.</p>
+  </div>
 </div>
 <button class="call-revvy" type="button" id="revvy-call" hidden>Call Revvy</button>
 
@@ -1225,13 +1285,52 @@
     });
   }
 
+  const MAX_YEARS = 15;
+  function yearBox(card, value) {
+    const grid = card.querySelector(".years"), n = grid.children.length + 1, id = card.dataset.id + "-y" + n;
+    const cell = document.createElement("div");
+    cell.innerHTML = `<label for="${id}">Year ${n}</label><input id="${id}" type="number" step="any">`;
+    if (value !== undefined) cell.querySelector("input").value = value;
+    grid.appendChild(cell);
+    card.querySelector(".add-year").hidden = n >= MAX_YEARS;
+  }
+  let projCount = 0;
+  function renumber() {
+    document.querySelectorAll("#i-projects .proj").forEach((c, i) => { c.querySelector(".proj-num").textContent = "Project " + (i + 1); });
+  }
+  function addProject(p) {
+    const n = ++projCount, card = document.createElement("div");
+    card.className = "proj"; card.dataset.id = "i-p" + n;
+    card.innerHTML = `<div class="proj-head"><span class="proj-num"></span><button class="ghost small" type="button">Remove</button></div>
+      <div class="two"><div><label for="i-p${n}-name">Project name</label><input id="i-p${n}-name" type="text" maxlength="40"></div>
+      <div><label for="i-p${n}-cost">Cost today (₹)</label><input id="i-p${n}-cost" type="number" min="0" step="any"></div></div>
+      <p class="mini">Cash it brings in each year (₹)</p><div class="years"></div>
+      <button class="ghost small add-year" type="button">+ Add a year</button>`;
+    card.querySelector(".proj-head button").addEventListener("click", () => { card.remove(); renumber(); });
+    card.querySelector(".add-year").addEventListener("click", () => { yearBox(card); card.querySelector(".years").lastChild.querySelector("input").focus(); });
+    $("i-projects").appendChild(card);
+    const flows = p ? p.cash_flows : [];
+    for (let y = 0; y < Math.max(5, flows.length); y++) yearBox(card, flows[y]);
+    if (p) { card.querySelector(`#i-p${n}-name`).value = p.name; card.querySelector(`#i-p${n}-cost`).value = p.initial_cost; }
+    renumber();
+    if (!p) card.querySelector(`#i-p${n}-name`).focus();
+  }
+  $("i-add").addEventListener("click", () => addProject());
+
   function runInvest(ev) {
     if (ev) ev.preventDefault();
     guard("out-invest", () => {
-      const options = $("i-options").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-        const p = l.split("|").map(x => x.trim());
-        return { name: p[0], initial_cost: Number(p[1]), cash_flows: (p[2] || "").split(",").map(x => x.trim()).filter(Boolean).map(Number) };
+      const options = [];
+      document.querySelectorAll("#i-projects .proj").forEach((card, i) => {
+        const name = card.querySelector('input[type="text"]').value.trim(), cost = card.querySelector('input[id$="-cost"]').value.trim();
+        const years = Array.from(card.querySelectorAll(".years input")).map(x => x.value.trim());
+        while (years.length && years[years.length - 1] === "") years.pop();
+        if (!name && cost === "" && !years.length) return;
+        if (cost === "" || !(Number(cost) > 0)) throw new F.InputError(`Project ${i + 1} needs a cost above zero`);
+        if (!years.length) throw new F.InputError(`Project ${i + 1} needs the cash it brings in for at least one year`);
+        options.push({ name: name || "Project " + (i + 1), initial_cost: Number(cost), cash_flows: years.map(v => (v === "" ? 0 : Number(v))) });
       });
+      if (!options.length) throw new F.InputError("add at least one project");
       const body = { discount_rate: Number(val("i-rate")) / 100, options };
       if (val("i-cash") !== "") { body.cash = Number(val("i-cash")); body.reserve = Number(val("i-reserve") || 0); }
       const r = F.appraiseInvestments(body);
@@ -1366,16 +1465,254 @@
   }
 
   /* ---------- Revvy, the mascot ---------- */
+  const sound = (function () {
+    let ctx = null, on = store.get("finpulse.revvy.sound") !== "0";
+    function ac() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try { ctx = new AC(); } catch (e) { return null; }
+      }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }
+    function tone(f0, f1, dur, type, vol, at) {
+      const c = ac(); if (!c) return;
+      const t0 = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(f0, t0);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+    }
+    function engine(at) {
+      const c = ac(); if (!c) return;
+      const t0 = c.currentTime + (at || 0), o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(70, t0);
+      o.frequency.exponentialRampToValueAtTime(260, t0 + 0.35); o.frequency.exponentialRampToValueAtTime(150, t0 + 0.6);
+      f.type = "lowpass"; f.frequency.value = 900;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.7);
+    }
+    const FX = {
+      boing: () => { tone(260, 620, 0.12, "sine", 0.13); tone(620, 380, 0.14, "sine", 0.09, 0.12); },
+      giggle: () => [950, 1180, 1020, 1300, 1120].forEach((f, i) => tone(f, f * 1.08, 0.07, "triangle", 0.07, i * 0.07)),
+      wink: () => { tone(1200, 1500, 0.05, "sine", 0.07); tone(1700, 1900, 0.06, "sine", 0.06, 0.07); },
+      zap: () => tone(2200, 260, 0.22, "square", 0.04),
+      vroom: () => engine(0),
+      dizzy: () => { for (let i = 0; i < 6; i++) tone(700 - i * 60, 500 - i * 50, 0.14, "sine", 0.06, i * 0.13); },
+      pit: () => { tone(740, 740, 0.09, "square", 0.04); tone(740, 740, 0.09, "square", 0.04, 0.16); engine(0.4); },
+      open: () => tone(620, 930, 0.09, "sine", 0.08),
+      send: () => tone(880, 1180, 0.06, "triangle", 0.06),
+      reply: () => { tone(1040, 1040, 0.06, "sine", 0.06); tone(1390, 1390, 0.08, "sine", 0.06, 0.08); },
+      good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.14, "triangle", 0.08, i * 0.1)),
+      watch: () => { tone(587, 587, 0.12, "triangle", 0.07); tone(587, 587, 0.12, "triangle", 0.07, 0.18); },
+      risk: () => { tone(392, 330, 0.18, "sawtooth", 0.04); tone(330, 262, 0.26, "sawtooth", 0.04, 0.2); },
+      drop: () => tone(520, 240, 0.14, "sine", 0.09),
+    };
+    return {
+      get on() { return on; },
+      toggle() { on = !on; store.set("finpulse.revvy.sound", on ? "1" : "0"); if (on) FX.open(); return on; },
+      play(name) { if (!on || !FX[name]) return; try { FX[name](); } catch (e) { /* audio not available */ } },
+    };
+  })();
+
+  /* Revvy's answers: fixed rules plus the same calculators the site uses. Nothing leaves the browser. */
+  const brain = (function () {
+    const NUM = "(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k|thousand|lakhs?|lacs?|crores?)?\\b";
+    const R = s => new RegExp(s, "i");
+    function toNum(raw, unit) {
+      let v = parseFloat(String(raw).replace(/,/g, ""));
+      if (!isFinite(v)) return null;
+      unit = (unit || "").toLowerCase();
+      if (unit === "k" || unit === "thousand") v *= 1e3;
+      else if (unit.startsWith("lakh") || unit.startsWith("lac")) v *= 1e5;
+      else if (unit.startsWith("crore")) v *= 1e7;
+      return v;
+    }
+    function grab(t, patterns) {
+      for (const p of patterns) { const m = t.match(p); if (m) return { v: toNum(m[1], m[2]), at: m.index + m[0].lastIndexOf(m[1]) }; }
+      return null;
+    }
+    const pct = t => { const m = t.match(/(\d+(?:\.\d+)?)\s*%/); return m ? parseFloat(m[1]) : null; };
+    function monthsIn(t) {
+      const m = t.match(/(\d{1,3})\s*(months?|mos?|yrs?|years?)\b/i);
+      if (!m) return null;
+      return /^y/i.test(m[2]) ? parseInt(m[1], 10) * 12 : parseInt(m[1], 10);
+    }
+    const ask = (label, q) => ({ label, ask: q || label });
+    const go = (label, view) => ({ label, go: view });
+    const SAMPLE_ASKS = [ask("When will my money run out?"), ask("Save ₹30,000 in 6 months"), ask("What is NPV?"), ask("Tips to save money")];
+
+    const DEFS = [
+      [/cash conversion|\bccc\b/, "The cash conversion cycle is receivable days + inventory days − payable days: how long cash is tied up between paying suppliers and getting paid. Shorter is better. This site scores 90 days as poor and 30 as good."],
+      [/operating margin/, "Operating margin = operating profit ÷ revenue: profit after running costs, before interest and tax. This site scores 0% as poor and 20% as good."],
+      [/net margin|net profit margin/, "Net margin = net profit ÷ revenue: what's left after every cost, interest and tax. This site scores 0% as poor and 10% as good."],
+      [/gross margin/, "Gross margin = (revenue − cost of goods sold) ÷ revenue: what each sale keeps before overheads. This site scores 10% as poor and 40% as good, but it varies a lot by industry."],
+      [/quick ratio|acid test/, "Quick ratio = current assets without inventory ÷ current liabilities. It's the current ratio without stock you still have to sell. This site scores 0.5 as poor and 1.0 as good."],
+      [/current ratio/, "Current ratio = current assets ÷ current liabilities. It shows whether bills due within a year are covered. This site scores 1.0 as poor and 2.0 as good."],
+      [/cash cover/, "Cash cover = cash ÷ monthly costs, in months: how long the business can pay its bills from cash alone. This site scores under 1 month as poor and 3 months as good."],
+      [/debt.?to.?equity|gearing|leverage/, "Debt to equity = total debt ÷ owners' equity. Higher means more borrowed money for every rupee the owners put in. This site scores 2.0 as poor and 0.5 as good."],
+      [/interest cover/, "Interest coverage = operating profit ÷ interest: how many times profit covers the interest bill. This site scores 1.5 times as poor and 5 times as good."],
+      [/receivable|debtor days|collection period/, "Receivable days = receivables ÷ revenue × days in the period: how long customers take to pay. This site scores 90 days as poor and 30 as good."],
+      [/inventory days|stock days/, "Inventory days: how long stock sits before it's sold. This site scores 120 days as poor and 45 as good."],
+      [/payable days|creditor days/, "Payable days: how long the business takes to pay suppliers. Paying later helps cash, but paying too late hurts supplier trust."],
+      [/working capital/, "Working capital = current assets − current liabilities. Positive means short-term assets cover short-term bills."],
+      [/\birr\b|internal rate/, "IRR (internal rate of return) is the yearly return at which a project's NPV is exactly zero. If it's above your discount rate, the project adds value. Read it next to NPV, because IRR can mislead when cash flows change sign more than once.", [ask("Try an example", "Project costs 500000 and returns 180000, 200000, 220000, 220000 at 12%")]],
+      [/\bnpv\b|net present value|present value/, "NPV (net present value) is what a project's future cash is worth today, minus its cost. Future cash is discounted because ₹100 next year is worth less than ₹100 now. NPV above zero means the project beats your discount rate.", [ask("Try an example", "Project costs 100000 and returns 40000 a year for 3 years at 10%"), go("Open Investment appraisal", "invest")]],
+      [/payback/, "Payback is how many years a project's cash takes to repay its cost. It ignores the time value of money and any cash after payback, so use it as a risk check, not the decision."],
+      [/discount rate|hurdle rate|cost of capital/, "The discount rate is the yearly return a project has to beat, usually your cost of borrowing or what the money could earn elsewhere. A higher rate lowers NPV. The example on this site uses 12%."],
+      [/\bemi\b/, "EMI is the fixed monthly payment on a loan. Each one covers that month's interest and part of the amount borrowed.", [ask("Try: EMI for 50000 at 12% for 12 months")]],
+      [/\bsip\b|systematic investment/, "A SIP (systematic investment plan) puts a fixed amount into a mutual fund every month. Returns go up and down and aren't guaranteed. I don't name funds, but Savings scenarios shows what a monthly amount adds up to at example rates.", [go("Open Savings scenarios", "savings")]],
+      [/compound/, "Compound interest means your returns also earn returns, so growth speeds up over time. The amount you put in each month still matters more than the rate for most students.", [ask("Try: save 500 a month for 24 months")]],
+      [/inflation/, "Inflation is the rise in prices over time, so the same rupees buy less each year. Money that earns less than inflation loses buying power."],
+      [/50.?30.?20|budget rule/, "A common starting rule is 50/30/20: half for needs, 30% for wants, 20% for savings. On ₹10,000 that's ₹5,000, ₹3,000 and ₹2,000. It's a rule of thumb. The Student budget page builds next month's plan from your own spending instead.", [go("Open Student budget", "student")]],
+      [/emergency|buffer/, "An emergency buffer is money you leave untouched for surprises, like a medical bill or a broken phone. Next month's plan on the Student budget page sets one aside: 10% of your allowance by default.", [go("Open Student budget", "student")]],
+      [/fixed (?:bill|cost|expense)|flexible/, "Fixed bills are amounts you can't change this month, like rent, phone or fees. Flexible spending is food outside the mess, travel, outings and shopping. The Student budget cuts flexible lines first and keeps fixed bills whole."],
+      [/health score|score work|status mean|at risk mean|watch mean/, "The business score averages four areas: profitability 30%, liquidity 30%, solvency 20% and efficiency 20%. 70 and above is Healthy, 45 to 69 is Watch and under 45 is At risk. Any urgent finding caps the score at 44. For students, 70 and above is On track, 40 and above is Watch, and below 40 is At risk."],
+      [/model|accura|early warning|machine learning|trained|precision|recall/, "The student early warning is a logistic regression trained on 113,813 synthetic student-months. On day 10, the version this site uses caught 81.1% of students who later ran short, and 65.1% of its alerts were right. It hasn't been tested on real students yet.", [go("See how it tested", "about")]],
+      [/synthetic|sample data|real data/, "Every figure on this site is synthetic sample data, made up to look realistic. Replace the example figures with your own to get your own diagnosis."],
+      [/privacy|my data|stored|safe to type|track/, "Everything runs in your browser. Nothing you type, including your questions to me, is sent anywhere or stored. I only remember where you parked me and whether my sound is on."],
+    ];
+    const ADVICE = "I can't tell you which share, fund or crypto to buy, and nobody can promise a return. Here's what I can do: rank your own projects in Investment appraisal, or show what a monthly saving adds up to at example rates. For personal advice, talk to a SEBI-registered investment adviser.";
+    const TIPS_TEXT = "Seven ways to stretch a student month:\n1. Move your saving out on the day the money arrives.\n2. Set a daily limit: balance ÷ days left. Check it each evening.\n3. Give your biggest flexible line, usually food outside the mess, a weekly cap.\n4. Wait 48 hours before any buy over ₹1,000.\n5. Cancel subscriptions you didn't use last month.\n6. Agree a per-person amount before an outing.\n7. Keep ₹500 untouched for surprises.";
+
+    function runOut(t, raw) {
+      const spent = grab(t, [R("(?:spent|spend|spending|used|expenses?|gone)(?: is| of| so far| already| till now)?[^\\d%]{0,15}?" + NUM), R(NUM + "[^\\d]{0,10}(?:spent|gone|used)")]);
+      const left = grab(t, [R(NUM + "[^\\d]{0,10}(?:left|remaining)"), R("(?:left with|balance(?: is| of)?|remaining(?: is)?)[^\\d%]{0,10}" + NUM)]);
+      let allowance = null;
+      const allowRe = R("(?:allowance|pocket money|get|gets|getting|receive|received|given|send|sends|budget(?: is| of)?|income|monthly)(?: of| is| me)?[^\\d%]{0,20}?" + NUM);
+      const g = new RegExp(allowRe.source, "gi"); let m;
+      while ((m = g.exec(t))) {
+        const at = m.index + m[0].lastIndexOf(m[1]);
+        if ((!spent || at !== spent.at) && (!left || at !== left.at)) { allowance = toNum(m[1], m[2]); break; }
+      }
+      if (allowance === null) { const o = grab(t, [R("out of " + NUM)]); if (o) allowance = o.v; }
+      const md = (t.match(/\b(28|29|30|31)[ -]?day month/) || [])[1];
+      const monthDays = md ? parseInt(md, 10) : 30;
+      let day = null;
+      const dm = t.match(/day\s*(?:no\.?\s*)?(\d{1,2})\b/) || t.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/) || t.match(/\b(\d{1,2}) days? (?:in|into|passed|gone|over)\b/);
+      if (dm) day = parseInt(dm[1], 10);
+      const dl = t.match(/\b(\d{1,2}) days? (?:left|remaining|to go)\b/);
+      if (day === null && dl) day = monthDays - parseInt(dl[1], 10);
+      let spentV = spent ? spent.v : null;
+      if (spentV === null && left && allowance !== null) spentV = allowance - left.v;
+      if (allowance === null && left && spentV !== null) allowance = spentV + left.v;
+      if (allowance === null || spentV === null || day === null) {
+        return { text: "I can work that out. Tell me three things in one line: what you get a month, what you've spent so far, and today's date.", acts: [ask("Try: I get 10000 and spent 6000 by day 15")] };
+      }
+      try {
+        const r = F.diagnoseStudent({ allowance, today: day, month_days: monthDays, segments: [{ category: "Spending so far", amount: spentV, fixed: false }] });
+        const pace = spentV / day;
+        let text = `You have ${rupees(r.summary.balance)} left for ${r.summary.days_left} day${r.summary.days_left === 1 ? "" : "s"}. `;
+        text += r.run_out.day ? `At your pace of ${rupees(Math.round(pace))} a day, the money runs out on day ${r.run_out.day}. ` : `At your pace of ${rupees(Math.round(pace))} a day, it lasts the month. `;
+        text += `To reach month end, keep to ${rupees(Math.floor(r.run_out.safe_to_spend_per_day))} a day.\nChance of running short: ${Math.round(100 * r.warning.probability)}%. Status: ${r.health.status}.`;
+        return { text, acts: [go("Full diagnosis by segment", "student")], mood: tone(r.health.status) };
+      } catch (e) {
+        if (!(e instanceof F.InputError)) throw e;
+        return { text: `Those numbers don't fit together: ${e.message}. Check them and ask again.` };
+      }
+    }
+    function plan(t) {
+      const months = monthsIn(t);
+      const saved = grab(t, [R("(?:saved|already have|already got|have already)[^\\d%]{0,12}" + NUM)]);
+      const target = grab(t, [R("(?:save|saving|need|needs|costs?|for|buy|of|target|goal|worth|price|collect|arrange)[^\\d%]{0,25}?" + NUM + "(?!\\s*(?:months?|mos?|years?|yrs?))")]);
+      if (!months || !target || (saved && target.at === saved.at)) {
+        return { text: "Tell me the amount and the time, and I'll split it into a monthly and daily saving.", acts: [ask("Try: save 30000 in 6 months"), ask("Try: laptop worth 60000 in 10 months, already saved 5000")] };
+      }
+      const have = saved ? saved.v : 0, left = Math.max(0, target.v - have);
+      if (left === 0) return { text: `You've already saved ${rupees(have)}, which covers ${rupees(target.v)}. Nice driving.`, mood: "good" };
+      const perMonth = Math.ceil(left / months), perDay = Math.ceil(perMonth / 30);
+      return { text: `To reach ${rupees(target.v)} in ${months} month${months === 1 ? "" : "s"}${have ? `, with ${rupees(have)} already saved,` : ","} save ${rupees(perMonth)} a month. That's about ${rupees(perDay)} a day.\nMove it out on the day your money arrives, before you spend.`, acts: [go("Plan it in Student budget", "student")] };
+    }
+    function growth(t, monthly, months) {
+      const r = F.savingsScenarios(monthly, months);
+      const lines = r.scenarios.map(s => `• ${s.annual_rate === 0 ? "No return" : Math.round(100 * s.annual_rate) + "% a year"}: ${rupees(s.value)}`).join("\n");
+      return { text: `Saving ${rupees(monthly)} a month for ${months} months pays in ${rupees(r.paid_in)}. At example rates it grows to:\n${lines}\nThese rates are examples, not a forecast.`, acts: [go("Open Savings scenarios", "savings")] };
+    }
+    function emi(t) {
+      const rate = pct(t), months = monthsIn(t);
+      const p = grab(t, [R("(?:loan|borrow|borrowing|emi (?:for|on|of)|principal|amount)(?: of| is)?[^\\d%]{0,15}?" + NUM + "(?!\\s*%)")]);
+      if (rate === null || !months || !p) return { text: "Give me the loan amount, the yearly interest rate and the months, and I'll work out the EMI.", acts: [ask("Try: EMI for 50000 at 12% for 12 months")] };
+      const r = rate / 1200, n = months;
+      const pay = r === 0 ? p.v / n : p.v * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      const total = pay * n;
+      return { text: `A loan of ${rupees(p.v)} at ${rate}% a year over ${n} months costs ${rupees(Math.round(pay))} a month.\nYou repay ${rupees(Math.round(total))} in total, so the interest is ${rupees(Math.round(total - p.v))}.` };
+    }
+    function npv(t) {
+      const cost = grab(t, [R("(?:costs?|invest(?:ment)?|outlay|spend|price|initial)(?: of| is)?[^\\d%]{0,15}?" + NUM)]);
+      const cue = t.match(/(?:returns?|brings?(?: in)?|cash ?flows?|earns?|earning|income|generates?|inflows?|gives?|makes?)\b(.*)$/);
+      if (!cost || !cue) return null;
+      const flows = []; let m; const re = new RegExp(NUM + "(?!\\s*(?:%|years?|yrs?))", "gi");
+      while ((m = re.exec(cue[1])) && flows.length < 30) {
+        const after = cue[1].slice(m.index + m[0].length);
+        if (/^\s*(?:%|years?|yrs?)/i.test(after) || /^\s*\.\d/.test(after)) continue;
+        flows.push(toNum(m[1], m[2]));
+      }
+      const rep = cue[1].match(/for (\d{1,2}) (?:years?|yrs?)/);
+      if (flows.length === 1 && rep) { const n = parseInt(rep[1], 10); while (flows.length < n) flows.push(flows[0]); }
+      if (!flows.length) return null;
+      const given = pct(t), rate = given === null ? 12 : given;
+      try {
+        const r = F.appraiseInvestments({ discount_rate: rate / 100, options: [{ name: "Your project", initial_cost: cost.v, cash_flows: flows }] }).options[0];
+        const text = `Cost ${rupees(cost.v)}, cash in over ${flows.length} year${flows.length === 1 ? "" : "s"}, at ${rate}%${given === null ? " (I assumed 12%, add your own rate with %)" : ""}:\n• NPV: ${rupees(r.npv)}\n• IRR: ${r.irr === null ? "n/a" : (100 * r.irr).toFixed(1) + "%"}\n• Payback: ${r.payback_years === null ? "never within these years" : r.payback_years.toFixed(1) + " years"}\n• NPV if cash comes in 20% lower: ${rupees(r.npv_if_cash_flows_20pct_lower)}\nVerdict: ${r.verdict}.`;
+        return { text, acts: [go("Compare projects side by side", "invest")], mood: r.npv > 0 ? "good" : "risk" };
+      } catch (e) {
+        if (!(e instanceof F.InputError)) throw e;
+        return { text: `I couldn't use those figures: ${e.message}.` };
+      }
+    }
+    const VIEWWORDS = [[/student|my budget|allowance/, "student"], [/business|company|ratio/, "business"], [/invest|project|npv|irr|apprais/, "invest"], [/saving|scenario/, "savings"], [/how it works|about|model|limits/, "about"], [/home|start line|main page|first page/, "home"]];
+    const NAMES = { student: "Student budget", business: "Business health", invest: "Investment appraisal", savings: "Savings scenarios", about: "How it works", home: "the start line" };
+
+    return function answer(raw) {
+      const t = " " + raw.toLowerCase().replace(/₹|\brs\.?|\binr\b|rupees?/g, " ").replace(/\s+/g, " ").trim() + " ";
+      if (!t.trim()) return { text: "Ask me anything about budgets, saving or business numbers.", acts: SAMPLE_ASKS };
+      const isDefQ = /\b(what is|what's|whats|what are|meaning of|define|explain|tell me about)\b/.test(t);
+      if (/guarantee|double (?:my|the) money|sure.?shot|risk.?free return|get rich/.test(t)) return { text: ADVICE, acts: [go("Investment appraisal", "invest"), go("Savings scenarios", "savings")] };
+      if (isDefQ) { const d = DEFS.find(x => x[0].test(t)); if (d) return { text: d[1], acts: d[2] }; }
+      if (/\b(stocks?|shares?|equity|crypto|bitcoin|ethereum|mutual funds?|funds?|ipo|trading|intraday|f&o|forex|gold)\b/.test(t) && /\b(buy|sell|invest|best|which|should|recommend|suggest|tips?|good|returns?|profit|pick)\b/.test(t))
+        return { text: ADVICE, acts: [go("Investment appraisal", "invest"), go("Savings scenarios", "savings")] };
+      const hasNum = /\d/.test(t);
+      if (/\bemi\b|\bloan\b|instal/.test(t) && hasNum) return emi(t);
+      if (hasNum && /npv|irr|payback|project|worth it|machine|invest/.test(t)) { const n = npv(t); if (n) return n; }
+      const monthly = grab(t, [R(NUM + "\\s*(?:a|per|every|each|/)\\s*month"), R(NUM + "\\s*monthly"), R("monthly (?:saving|deposit|sip|investment)s?(?: of| is)?[^\\d]{0,6}" + NUM)]);
+      const months = monthsIn(t);
+      if (monthly && months && !/\b(?:spent|spend|day \d)/.test(t)) return growth(t, monthly.v, months);
+      if (hasNum && /spent|spend|left|remaining|balance|run out|runs out|last|day \d/.test(t)) return runOut(t, raw);
+      if (hasNum && months && /\bsave|saving|goal|target|plan|buy|afford|trip|laptop|phone|bike|fees|need/.test(t)) return plan(t);
+      if (/run out|runs out|last till|last the month|bankrupt|broke|enough money|month end|how long will|safe to spend|daily limit/.test(t)) return runOut(t, raw);
+      if (/how much (?:should|do|can) i save|save for|saving for|savings plan|save up/.test(t)) return plan(t);
+      if (/\b(open|go to|goto|take me|show me|navigate|switch to|bring me)\b/.test(t)) {
+        const v = VIEWWORDS.find(x => x[0].test(t));
+        if (v) return { text: `Heading to ${NAMES[v[1]]}. Vroom.`, nav: v[1] };
+      }
+      const d = DEFS.find(x => x[0].test(t));
+      if (d) return { text: d[1], acts: d[2] };
+      if (/\btips?\b|advice|how (?:can|do|to|should) i save|save money|spend less|cut (?:my )?spending|overspend|reduce (?:my )?expenses|stop spending|manage (?:my )?money/.test(t)) return { text: TIPS_TEXT, acts: [go("Open Student budget", "student")] };
+      if (/financial advice|is this advice|can i trust|legit|accurate/.test(t)) return { text: "No. FINPULSE AI is a student prototype for learning. It runs on synthetic sample data and its model hasn't been tested on real students. Use it to understand your numbers, not as advice." };
+      if (/who (?:made|built|created|designed|developed)|creator|developer|your (?:maker|boss)|nikhil/.test(t)) return { text: "FINPULSE AI was designed and built by Nikhil with the FINPULSE AI team. I'm Revvy, the pit crew.", mood: "good" };
+      if (/\b(hi|hello|hey|hii+|namaste|yo|good (?:morning|evening|afternoon))\b/.test(t)) return { text: "Hey! Ask me about budgets, saving, loans, a project's NPV or business ratios. I can do the maths too.", acts: SAMPLE_ASKS };
+      if (/how are you|how's it going|what's up|wassup/.test(t)) return { text: "Engine warm, tyres fresh, visor clean. Ready when you are." };
+      if (/who are you|your name|what can you do|help|what do you do/.test(t)) return { text: "I'm Revvy, FINPULSE AI's guide. I can tell you when your money runs out, split a goal into a monthly saving, show what a monthly saving grows to, work out an EMI, check a project's NPV and IRR, and explain business ratios.", acts: SAMPLE_ASKS };
+      if (/joke|funny|make me laugh/.test(t)) return { joke: true };
+      if (/thank|thanks|thx|great|awesome|nice|cool/.test(t)) return { text: "Any time. Green flags all the way.", mood: "good" };
+      if (/\bbye|goodbye|see you|later\b/.test(t)) return { text: "See you at the next pit stop." };
+      return { text: "I didn't catch that one. I'm good at: when your money runs out, savings plans, what a monthly saving grows to, EMI, NPV and IRR, business ratios and how this site works. Try one of these:", acts: SAMPLE_ASKS.concat([ask("What is a current ratio?"), ask("EMI for 50000 at 12% for 12 months")]) };
+    };
+  })();
+
   const revvy = (function () {
     const root = $("revvy"), btn = $("revvy-btn"), bubble = $("revvy-bubble"), say = $("revvy-say"), menu = $("revvy-menu"), call = $("revvy-call");
+    const chat = $("revvy-chat"), log = $("revvy-log"), chips = $("revvy-chips"), form = $("revvy-ask"), input = $("revvy-q");
     const pupils = root.querySelectorAll(".m-pupil");
     const pick = a => a[Math.floor(Math.random() * a.length)];
     const DEST = [["student", "Student budget"], ["business", "Business health"], ["invest", "Investment appraisal"], ["savings", "Savings scenarios"], ["about", "How it works"], ["home", "Start line"]];
     const TIPS = {
-      home: "Hi, I'm Revvy, your pit crew for money. Pick a card to start, or tap me any time for shortcuts and jokes.",
+      home: "Hi, I'm Revvy, your pit crew for money. Pick a card to start, or tap me to ask a question.",
       student: "Type what you spent in each segment, then press Diagnose. I'll tell you which day the money runs out.",
       business: "One period of accounts in, one health check out. The most urgent problem shows first.",
-      invest: "Put in your company's own projects. I rank them. I never pick shares, honest.",
+      invest: "Add your company's own projects and the cash each brings in per year. I rank them. I never pick shares, honest.",
       savings: "See what a steady monthly saving adds up to. The rates are examples, not promises.",
       about: "The pit manual: how every number is made, and what the model can't do yet.",
     };
@@ -1393,7 +1730,9 @@
       antenna: ["Signal boosted. I can see your receipts from orbit.", "Beep beep. AI mode on.", "Ouch, that's my Wi-Fi."],
       wheel: ["Vroom vroom!", "Wheel spin! Don't tell the pit crew.", "Brakes are fine. Budget brakes, less sure."],
     };
+    const ZONE_SOUND = { visor: "wink", helmet: "giggle", antenna: "zap", wheel: "vroom", button: "boing" };
     let open = false, taps = [], timers = {}, seen = {}, idleTimer = 0, sleepTimer = 0, drag = null, moved = false;
+    const history = [];
 
     function flash(cls, ms) {
       root.classList.remove(cls); void root.offsetWidth; root.classList.add(cls);
@@ -1415,32 +1754,90 @@
       left = Math.max(12, Math.min(vw - bw - 12, left));
       bubble.style.left = left + "px"; bubble.style.top = Math.max(12, top) + "px";
     }
-    function show(text, withMenu, autoHide) {
-      say.textContent = text;
-      menu.innerHTML = "";
-      if (withMenu) {
-        const current = (location.hash || "#home").slice(1);
-        DEST.filter(d => d[0] !== current).forEach(d => menu.appendChild(item(d[1], () => { location.hash = d[0]; hide(); }, d[0] === "home" ? "wide alt" : "")));
-        menu.appendChild(item("Tell me a joke", () => { show(pick(JOKES), true); flash("happy", 1800); }, "alt"));
-        menu.appendChild(item("Park Revvy", park, "alt"));
-      }
-      bubble.hidden = false; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
-      open = withMenu; btn.setAttribute("aria-expanded", String(withMenu));
-      place();
-      clearTimeout(timers.hide);
-      if (autoHide) timers.hide = setTimeout(hide, autoHide);
-    }
     function item(label, fn, cls) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls;
       b.addEventListener("click", fn); return b;
     }
+    function reveal() {
+      bubble.hidden = false; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+      place();
+    }
+    function show(text, withMenu, autoHide) {
+      bubble.classList.remove("chat"); chat.hidden = true; say.hidden = false;
+      say.textContent = text;
+      menu.innerHTML = "";
+      if (withMenu) {
+        const current = (location.hash || "#home").slice(1);
+        menu.appendChild(item("Ask me a question", openChat, "wide primary"));
+        DEST.filter(d => d[0] !== current).forEach(d => menu.appendChild(item(d[1], () => { location.hash = d[0]; hide(); }, d[0] === "home" ? "wide alt" : "")));
+        menu.appendChild(item("Tell me a joke", () => { show(pick(JOKES), true); flash("happy", 1800); sound.play("giggle"); }, "alt"));
+        const sb = item(sound.on ? "Sound: on" : "Sound: off", () => { sb.textContent = sound.toggle() ? "Sound: on" : "Sound: off"; }, "alt");
+        menu.appendChild(sb);
+        menu.appendChild(item("Park Revvy", park, "alt wide"));
+      }
+      open = withMenu; btn.setAttribute("aria-expanded", String(withMenu));
+      reveal();
+      clearTimeout(timers.hide);
+      if (autoHide) timers.hide = setTimeout(hide, autoHide);
+    }
     function hide() { bubble.hidden = true; open = false; btn.setAttribute("aria-expanded", "false"); clearTimeout(timers.hide); }
+
+    /* chat */
+    function msg(who, text, acts) {
+      const m = document.createElement("div"); m.className = "msg " + who; m.textContent = text;
+      if (acts && acts.length) {
+        const row = document.createElement("div"); row.className = "acts";
+        acts.forEach(a => row.appendChild(item(a.label, () => a.go !== undefined ? goTo(a.go) : submit(a.ask))));
+        m.appendChild(row);
+      }
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+      return m;
+    }
+    function goTo(view) { location.hash = view; hide(); }
+    function renderChips() {
+      chips.innerHTML = "";
+      if (history.length > 1) return;
+      [["When will my money run out?"], ["Save ₹30,000 in 6 months"], ["What is NPV?"], ["Tips to save money"], ["EMI for 50000 at 12% for 12 months"]]
+        .forEach(c => chips.appendChild(item(c[0], () => submit(c[0]))));
+    }
+    function openChat() {
+      bubble.classList.add("chat"); say.hidden = true; menu.innerHTML = ""; chat.hidden = false;
+      if (!history.length) {
+        const hi = "Ask me about your budget, a savings goal, a loan EMI, a project's NPV or business ratios. I can do the maths too.";
+        history.push({ who: "bot", text: hi }); msg("bot", hi);
+      }
+      renderChips();
+      open = true; btn.setAttribute("aria-expanded", "true");
+      reveal(); clearTimeout(timers.hide);
+      flash("happy", 900); sound.play("open");
+      setTimeout(() => input.focus({ preventScroll: true }), 50);
+    }
+    function submit(q) {
+      q = String(q || "").trim().slice(0, 300);
+      if (!q) return;
+      msg("me", q); history.push({ who: "me", text: q }); sound.play("send");
+      input.value = ""; renderChips();
+      const dots = msg("bot typing", "• • •");
+      setTimeout(() => {
+        dots.remove();
+        let a;
+        try { a = brain(q); } catch (e) { a = { text: "My engine hiccupped on that one. Try asking it another way." }; }
+        if (a.joke) a = { text: pick(JOKES), mood: "good" };
+        msg("bot", a.text, a.acts); history.push({ who: "bot", text: a.text });
+        sound.play("reply");
+        if (a.mood === "good") flash("happy", 1500); else flash("squash", 500);
+        if (a.nav !== undefined) setTimeout(() => goTo(a.nav), 700);
+        place();
+      }, REDUCED ? 0 : 450);
+    }
+    form.addEventListener("submit", e => { e.preventDefault(); submit(input.value); });
+
     function park() {
       hide(); root.hidden = true; call.hidden = false; store.set("finpulse.revvy.parked", "1");
     }
     function unpark() {
       root.hidden = false; call.hidden = true; store.set("finpulse.revvy.parked", "0");
-      flash("squash", 500); show("I'm back! Did you miss me? Don't answer that.", true);
+      flash("squash", 500); sound.play("boing"); show("I'm back! Did you miss me? Don't answer that.", true);
     }
     function wake() {
       root.classList.remove("sleep");
@@ -1453,19 +1850,20 @@
       taps = taps.filter(x => now - x < 3000); taps.push(now);
       wake();
       if (taps.length >= 9) {
-        taps = []; hide(); flash("pit", 2700);
+        taps = []; hide(); flash("pit", 2700); sound.play("pit");
         setTimeout(() => show("Box box! Quick pit stop done. Fresh tyres, same Revvy.", true), 2700);
         return;
       }
-      if (taps.length >= 5) { flash("dizzy", 1200); show("Too many laps... the room is spinning. Maybe tap the menu instead?", true); return; }
-      if (taps.length >= 3) { flash("squash", 500); flash("happy", 1500); show("Hahaha, stop it, that tickles!", true); return; }
+      if (taps.length >= 5) { flash("dizzy", 1200); sound.play("dizzy"); show("Too many laps... the room is spinning. Maybe tap the menu instead?", true); return; }
+      if (taps.length >= 3) { flash("squash", 500); flash("happy", 1500); sound.play("giggle"); show("Hahaha, stop it, that tickles!", true); return; }
       flash("squash", 500);
+      sound.play(ZONE_SOUND[zone] || "boing");
       if (zone === "visor") flash("wink", 500);
       if (zone === "antenna") flash("zap", 1200);
       if (zone === "wheel") flash("spin-wheels", 1700);
       if (zone === "helmet") flash("happy", 1200);
       if (open && zone === "button") { hide(); return; }
-      show(zone && TOUCH[zone] ? pick(TOUCH[zone]) + " Where to next?" : "Where to next?", true);
+      show(zone && TOUCH[zone] ? pick(TOUCH[zone]) + " Where to next?" : "Where to next? You can also ask me a question.", true);
     }
     function look(x, y) {
       if (REDUCED || root.hidden) return;
@@ -1501,7 +1899,7 @@
       if (moved) {
         root.classList.remove("dragging");
         const r = root.getBoundingClientRect(); store.set("finpulse.revvy.pos", JSON.stringify([r.left / window.innerWidth, r.top / window.innerHeight]));
-        flash("squash", 500); show(pick(["Wheee! New parking spot.", "Nice drift.", "This corner has a better view of your budget."]), false, 2500);
+        flash("squash", 500); sound.play("drop"); show(pick(["Wheee! New parking spot.", "Nice drift.", "This corner has a better view of your budget."]), false, 2500);
       } else onTap(zone);
     });
     btn.addEventListener("pointercancel", () => { drag = null; root.classList.remove("dragging"); });
@@ -1529,16 +1927,17 @@
     wake();
 
     return {
+      ask: q => { if (root.hidden) unpark(); openChat(); submit(q); },
       onView(view) {
         if (root.hidden) return;
-        if (seen[view]) { hide(); return; }
+        if (seen[view]) { if (!bubble.classList.contains("chat")) hide(); return; }
         seen[view] = true;
-        setTimeout(() => { if ((location.hash.slice(1) || "home") === view) show(TIPS[view], false, window.innerWidth < 600 ? 5000 : 7000); }, view === "home" ? 1400 : 500);
+        setTimeout(() => { if ((location.hash.slice(1) || "home") === view && !bubble.classList.contains("chat")) show(TIPS[view], false, window.innerWidth < 600 ? 5000 : 7000); }, view === "home" ? 1400 : 500);
       },
       onResult(kind, out) {
         if (root.hidden) return;
         const el = $(out);
-        if (el.querySelector(".error")) { flash("squash", 500); show("Hmm, one box looks off. Check the figures and try again.", false, 6000); return; }
+        if (el.querySelector(".error")) { flash("squash", 500); sound.play("watch"); show("Hmm, one box looks off. Check the figures and try again.", false, 6000); return; }
         const st = (el.querySelector(".status") || {}).textContent || "";
         const t = tone(st.trim());
         const flag = { good: "#4ade80", watch: "#fbbf24", risk: "#fb7185" }[t];
@@ -1546,11 +1945,12 @@
           student: { good: "Green flag! At this pace your money lasts the month.", watch: "Yellow flag. Ease off the flexible spending a little.", risk: "Red flag! Box, box: start with the first finding." },
           business: { good: "Green flag. The business runs clean on these figures.", watch: "Yellow flag. A few measures need watching.", risk: "Red flag! The first finding needs action before anything else." },
         };
-        if (kind === "invest") { flash("happy", 1500); show("Projects ranked. Read the 20% stress column before you trust the top one.", false, 7000); return; }
-        if (kind === "savings") { flash("happy", 1500); show("Done. Notice how much the monthly amount matters compared with the rate.", false, 7000); return; }
+        if (kind === "invest") { flash("happy", 1500); sound.play("good"); show("Projects ranked. Read the 20% stress column before you trust the top one.", false, 7000); return; }
+        if (kind === "savings") { flash("happy", 1500); sound.play("good"); show("Done. Notice how much the monthly amount matters compared with the rate.", false, 7000); return; }
         if (!t) return;
         root.style.setProperty("--flag", flag);
         flash("flag-on", 4200); flash(t === "good" ? "happy" : "squash", t === "good" ? 2200 : 500);
+        sound.play(t);
         show(lines[kind][t], false, 7000);
       },
     };
@@ -1582,7 +1982,7 @@
   B_FIELDS.forEach(f => { if (S.business[f[0]] !== undefined) $("b-" + f[0]).value = S.business[f[0]]; });
   B_PRIOR.forEach(f => { if (S.business.prior[f[0]] !== undefined) $("p-" + f[0]).value = S.business.prior[f[0]]; });
   $("i-rate").value = 100 * S.invest.discount_rate; $("i-cash").value = S.invest.cash; $("i-reserve").value = S.invest.reserve;
-  $("i-options").value = S.invest.options.map(o => `${o.name} | ${o.initial_cost} | ${o.cash_flows.join(", ")}`).join("\n");
+  S.invest.options.forEach(o => addProject(o));
   const withRevvy = (fn, kind, out) => ev => { fn(ev); revvy.onResult(kind, out); };
   $("form-student").addEventListener("submit", withRevvy(runStudent, "student", "out-student"));
   $("form-business").addEventListener("submit", withRevvy(runBusiness, "business", "out-business"));
